@@ -2,15 +2,17 @@
 function performance(row, years, principal = 10000, through = 2025) {
   const [symbol, name, start, returns] = row;
   if (
-    start + returns.length !== through + 1 ||
+    start + returns.length < through + 1 ||
+    !Number.isInteger(through) ||
     !Number.isInteger(years) ||
     years < 1 ||
-    years > returns.length
+    years > through - start + 1
   )
     return null;
   if (!Number.isFinite(principal) || principal <= 0)
     throw RangeError("principal");
-  const rates = returns.slice(-years),
+  const stop = through - start + 1,
+    rates = returns.slice(stop - years, stop),
     growth = [principal];
   for (const r of rates) {
     if (!Number.isFinite(r) || r < -100) throw RangeError("return");
@@ -32,7 +34,7 @@ function performance(row, years, principal = 10000, through = 2025) {
     losses: rates.filter((r) => r < 0).length,
   };
 }
-function marketCSV(data, principal) {
+function marketCSV(data, principal, endYear = data.through) {
   const columns = [
     "symbol",
     "name",
@@ -50,14 +52,14 @@ function marketCSV(data, principal) {
   ];
   const rows = [columns];
   for (const row of data.rows) {
-    for (const years of [10, 20, 30, 40, 50]) {
-      const v = performance(row, years, principal, data.through);
+    for (const years of data.periods) {
+      const v = performance(row, years, principal, endYear);
       if (v)
         rows.push([
           v.symbol,
           v.name,
           v.first,
-          data.through,
+          endYear,
           years,
           principal,
           v.value.toFixed(2),
