@@ -10,13 +10,16 @@ How far can a lower energy rate or a better loan offer move a household budget? 
 | [Rent or buy](https://marcovenegas.com/housing/) | What monthly rent makes buying and renting break even? | [ZIP evidence](dist/housing/paired.csv), [cash flows](dist/housing/model.js), [tests](test.js) |
 | [Loans](https://marcovenegas.com/loans/) | How much does the rate change total interest? | [SQL reconciliation](audit.sql), [amortization](dist/model.js), [Excel checks](verify.py) |
 | [Credit](https://marcovenegas.com/research/) | How do score bands and survey denominators affect the comparison? | [Source data](dist/research/benchmarks.json), [Excel download](https://marcovenegas.com/research/#files) |
-| [Stocks](https://marcovenegas.com/stocks/) | How did a lump sum grow over 10–50 calendar years? | [Returns](dist/stocks/returns.json), [compounding](dist/stocks/model.js), [SQL](dist/sql/portfolio.sql) |
+| [Stocks](https://marcovenegas.com/stocks/) | How did a lump sum grow over 1–100 calendar years? | [Returns](dist/stocks/returns.json), [compounding](dist/stocks/model.js), [SQL](dist/sql/portfolio.sql) |
+| [Scenarios](https://marcovenegas.com/lab/) | How much of a raise survives a move? What is the cost of waiting? | [Four models](dist/lab/model.js), [SQL comparison](dist/sql/decision_cases.sql) |
+
+**Start here** · [Take the tour](https://marcovenegas.com/#tour), then [change the route](https://marcovenegas.com/commute/). For a code review, follow the inputs into [the SQL cases](dist/sql/decision_cases.sql) and [regression tests](test.js). [Printable résumé](https://marcovenegas.com/resume/) · [LinkedIn](https://www.linkedin.com/in/marcovenegas95) · [Email](mailto:marco95vs@gmail.com).
 
 ## SQL portfolio
 
 [Read the queries](dist/sql/portfolio.sql) · [Inspect the Python loader](analysis.py) · [See the loan audit](audit.sql)
 
-Run `python3 analysis.py` with Python 3, SQLite 3.25+ and Node.js 18+. The loader uses the standard library and the site's ZIP decoder to create an in-memory database. The examples run offline using the same public observations the calculators use. Each view answers a separate business question.
+Run `python3 analysis.py` with Python 3, SQLite 3.30+ and Node.js 18+. The loader uses the standard library and the site's ZIP decoder to create an in-memory database. The examples run offline using the same public observations the calculators use. Each view answers a separate business question.
 
 | Question | Technique | Finding in this snapshot |
 | --- | --- | --- |
@@ -24,15 +27,26 @@ Run `python3 analysis.py` with Python 3, SQLite 3.25+ and Node.js 18+. The loade
 | When does an EV lose its energy cost advantage? | Compute gallons and kWh, cross join to three pricing scenarios and rank with DENSE_RANK. | For 15 city and 25 highway miles over 250 days, the Model Y costs $24.12 less than the hybrid per year at the SD utility average. Above $0.4642/kWh the hybrid wins. |
 | Which securities have comparable histories? | Restrict dates, check completeness with HAVING and compound using EXP and AVG of log growth. Join to the index to express the gap in percentage points. | Apple returned 27.62% annualized for 2016–25 vs. 14.82% for the S&P 500. Two of Apple's ten years were negative. |
 
+### Six follow-up questions
+
+[Read the six additional views](dist/sql/decision_cases.sql). All figures use the December 26, 2026 snapshot and the selected sample. Avoid population estimates from these convenience samples.
+
+1. **Bedroom upgrade.** Pair one- and two-bedroom schedules within each ZIP before taking the median of their differences. The monthly difference is $490 in 921 (74 ZIPs), $255 in 606 (48) and $270 in 770 (46).
+2. **Route mix.** Rank vehicles within category, year and driving pattern. At the selected prices the 2026 Prius leads the sampled hybrids in city driving. The Elantra Hybrid Blue takes first place on the highway.
+3. **Rolling decades.** Compound only ten consecutive observations and join on the same ending year. Apple’s annualized growth drops from 30.49% for 2012–21 to 23.04% for 2013–22.
+4. **Drawdown.** Track year-end wealth relative to its running high, including the initial dollar. The broad US index series ended 1932 about 64% below its prior peak. Daily lows are outside this dataset.
+5. **Raise vs. rent.** At 30% marginal tax and $50 in added monthly commuting, a $5,000 raise can fund $241.67 more rent per month. That covers the second bedroom in 266 of 666 sampled Texas ZIPs.
+6. **Data integrity.** A union of exceptions tests missing sizes, rent conflicts, return gaps and implausible ratings. The current run returns zero rows. This checks consistency, not completeness of source reporting.
+
 Try changing the street/highway mix in the `trip` CTE or querying `area_benchmarks` for another prefix. To explore all the views interactively, run `python3 -i analysis.py` then `db = build()` and `db.execute("SELECT * FROM housing_coverage").fetchall()`.
 
 ## Historical returns
 
 [Compare investments](https://marcovenegas.com/stocks/) · [Comparar inversiones](https://marcovenegas.com/stocks/?lang=es)
 
-The page compares 24 stocks, two ETFs and the S&P 500 across 10, 20, 30, 40 and 50 complete years ending December 2025. Each [row](dist/stocks/returns.json) includes a source URL, first year and ordered nominal calendar-year returns with reinvested dividends. [Slickcharts](https://www.slickcharts.com/sp500/returns) supplies index total returns and [Total Real Returns](https://totalrealreturns.com/n/SPY) supplies stock and ETF data. The index is a reference. Rounded annual observations can produce small differences from daily data. No extra deposits, trading fees, personal taxes or inflation adjustments. Current company selection introduces survivorship bias.
+The page compares 92 series including stocks, funds, a gold trust and the S&P 500. Select 1, 3, 5, 10, 15, 20, 25, 30, 40, 50, 60, 75 or 100 complete years and an end year through 2025. The earliest observations are for the S&P Composite predecessor beginning in 1926. The modern S&P 500 began in 1957. Each [row](dist/stocks/returns.json) includes a source URL, first year and ordered nominal calendar-year returns with reinvested dividends. [Slickcharts](https://www.slickcharts.com/sp500/returns) supplies index total returns and [Total Real Returns](https://totalrealreturns.com/n/SPY) supplies stock and ETF data. The index is a reference. Rounded annual observations can produce small differences from daily data. No extra deposits, trading fees, personal taxes or inflation adjustments. Current company selection introduces survivorship bias.
 
-Compound growth multiplies all annual factors, takes the nth root and subtracts one. Arithmetic returns sum the percentages and divide by n. A gain of 50% followed by a loss of 50% averages zero but reduces $100 to $75. The chart uses year-end observations and cannot measure intrayear drawdowns. The CSV includes the 89 complete symbol-period pairs, source links, ending values, averages, worst year and number of negative years. Incomplete years and shorter histories are excluded.
+Compound growth multiplies all annual factors, takes the nth root and subtracts one. Arithmetic returns sum the percentages and divide by n. A gain of 50% followed by a loss of 50% averages zero but reduces $100 to $75. The chart uses year-end observations and cannot measure intrayear drawdowns. The CSV includes the 668 complete symbol-period pairs for a 2025 end date, source links, ending values, averages, worst year and number of negative years. Incomplete years and shorter histories are excluded.
 
 ## Rent or buy for seven years?
 
@@ -52,11 +66,15 @@ Under these assumptions renting ends ahead by **$82,427.16**. The difference clo
 
 The site recognizes 41,689 five-digit entries and 907 unambiguous three-digit prefixes. Prefixes 063, 205, 739 and 834 span state boundaries in this crosswalk, so they need five digits. A prefix gets a metro energy rate only if every ZIP in that group maps to the same metro. Otherwise it uses the state rate.
 
-For housing, each input uses an exact observation where possible, then an equally weighted median of at least three observations from the same state and prefix. This gives a regional rent proxy to another 468 ZIPs and a regional price proxy to 201. The remaining 40,365 rent and 41,381 price defaults use older state medians. [State Housing Atlas](https://ca.statehousingatlas.com/) provides 2020–24 ACS gross rent across unit sizes. [World Population Review](https://worldpopulationreview.com/state-rankings/housing-costs-by-state) lists 2024 home values. Owner-occupied home value and sale price measure different populations. These broad estimates are starting points. Check a comparable listing or enter a quote. The export records each tier and the ZIP sample size. HOA dues are never inferred from neighboring addresses.
+For housing, each input uses an exact observation where possible, then an equally weighted median of at least three observations from the same state and prefix. This gives a regional rent proxy to another 5,950 ZIPs and a regional price proxy to 248. The remaining 28,482 rent and 41,301 price defaults use older state medians. [State Housing Atlas](https://ca.statehousingatlas.com/) provides 2020–24 ACS gross rent across unit sizes. [World Population Review](https://worldpopulationreview.com/state-rankings/housing-costs-by-state) lists 2024 home values. Owner-occupied home value and sale price measure different populations. These broad estimates are starting points. Check a comparable listing or enter a quote. The export records each tier and the ZIP sample size. HOA dues are never inferred from neighboring addresses.
+
+The [map](dist/map.json) uses 156 selectable representative city ZIPs and a generalized dot pattern derived from the postal data. Alaska and Hawaii are insets. Selecting the nearest marker chooses its example ZIP. Use the list for keyboard access or enter the actual ZIP for an address. The nationwide historical market comparison is independent of location.
+
+The [first](dist/housing/rents0.json) and [second](dist/housing/rents1.json) extracts hold five FY 2027 rent amounts per ZIP from studio to four bedrooms across 6,944 ZIPs. Keys identify the public source tables, with space-delimited ZIPs grouped by identical schedules. The source is a third-party transcription of HUD benchmarks. We omitted six conflicting schedules and four ZIPs outside the crosswalk. The join verifies that the two-bedroom amount agrees on overlap. Only five-digit matches receive bedroom buttons.
 
 ### Source and assumption register
 
-The [data file](dist/housing/data.json) includes dated observations, definitions, and source URLs. The [CSV](dist/housing/paired.csv) joins by five-character ZIP. Import it into Power Query with ZIP set to text to preserve leading zeros. The extract contains 107 matched ZIPs out of 856 with rental data. This is a convenience sample with extensive San Diego coverage. It cannot represent the national market. Blank HOA fields mean no benchmark.
+The [data file](dist/housing/data.json) includes dated observations, definitions, and source URLs. The [CSV](dist/housing/paired.csv) joins by five-character ZIP. Import it into Power Query with ZIP set to text to preserve leading zeros. The extract contains 140 matched ZIPs out of 7,257 with rental data. This is a convenience sample with extensive San Diego coverage. It cannot represent the national market. Blank HOA fields mean no benchmark.
 
 | Input | Example | Coverage and interpretation |
 | --- | ---: | --- |
@@ -94,7 +112,7 @@ The EV saves about **$47 per year** against the hybrid at $0.456/kWh. The crosso
 - [AAA](https://gasprices.aaa.com/?state=CA) reported San Diego regular gasoline at $5.3056 per gallon on December 26, 2026. The [California Public Advocates Office](https://www.publicadvocates.cpuc.ca.gov/-/media/cal-advocates-website/files/press-room/reports-and-analyses/261112-public-advocates-office-q3-2026-electric-rates-report.pdf#page=8) reported the SDG&E residential average for Q3 2026. The exact retail rate depends on usage, time and plan.
 - ZIP lookup uses a local US subset of [zipcodes 8.0.0](https://github.com/davglass/zipcodes). The [compressed crosswalk and BSD notice](dist/commute/zips.json) cover 41,689 ZIP entries. Postal city and state determine selected metro matches. This is an approximation of metro coverage, with no claim of precise utility boundaries or pump-level prices. Unmatched ZIPs can use manual prices.
 - Gas defaults are 31 California areas from AAA, 17 other metros from [BLS via FRED](https://fred.stlouisfed.org/release/tables?eid=815829&rid=454) for November 2026 and [state averages](https://gasprices.aaa.com/state-gas-price-averages/) elsewhere. Electricity uses the San Diego utility benchmark or [EIA October 2026 residential state prices](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a). State prices are converted from cents to dollars. The estimates mix reporting periods, so they are a scenario, not a current quote. Source pages can change.
-- For split routes, calculate city miles divided by city MPG plus highway miles divided by highway MPG. For EVs, use MPGe and multiply the result by 33.7. [EPA](https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing) includes Level 2 charging losses. The 60 model-year 2025 choices comprise 22 gasoline cars, 21 hybrids and 17 EVs. Each links to an EPA vehicle record or the [2025 Fuel Economy Guide](https://www.fueleconomy.gov/feg/pdfs/guides/FEG2025.pdf) by model and trim. Guide keys are local identifiers. Five years of nominal energy savings give a simple upper bound for an extra purchase cost if prices and driving stay fixed.
+- For split routes, calculate city miles divided by city MPG plus highway miles divided by highway MPG. For EVs, use MPGe and multiply the result by 33.7. [EPA](https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing) includes Level 2 charging losses. There are 604 model-year and trim combinations. [Six more model years](dist/commute/years.json) add 544 selections from the 2020–24 and 2026 EPA guides, each linked by year. The 60 model-year 2025 choices comprise 22 gasoline cars, 21 hybrids and 17 EVs. Each links to an EPA vehicle record or the [2025 Fuel Economy Guide](https://www.fueleconomy.gov/feg/pdfs/guides/FEG2025.pdf) by model and trim. Guide keys are local identifiers. Five years of nominal energy savings give a simple upper bound for an extra purchase cost if prices and driving stay fixed.
 - The break-even electricity price equals hybrid fuel cost divided by EV wall kWh for the same trip. A month is annual spending divided by 12. Use **Download CSV** to examine costs, energy volumes, model IDs, assumptions and source links.
 - Tests exercise every ZIP entry and vehicle, city-only and highway-only trips, a zero-cost charge, invalid inputs and break-even equality. Data snapshots are reviewed manually and versioned with the analysis.
 
@@ -144,7 +162,7 @@ Choose **Download Excel** in the research section or run `python3 verify.py --ex
 
 The [browser model](dist/model.js) calculates the payment using the annuity formula, then rolls the balance forward monthly. The [SQL check](audit.sql) uses a separate approach. It discounts a dollar at each payment date, sums those present values and divides the principal by the sum. A window function then compares interest to the lowest-cost offer.
 
-Run the following commands from the repository root with Node.js 18+, SQLite 3.25+ and Python 3 respectively. The site itself needs only a browser.
+Run the following commands from the repository root with Node.js 18+, SQLite 3.30+ and Python 3 respectively. The site itself needs only a browser.
 
 ```sh
 node test.js
@@ -163,9 +181,15 @@ For an Excel cross-check, use `=-PMT(7.54%/12,60,30000)` for the monthly payment
 
 The [source archive](https://marcovenegas.com/portfolio-source.zip) includes the site, data, SQL, tests and release script. Run `python3 release.py` to regenerate the paired CSV and the archive after making changes. Serve from the root of `dist/`. The archive excludes its own output, repository metadata and hosting configuration.
 
+### Budget scenarios and sharing
+
+The [scenario lab](https://marcovenegas.com/lab/) uses editable examples. A raise uses an assumed combined marginal rate on the additional income. Coffee savings are per cup times monthly purchases. Car savings compare payments only and omit changes in term or resale value. Investing now and holding cash each compound for three years. For a cash home purchase the waiting household earns its savings rate and adds the difference between owner costs and rent each month. At month 36 both paths can be compared against the same house. A negative balance represents a financing gap. Rates and cash flow assumptions are illustrative.
+
+The five answers in the [quiz](https://marcovenegas.com/lab/#quiz) stay in page memory. The copy button writes calculator inputs into the link fragment. Anyone receiving the link can read those inputs. Use hypothetical values. The website includes no tracking scripts. The [preview generator](previews.py) needs Pillow and DejaVu Sans. Running it once builds all nine social images. The release script also generates missing previews before packaging.
+
 ## En español
 
-En [Bolsa](https://marcovenegas.com/stocks/?lang=es) puedes comparar el crecimiento de una inversión y la media anual de 27 series. Los [casos de SQL](dist/sql/portfolio.sql) muestran el cálculo de medianas por zona, los cambios de costo según la tarifa eléctrica y el rendimiento compuesto.
+En [Bolsa](https://marcovenegas.com/stocks/?lang=es) puedes comparar el crecimiento de una inversión y la media anual de 92 series. En [Simula](https://marcovenegas.com/lab/?lang=es) puedes estimar cuánto te queda de un aumento después de impuestos y gastos. El mapa ofrece 156 ejemplos. Hay 7,257 referencias de renta por ZIP y 140 precios de venta locales. Para otras zonas se indica cuándo se usa el prefijo o el estado. Los [casos de SQL](dist/sql/portfolio.sql) muestran el cálculo de medianas por zona, los cambios de costo según la tarifa eléctrica y el rendimiento compuesto.
 
 En [Rentar o comprar](https://marcovenegas.com/housing/?lang=es), compara el gasto mensual y lo que te quedaría al vender. En el ejemplo de siete años para el código 92101, el punto de equilibrio es una renta inicial de **$4,873.91** con servicios, antes del seguro de inquilino. El cálculo combina una renta de dos recámaras con una mediana de venta de todo tipo de vivienda. Sustituye ambos datos por opciones comparables y agrega las cuotas, seguros y cargos reales. [Costos de traslado](https://marcovenegas.com/commute/?lang=es) permite separar ciudad y carretera y comparar los gastos de energía de tres vehículos.
 
@@ -175,7 +199,7 @@ En la [sección de crédito](https://marcovenegas.com/research/?lang=es) puedes 
 
 ## Project notes
 
-The static website lives in `dist/`. It has no build step, tracking scripts, API keys or customer records. The homepage passes its example interest rate and language to the calculator in the URL. Detailed calculator entries stay in browser memory unless the user exports a CSV. No employer datasets are included.
+The static website lives in `dist/`. It has no build step, tracking scripts, API keys or customer records. The homepage passes its example interest rate and language to the calculator in the URL. Calculator entries stay in the browser. Choosing to export or copy a link includes the relevant inputs in a file or a shareable URL. The site uses a URL fragment to carry the selected ZIP from the welcome page to the commute and housing tools. No employer datasets are included.
 
 AI assisted with implementation, translation and test generation. The SQL calculation provides an independently reproducible check of the benchmark example.
 
