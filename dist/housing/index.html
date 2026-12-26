@@ -6,8 +6,27 @@
     <title>Rent or buy? | Marco Venegas</title>
     <meta
       name="description"
-      content="Compare rent with a mortgage, taxes, HOA dues, maintenance and utilities. Try ZIP benchmarks, adjust costs and see how long you plan to stay affects the result."
+      content="Compare two paths on one budget. Explore in English or Spanish with Marco Venegas."
     />
+    <meta property="og:title" content="Rent or buy? | Marco Venegas" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Compare two paths on one budget. English and Spanish."
+    />
+    <meta property="og:url" content="https://marcovenegas.com/housing/" />
+    <meta
+      property="og:image"
+      content="https://marcovenegas.com/previews/housing.png"
+    />
+    <meta property="og:image:alt" content="Marco Venegas · Rent or buy?" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23b6abff'/%3E%3Ctext x='20' y='30' font-family='Arial' font-weight='bold' font-size='27' text-anchor='middle' fill='%230b1223'%3EH%3C/text%3E%3C/svg%3E"
+    />
+
     <style>
       :root {
         color-scheme: dark;
@@ -604,6 +623,7 @@
           <div id="place">
             <span id="area"></span><button id="restore" type="button"></button>
           </div>
+          <div id="sizes" class="note"></div>
           <div id="prices" class="fields"></div>
           <div class="note" id="provenance"></div>
           <label for="years" class="rule" id="horizon"
@@ -676,6 +696,62 @@
           </div>
         </section>
       </div>
+      <section class="caseNotes">
+        <div lang="en">
+          <details>
+            <summary>Behind the analysis</summary>
+            <p>
+              <b>What surprised me</b> · Even a matched ZIP can compare a
+              two-bedroom rent with an all-home median sale. Check the unit type
+              before interpreting the difference.
+            </p>
+            <p>
+              <b>What I got wrong</b> · Some ZIPs appeared in multiple rent
+              tables. Six had conflicting schedules. Those rows were excluded
+              from the new bedroom comparisons instead of silently accepting the
+              last value.
+            </p>
+          </details>
+          <small
+            >Data updated Dec 26, 2026 ·
+            <a href="https://github.com/marco95vs/marcovenegas.com#readme"
+              >Sources and assumptions</a
+            >
+            ·
+            <a
+              href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/housing/paired.csv"
+              >paired.csv</a
+            ></small
+          >
+        </div>
+        <div lang="es">
+          <details>
+            <summary>Detrás del análisis</summary>
+            <p>
+              <b>Lo que me sorprendió</b> · En un mismo ZIP, la renta puede
+              referirse a dos recámaras y el precio de venta a todo tipo de
+              vivienda. Compara unidades similares.
+            </p>
+            <p>
+              <b>Lo que corregí</b> · Algunos ZIP aparecían en varias tablas de
+              renta. Se excluyeron seis con cifras contradictorias para evitar
+              que la última tabla decidiera el resultado por número de
+              recámaras.
+            </p>
+          </details>
+          <small
+            >Datos actualizados el 26 dic 2026 ·
+            <a href="https://github.com/marco95vs/marcovenegas.com#readme"
+              >Fuentes y supuestos</a
+            >
+            ·
+            <a
+              href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/housing/paired.csv"
+              >paired.csv</a
+            ></small
+          >
+        </div>
+      </section>
     </main>
     <details id="sources">
       <summary id="refs"></summary>
@@ -944,13 +1020,13 @@
           "<ul><li>" +
           link(s.hud, "HUD Small Area FMR") +
           t(
-            " · FY 2027 two-bedroom gross rent, including ordinary tenant-paid utilities. A program benchmark can differ from asking rent. The sale figure covers all home types. Compare similar listings before deciding.",
-            " · Renta bruta de dos recámaras del año fiscal 2027 con servicios básicos. Puede diferir de las ofertas. La mediana de venta incluye todo tipo de vivienda. Usa anuncios comparables.",
+            " · FY 2027 gross rent includes ordinary tenant-paid utilities. The default is two bedrooms. For 6,944 ZIPs, choose a studio through four bedrooms. A program benchmark can differ from asking rent. The sale figure covers all home types. Compare similar listings before deciding.",
+            " · La renta bruta del año fiscal 2027 incluye servicios básicos. El valor inicial es de dos recámaras. En 6,944 ZIP puedes elegir desde un estudio hasta cuatro recámaras. Puede diferir de las ofertas. La mediana de venta incluye todo tipo de vivienda. Usa anuncios comparables.",
           ) +
           "</li><li>" +
           t(
-            "Coverage checked Dec 26, 2026. 856 rent ZIPs, including 107 with sale prices. HOA medians cover 30 San Diego ZIPs and only homes reporting dues. Each measure uses the exact ZIP first, then the median of at least 3 same-state ZIPs with the same prefix, then a state median. State rent covers all sizes and state home value describes owner-occupied homes. Neither is a current listing.",
-            "Datos revisados el 26 dic 2026. 856 códigos con renta, incluidos 107 con precio de venta. Medianas HOA para 30 zonas de San Diego con cuotas registradas. Cada dato usa primero el ZIP, luego la mediana de al menos 3 ZIP del mismo estado y prefijo y al final la mediana estatal. La renta estatal abarca todos los tamaños y el valor estatal corresponde a viviendas ocupadas por sus dueños. No son anuncios actuales.",
+            "Coverage checked Dec 26, 2026. 7,257 rent ZIPs, including 140 with sale prices. HOA medians cover 30 San Diego ZIPs and only homes reporting dues. Each measure uses the exact ZIP first, then the median of at least 3 same-state ZIPs with the same prefix, then a state median. State rent covers all sizes and state home value describes owner-occupied homes. Neither is a current listing.",
+            "Datos revisados el 26 dic 2026. 7,257 códigos con renta, incluidos 140 con precio de venta. Medianas HOA para 30 zonas de San Diego con cuotas registradas. Cada dato usa primero el ZIP, luego la mediana de al menos 3 ZIP del mismo estado y prefijo y al final la mediana estatal. La renta estatal abarca todos los tamaños y el valor estatal corresponde a viviendas ocupadas por sus dueños. No son anuncios actuales.",
           ) +
           " " +
           link(s.stateRent, t("State rent · ACS", "Renta estatal · ACS")) +
@@ -958,6 +1034,10 @@
           link(s.statePrice, t("Home value", "Valor estatal")) +
           " · " +
           link("/housing/data.json", t("Data", "Datos")) +
+          " · " +
+          link("/housing/rents0.json", t("Rents I", "Rentas I")) +
+          " · " +
+          link("/housing/rents1.json", t("Rents II", "Rentas II")) +
           " · " +
           '<a href="/housing/paired.csv" download>' +
           t("Matched ZIPs (CSV)", "Datos por zona (CSV)") +
@@ -992,7 +1072,9 @@
           "</li></ul>";
         render();
       }
+      let bedrooms = 2;
       function loadZip() {
+        bedrooms = 2;
         const z = $("zip").value;
         state = Driving.resolve(z, index)?.slice(0, 2);
         defaults = housing.lookup(z, state, index, data);
@@ -1018,6 +1100,28 @@
               "Missing benchmark. Enter your amount.",
               "Falta la referencia. Ingresa tu monto.",
             );
+          if (
+            k === "rent" &&
+            schedule &&
+            bedrooms !== null &&
+            schedule.values[bedrooms] === $("rent").valueAsNumber
+          ) {
+            const size =
+              bedrooms === 0
+                ? t("Studio", "Estudio")
+                : bedrooms + t(" BR", " rec.");
+            return link(
+              schedule.source,
+              "ZIP " +
+                z +
+                " · HUD " +
+                size +
+                " · " +
+                t("FY 2027", "2027") +
+                " · " +
+                money(schedule.values[bedrooms]),
+            );
+          }
           const tier = defaults[k + "Tier"];
           const basis =
             tier === "State"
@@ -1034,7 +1138,7 @@
                   )
                 : t("Home value, 2024", "Valor de vivienda, 2024")
               : k === "rent"
-                ? t("HUD 2-bed rent, FY 2027", "Renta HUD 2 rec., 2027")
+                ? t("2-bed reference, FY 2027", "Referencia de 2 rec., 2027")
                 : t(
                     "Redfin sales, 3 mo to Nov 2026",
                     "Ventas Redfin, 3 meses a nov 2026",
@@ -1045,6 +1149,41 @@
               basis + name + " · " + money(defaults[k]),
             ) + custom(k)
           );
+        }
+        const schedule = data.sizes[z];
+        const options = $("sizes");
+        options.replaceChildren();
+        if (schedule) {
+          options.innerHTML =
+            link(
+              schedule.source,
+              t(
+                "FY 2027 rent by bedroom · tap to use",
+                "Renta 2027 por recámaras · elige una",
+              ),
+            ) + "<br>";
+          schedule.values.forEach((v, i) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "mvchip";
+            b.textContent =
+              (i ? i + t(" BR", " rec.") : t("Studio", "Estudio")) +
+              " · " +
+              money(v);
+            b.setAttribute(
+              "aria-pressed",
+              bedrooms === i && $("rent").valueAsNumber === v,
+            );
+            b.onclick = () => {
+              bedrooms = i;
+              $("rent").value = v;
+              render();
+              $("sizes")
+                .querySelectorAll("button")
+                [i].focus({ preventScroll: true });
+            };
+            options.append(b);
+          });
         }
         const rent = reference("rent"),
           sale = reference("price");
@@ -1248,6 +1387,25 @@
           f = r.first,
           e = r.end;
         snapshot = { a, r, z };
+        MV.take(
+          "lead",
+          Math.abs(e.difference) < 0.5
+            ? t(
+                "The projected balances are equal.",
+                "Los saldos estimados son iguales.",
+              )
+            : (e.difference > 0
+                ? t("Buying", "Comprar")
+                : t("Renting", "Rentar")) +
+                t(" leaves you with ", " te deja ") +
+                money(Math.abs(e.difference)) +
+                t(" more after ", " más después de ") +
+                a.years +
+                t(
+                  a.years === 1 ? " year." : " years.",
+                  a.years === 1 ? " año." : " años.",
+                ),
+        );
         const gap = f.own - f.rent,
           month = gap > 0 ? t("Renting", "Rentar") : t("Buying", "Comprar");
         $("monthly").innerHTML =
@@ -1525,9 +1683,15 @@
         const l = document.createElement("a");
         l.download = "housing-" + z + ".csv";
         l.href = URL.createObjectURL(
-          new Blob([housing.csv({ a, r, z, state, defaults, data })], {
-            type: "text/csv;charset=utf-8;",
-          }),
+          new Blob(
+            [
+              "\ufeff" +
+                housing.csv({ a, r, z, state, defaults, data, es, bedrooms }),
+            ],
+            {
+              type: "text/csv;charset=utf-8;",
+            },
+          ),
         );
         l.click();
         setTimeout(() => URL.revokeObjectURL(l.href), 30000);
@@ -1550,7 +1714,7 @@
       );
       translate();
       Promise.all([
-        fetch("/housing/data.json").then((r) => r.json()),
+        housing.load(),
         fetch("/commute/zips.json").then((r) => r.json()),
       ])
         .then(([d, z]) => {
@@ -1565,7 +1729,10 @@
             }
           };
           for (const id of ["years", ...all.map((f) => f[0])])
-            $(id).oninput = render;
+            $(id).oninput = () => {
+              if (id === "rent") bedrooms = null;
+              render();
+            };
           $("reset").onclick = () => {
             for (const [id, en, sp, v] of all) $(id).value = v;
             $("zip").value = "92101";
@@ -1574,7 +1741,27 @@
             loadZip();
           };
           $("rate").value = d.mortgage.percent;
+          MV.restore(["zip"]);
           loadZip();
+          MV.restore(["years", ...all.map((f) => f[0])]);
+          const size = MV.saved.get("bedrooms");
+          if (size === "custom" || $("rent").valueAsNumber !== defaults.rent)
+            bedrooms = null;
+          if (
+            /^[0-4]$/.test(size) &&
+            data.sizes[$("zip").value]?.values[+size] ===
+              $("rent").valueAsNumber
+          )
+            bedrooms = +size;
+          MV.share("forecast", () =>
+            snapshot
+              ? {
+                  zip: $("zip").value,
+                  bedrooms: bedrooms ?? "custom",
+                  ...snapshot.a,
+                }
+              : null,
+          );
           translate();
         })
         .catch(() => {
