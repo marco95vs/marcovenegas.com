@@ -193,6 +193,46 @@
       section {
         scroll-margin-top: 20px;
       }
+      #credit {
+        border-top: 1px solid var(--hair);
+        padding: 60px 0;
+      }
+      .studies a {
+        display: grid;
+        grid-template-columns: 42px 1fr auto;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid var(--hair);
+        padding: 22px 0;
+        font-size: 20px;
+        line-height: 1.25;
+        letter-spacing: -0.025em;
+      }
+      .studies a:first-child {
+        border-top: 1px solid var(--hair);
+      }
+      .studies a:hover,
+      .studies i {
+        color: var(--lime);
+      }
+      .studies i {
+        font-style: normal;
+        font-size: 22px;
+        transition: transform 0.22s;
+      }
+      .studies a:hover i {
+        transform: translateX(3px);
+      }
+      .studies small {
+        color: var(--muted);
+        font: 13px monospace;
+      }
+      .studies span small {
+        display: block;
+        margin-top: 8px;
+        font: 14px/1.4 Arial;
+        letter-spacing: 0;
+      }
       #study {
         border-top: 1px solid var(--hair);
         padding: 60px 0 68px;
@@ -463,6 +503,7 @@
         >Marco Venegas</a
       >
       <a href="#study" data-es="Análisis">Case study</a>
+      <a href="#credit" data-es="Crédito">Credit research</a>
       <a href="#about" data-es="Experiencia">Experience</a>
       <div class="languages">
         <button lang="en" aria-label="English" aria-pressed="true">EN</button
@@ -557,6 +598,53 @@
             <div class="scale"><span>0%</span><span>20%</span></div>
           </div>
         </figure>
+      </section>
+      <section class="split" id="credit">
+        <div class="story">
+          <div class="eyebrow" data-es="Estudio · Crédito en EE. UU.">
+            Research · U.S. credit
+          </div>
+          <h2 data-es="El costo del crédito">The cost of credit</h2>
+          <p
+            data-es="Explora cómo varían los pagos según el rango de puntaje y por qué importa a quién se incluye en una encuesta de deuda. Descarga el modelo y revisa las fórmulas en Excel."
+          >
+            Compare payments across score bands and see how the choice of survey
+            population changes the story about card debt. Open the workbook to
+            inspect the formulas.
+          </p>
+        </div>
+        <div class="studies">
+          <a id="scores" href="/research/"
+            ><small>01</small
+            ><span
+              ><span data-es="Crédito automotriz por puntaje"
+                >Auto loans by credit score</span
+              ><small data-es="Experian · Segundo trimestre de 2026"
+                >Experian · Q2 2026</small
+              ></span
+            ><i aria-hidden="true">↗</i></a
+          >
+          <a id="cards" href="/research/#cards"
+            ><small>02</small
+            ><span
+              ><span data-es="Uso de tarjetas por edad e ingreso"
+                >Card use by age and income</span
+              ><small data-es="Reserva Federal · Encuesta SHED 2025"
+                >Federal Reserve · 2025 SHED survey</small
+              ></span
+            ><i aria-hidden="true">↗</i></a
+          >
+          <a id="files" href="/research/#files"
+            ><small>03</small
+            ><span
+              ><span data-es="Modelo de Excel y datos"
+                >Excel model and data</span
+              ><small data-es="Ocho hojas · SQL · GitHub"
+                >Eight worksheets · SQL · GitHub</small
+              ></span
+            ><i aria-hidden="true">↗</i></a
+          >
+        </div>
       </section>
       <section class="split" id="about">
         <div>
@@ -674,6 +762,11 @@
       }
       function setLanguage(es) {
         spanish = es;
+        for (const key of ["scores", "cards", "files"])
+          el(key).href =
+            "/research/" +
+            (es ? "?lang=es" : "") +
+            (key === "scores" ? "" : "#" + key);
         document.documentElement.lang = es ? "es" : "en";
         document.title =
           "Marco Venegas | " +
