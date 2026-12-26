@@ -645,7 +645,7 @@
             </div>
             <div class="location">
               <label
-                ><span data-es="Código postal">US ZIP code</span
+                ><span data-es="ZIP · 3 o 5 dígitos">ZIP · 3 or 5 digits</span
                 ><input
                   type="text"
                   id="zip"
@@ -653,7 +653,7 @@
                   autocomplete="off"
                   inputmode="numeric"
                   maxlength="5"
-                  pattern="[0-9]{5}"
+                  pattern="[0-9]{3}([0-9]{2})?"
                   required
               /></label>
               <p id="area"></p>
@@ -743,6 +743,7 @@
             </div>
           </div>
           <p id="insight"></p>
+          <div class="verdict" id="verdict" hidden></div>
           <div class="flex">
             <a href="#controls" class="small" data-es="Editar recorrido"
               >Edit route</a
