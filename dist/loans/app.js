@@ -28,6 +28,9 @@ const $ = (s) => document.querySelector(s),
     }).format(v);
 function language(l) {
   es = l;
+  const url = new URL(location.href);
+  url.hash = ["", "cash", "debt"][m];
+  if (url.href !== location.href) history.replaceState(null, "", url);
   document.documentElement.lang = l ? "es" : "en";
   document
     .querySelectorAll("#lang button")
@@ -311,6 +314,52 @@ function update() {
     "</table>" +
     (note ? "<p class=explain>" + note + "</p>" : "") +
     "</div>";
+  const decision = document.createElement("div");
+  decision.className = "verdict";
+  decision.innerHTML =
+    "<strong>" +
+    t("What to check before choosing", "Antes de decidir") +
+    "</strong>";
+  decision.append(
+    Math.abs(diff) < 0.005
+      ? t(
+          "Both paths finish even. Compare fees, available cash and the flexibility to pay early.",
+          "Ambas opciones terminan iguales. Compara comisiones, liquidez y flexibilidad de pago anticipado.",
+        )
+      : names[win] +
+          (m
+            ? t(" leaves you with ", " te deja ")
+            : t(" saves you ", " te ahorra ")) +
+          money(Math.abs(diff)) +
+          (m
+            ? t(" more after ", " más después de ")
+            : t(" in interest over ", " en intereses durante ")) +
+          n +
+          t(" months. ", " meses. ") +
+          (!m
+            ? t(
+                "This also frees up " +
+                  money(Math.abs(A - B)) +
+                  " each month. Check that fees and early payment penalties do not erase the savings.",
+                "También libera " +
+                  money(Math.abs(A - B)) +
+                  " al mes. Comprueba que las comisiones y penalizaciones por pago anticipado no eliminen el ahorro.",
+              )
+            : win === 0
+              ? t(
+                  "Paying today avoids interest and monthly bills. Keep enough cash for emergencies and invest the freed-up payments to match this projection.",
+                  "Pagar hoy evita intereses y pagos mensuales. Conserva un fondo de emergencia e invierte los pagos liberados para alcanzar esta proyección.",
+                )
+              : t(
+                  "This depends on earning the assumed return while paying " +
+                    money(A) +
+                    " every month. Try a lower return and check that payments fit your budget even if investments fall.",
+                  "Depende de lograr el rendimiento supuesto mientras pagas " +
+                    money(A) +
+                    " cada mes. Prueba un rendimiento menor y confirma que puedas pagar aunque la inversión pierda valor.",
+                )),
+  );
+  $("#results").append(decision);
   csv = [
     [
       t("Month", "Mes"),
