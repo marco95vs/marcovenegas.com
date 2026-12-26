@@ -79,7 +79,7 @@ function setLocation() {
 }
 function sources() {
   const zip = $("zip").value;
-  const valid = /^[0-9]{5}$/.test(zip);
+  const valid = !!place || /^[0-9]{5}$/.test(zip);
   $("zip").setAttribute("aria-invalid", !valid);
   $("area").textContent = place
     ? place.region +
@@ -91,7 +91,10 @@ function sources() {
           "Outside coverage. Enter both prices.",
           "Sin cobertura. Ingresa ambos precios.",
         )
-      : t("Enter a five-digit US ZIP.", "Ingresa cinco dígitos de EE. UU.");
+      : t(
+          "Use 3 digits or all 5 for an unknown or multi-state prefix.",
+          "Usa 3 dígitos o los 5 si el prefijo falta o abarca varios estados.",
+        );
   let manual = t("Your price", "Tu precio");
   $("gasref").innerHTML = ownGas
     ? manual
@@ -174,6 +177,11 @@ function getCars() {
     );
   });
 }
+function vehicleSource(id) {
+  return typeof id === "string"
+    ? data.sources.guide
+    : data.sources.car + id + ".shtml";
+}
 function updateModels() {
   getCars().forEach(([name, c, h, m, id], i) => {
     const box = $("custom" + i),
@@ -195,7 +203,10 @@ function updateModels() {
       label.style.gridColumn = split ? "auto" : "1/-1";
     });
     $("spec" + i).innerHTML = id
-      ? link(data.sources.car + id + ".shtml", "EPA") +
+      ? link(
+          vehicleSource(id),
+          typeof id === "string" ? "EPA · 2025 PDF" : "EPA",
+        ) +
         " · " +
         c +
         " " +
@@ -236,13 +247,13 @@ function calculate() {
     : "";
   let result;
   try {
-    if (!/^\d{5}$/.test($("zip").value)) throw Error("zip");
+    if (!place && !/^\d{5}$/.test($("zip").value)) throw Error("zip");
     result = Driving.estimate(config);
   } catch (error) {
     const e = {
       zip: t(
-        "Enter a five-digit US ZIP code.",
-        "Ingresa un código postal de cinco dígitos.",
+        "Enter 3 or 5 digits. Use 5 if this prefix is unavailable.",
+        "Ingresa 3 o 5 dígitos. Usa 5 si falta el prefijo.",
       ),
       price: t(
         "Check both prices. Use $0–100/gal and $0–10/kWh.",
@@ -267,6 +278,7 @@ function calculate() {
     $("message").hidden = false;
     $("answer").hidden = true;
     $("insight").textContent = "";
+    $("verdict").hidden = true;
     $("export").disabled = true;
     last = null;
     return;
@@ -340,6 +352,52 @@ function calculate() {
             breakEven.toFixed(4) +
             "/kWh</strong>, el eléctrico y el híbrido cuestan lo mismo. Por debajo de esa tarifa, el eléctrico cuesta menos.",
         );
+  const runner = rows.slice().sort((a, b) => a.costs[3] - b.costs[3])[1];
+  const edge = runner.costs[3] - min;
+  const v = $("verdict");
+  v.hidden = false;
+  v.innerHTML =
+    "<strong>" +
+    t("What this means for your commute", "Qué implica para tus traslados") +
+    "</strong>";
+  v.append(
+    tied
+      ? t(
+          "The lowest energy bills are tied. Compare the purchase price, insurance and time spent charging or refueling.",
+          "Hay un empate en el menor gasto de energía. Compara precio, seguro y tiempo de carga o de repostaje.",
+        )
+      : t(
+          rows[winner].model +
+            " saves " +
+            money(edge / 12) +
+            " a month on average versus " +
+            runner.model +
+            ". At these rates, five years of driving would offset up to " +
+            money(5 * edge) +
+            " in extra purchase cost. ",
+          rows[winner].model +
+            " ahorra en promedio " +
+            money(edge / 12) +
+            " al mes frente a " +
+            runner.model +
+            ". Con estas tarifas, cinco años de ahorro cubrirían hasta " +
+            money(5 * edge) +
+            " de sobreprecio. ",
+        ) +
+          (winner === 2
+            ? t(
+                "Check that you can charge at this rate on your usual schedule. ",
+                "Confirma que puedas cargar a esta tarifa en tu horario habitual. ",
+              )
+            : t(
+                "You can refuel without arranging charging stops. ",
+                "Puedes usar gasolineras sin planear paradas de recarga. ",
+              )) +
+          t(
+            "Include insurance, maintenance, financing and resale before choosing.",
+            "Considera también seguro, mantenimiento, financiamiento y reventa.",
+          ),
+  );
   last = { config, result };
 }
 function download() {
@@ -364,7 +422,7 @@ function download() {
       v.annualUnits.toFixed(3),
       v.unit,
       v.perMile?.toFixed(5) ?? "",
-      v.id ? data.sources.car + v.id + ".shtml" : t("Manual", "Manual"),
+      v.id ? vehicleSource(v.id) : t("Manual", "Manual"),
     ]),
     [],
     ["ZIP", $("zip").value],
