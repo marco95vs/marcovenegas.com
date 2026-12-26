@@ -5,6 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Credit research | Marco Venegas</title>
+    <meta
+      name="description"
+      content="Explore loan rates and survey data. Explore in English or Spanish with Marco Venegas."
+    />
+    <meta property="og:title" content="Credit research | Marco Venegas" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Explore loan rates and survey data. English and Spanish."
+    />
+    <meta property="og:url" content="https://marcovenegas.com/research/" />
+    <meta
+      property="og:image"
+      content="https://marcovenegas.com/previews/research.png"
+    />
+    <meta property="og:image:alt" content="Marco Venegas · Credit in context" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%238ed5f7'/%3E%3Ctext x='20' y='30' font-family='Arial' font-weight='bold' font-size='27' text-anchor='middle' fill='%230b1223'%3EC%3C/text%3E%3C/svg%3E"
+    />
     <style>
       :root {
         color-scheme: dark;
@@ -640,7 +662,12 @@
             href="https://github.com/marco95vs/marcovenegas.com"
             rel="noreferrer"
             data-es="Código y SQL en GitHub"
-            >Code &amp; SQL on GitHub</a><a download href="/portfolio-source.zip" data-es="Proyecto completo (ZIP)">Full project (ZIP)</a
+            >Code &amp; SQL on GitHub</a
+          ><a
+            download
+            href="/portfolio-source.zip"
+            data-es="Proyecto completo (ZIP)"
+            >Full project (ZIP)</a
           >
         </div>
         <p role="status" id="notice"></p>
@@ -651,6 +678,60 @@
           The download contains the original examples. For educational use.
           Rates are illustrative.
         </p>
+      </section>
+      <section class="caseNotes">
+        <div lang="en">
+          <details>
+            <summary>Behind the analysis</summary>
+            <p>
+              <b>What surprised me</b> · For $30,000 over five years, the 9.71%
+              and 6.15% new-car rate bands differ by $3,063.61 in interest.
+            </p>
+            <p>
+              <b>What I got wrong</b> · A percentage is easy to misread if the
+              base changes. The survey labels identify the population for each
+              question. The loan example holds the amount and term fixed.
+            </p>
+          </details>
+          <small
+            >Data updated Dec 26, 2026 ·
+            <a href="https://github.com/marco95vs/marcovenegas.com#readme"
+              >Sources and assumptions</a
+            >
+            ·
+            <a
+              href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/research/benchmarks.json"
+              >benchmarks.json</a
+            ></small
+          >
+        </div>
+        <div lang="es">
+          <details>
+            <summary>Detrás del análisis</summary>
+            <p>
+              <b>Lo que me sorprendió</b> · En un crédito de $30,000 a cinco
+              años para un auto nuevo, la diferencia entre las tasas del 9.71% y
+              el 6.15% suma $3,063.61 en intereses.
+            </p>
+            <p>
+              <b>Lo que corregí</b> · Un porcentaje cambia de sentido si cambia
+              la población. Las etiquetas identifican a quién se refiere cada
+              pregunta. El ejemplo de crédito mantiene fijos el monto y el
+              plazo.
+            </p>
+          </details>
+          <small
+            >Datos actualizados el 26 dic 2026 ·
+            <a href="https://github.com/marco95vs/marcovenegas.com#readme"
+              >Fuentes y supuestos</a
+            >
+            ·
+            <a
+              href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/research/benchmarks.json"
+              >benchmarks.json</a
+            ></small
+          >
+        </div>
       </section>
     </main>
     <footer>
@@ -687,6 +768,19 @@
         const rates = tiers.map((r) => (used ? r.usedPct : r.newPct));
         const payments = rates.map((rate) => (valid ? payment(p, n, rate) : 0));
         const rows = $("loans").rows;
+        MV.take(
+          "total",
+          !valid
+            ? ""
+            : a === b
+              ? t(
+                  "Choose different ranges to compare payments.",
+                  "Compara dos rangos distintos para ver la diferencia.",
+                )
+              : t("The lower rate saves ", "La tasa menor ahorra ") +
+                money(Math.abs(payments[a] - payments[b])) +
+                t(" per month.", " al mes."),
+        );
         tiers.forEach((r, i) => {
           const row = rows[i];
           row.dataset.mark = (i === a ? "A" : "") + (i === b ? "B" : "");
@@ -882,6 +976,18 @@
         }
         $("first").selectedIndex = 2;
         $("second").selectedIndex = 3;
+        used = MV.saved.get("used") === "1";
+        income = MV.saved.get("income") === "1";
+        MV.restore(["amount", "months", "first", "second"]);
+        MV.share("auto", () =>
+          $("amount").validity.valid && $("months").validity.valid
+            ? {
+                ...MV.collect(["amount", "months", "first", "second"]),
+                used: +used,
+                income: +income,
+              }
+            : null,
+        );
         for (const id of ["first", "second", "months", "amount"])
           $(id).oninput = renderAuto;
         toggle("vehicle", used, (value) => {
