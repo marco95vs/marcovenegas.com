@@ -6,7 +6,28 @@
     <title>Financial tools | Marco Venegas</title>
     <meta
       name="description"
-      content="Compare driving costs, housing, financing, credit and stock returns in English or Spanish. Check EPA ratings and local prices, then export your estimates."
+      content="Housing, transport and money decisions. Explore in English or Spanish with Marco Venegas."
+    />
+    <meta property="og:title" content="Financial tools | Marco Venegas" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Housing, transport and money decisions. English and Spanish."
+    />
+    <meta property="og:url" content="https://marcovenegas.com/" />
+    <meta
+      property="og:image"
+      content="https://marcovenegas.com/previews/home.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Marco Venegas · Your ZIP in numbers"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2372e3d0'/%3E%3Ctext x='20' y='30' font-family='Arial' font-weight='bold' font-size='27' text-anchor='middle' fill='%230b1223'%3EM%3C/text%3E%3C/svg%3E"
     />
 
     <style>
@@ -603,43 +624,546 @@
   <body id="top">
     <div class="wrap"><script src="/nav.js"></script></div>
     <main class="wrap">
-      <div class="hero">
-        <div class="art" aria-hidden="true"><canvas></canvas></div>
+      <style>
+        .welcome {
+          display: grid;
+          grid-template-columns: 0.89fr 1.11fr;
+          align-items: center;
+          gap: 4%;
+          padding: 43px 0 32px;
+        }
+        .welcome h1 {
+          font-size: clamp(48px, 5vw, 76px);
+          line-height: 1.01;
+          font-weight: 500;
+          margin: 14px 0 18px;
+          letter-spacing: -0.06em;
+        }
+        .welcome h1 em {
+          font-style: normal;
+          color: #a7dafa;
+        }
+        .welcome p {
+          color: #bacbe3;
+          font-size: 17px;
+          line-height: 1.5;
+        }
+        #postal {
+          display: flex;
+          align-items: center;
+          gap: 7px;
+          background: #101a31;
+          border: 1px solid #475976;
+          padding: 6px 6px 6px 16px;
+          max-width: 464px;
+          margin: 18px 0 7px;
+          border-radius: 17px;
+        }
+        #postal input {
+          width: 100%;
+          min-width: 0;
+          color: #fff;
+          background: none;
+          font-size: 20px;
+          letter-spacing: 0.04em;
+          border: 0;
+          outline-offset: 3px;
+        }
+        #postal button,
+        #tour button,
+        .feature {
+          background: #9ee3ff;
+          color: #0a1222;
+          padding: 13px 18px;
+          font-weight: 600;
+          border: 0;
+          border-radius: 12px;
+          white-space: nowrap;
+        }
+        .exampleRow {
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+          align-items: center;
+          color: #abbcd6;
+          font-size: 14px;
+        }
+        .exampleRow button,
+        .fact {
+          color: #a0ddff;
+          font-size: 14px;
+          border: 0;
+          background: none;
+          padding: 8px 3px;
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
+        #locationError {
+          color: #ffcc9d;
+          font-size: 15px;
+        }
+        #mapFrame {
+          border-radius: 23px;
+          position: relative;
+          background: radial-gradient(ellipse at 53% 42%, #1b3050, #101a30 75%);
+          border: 1px solid #324661;
+          overflow: hidden;
+          padding: 14px 16px;
+          min-width: 0;
+        }
+        #dotmap {
+          width: 100%;
+          height: auto;
+          display: block;
+          cursor: crosshair;
+          touch-action: pan-y;
+        }
+        #placePicker {
+          max-width: 62%;
+          background: #0f1d33;
+          padding: 9px 6px;
+          color: white;
+          border: 1px solid #44617d;
+          border-radius: 12px;
+          font-size: 16px;
+        }
+        .mrow {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+        #mapFrame .mrow {
+          font-size: 14px;
+          flex-wrap: nowrap;
+        }
+        #hover {
+          color: #aaf5df;
+          min-height: 24px;
+          font-size: 14px;
+          display: block;
+        }
+        #digest {
+          margin: 10px 0 16px;
+        }
+        #digest h2,
+        #tour h2,
+        .blocktitle {
+          font-size: clamp(27px, 3vw, 40px);
+          letter-spacing: -0.04em;
+          font-weight: 500;
+          margin: 0;
+          line-height: 1.2;
+        }
+        #digest p,
+        #tour p {
+          color: #c3d2ea;
+          font-size: 16px;
+          line-height: 1.5;
+          margin: 10px 0 18px;
+        }
+        .numbers {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 12px;
+        }
+        .numbers a {
+          min-width: 0;
+          display: block;
+          border: 1px solid #2b405c;
+          padding: 21px;
+          border-radius: 18px;
+          background: linear-gradient(130deg, #172641, #0f192b);
+          transition: 0.2s;
+        }
+        .numbers a:hover {
+          border-color: #91dffc;
+          transform: translateY(-2px);
+        }
+        .numbers small,
+        #sdat {
+          display: block;
+          color: #bdcde4;
+          line-height: 1.45;
+          font-size: 14px;
+        }
+        .numbers b {
+          display: block;
+          font-size: clamp(23px, 2.15vw, 35px);
+          font-weight: 500;
+          line-height: 1.3;
+          letter-spacing: -0.035em;
+          color: #95e5ff;
+          margin: 8px 0;
+        }
+        .numbers a:nth-child(3n + 2) b {
+          color: #c9baff;
+        }
+        .numbers a:nth-child(3n) b {
+          color: #98edd6;
+        }
+        .numbers strong {
+          color: #edf5ff;
+          font-size: 16px;
+          font-weight: 500;
+        }
+        #sdat a,
+        #tour a:not(.feature),
+        .contact a {
+          color: #a8ddff;
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
+        .contact {
+          display: flex;
+          gap: 18px;
+          flex-wrap: wrap;
+          margin: 14px 0;
+          font-size: 15px;
+        }
+        #tour {
+          margin: 35px 0 47px;
+          padding: 27px;
+          border: 1px solid #384461;
+          border-radius: 22px;
+          display: grid;
+          grid-template-columns: 1fr 1.1fr;
+          gap: 35px;
+          align-items: center;
+          background: linear-gradient(108deg, #132b36, #101b2e 65%);
+        }
+        #tourBars {
+          margin: 15px 0;
+          display: grid;
+          gap: 9px;
+          color: #deebff;
+          font-size: 14px;
+        }
+        #tourBars .observation {
+          display: grid;
+          grid-template-columns: 76px 1fr 76px;
+          align-items: center;
+          gap: 7px;
+        }
+        #tourBars b {
+          text-align: right;
+          font-variant-numeric: tabular-nums;
+        }
+        #tourBars i {
+          display: block;
+          height: 9px;
+          border-radius: 9px;
+        }
+        #tour .feature {
+          display: inline-block;
+          margin-top: 8px;
+        }
+        .blocktitle {
+          margin: 0 0 18px;
+        }
+        #tour .eyebrow {
+          color: #a2f1dc;
+          margin-bottom: 10px;
+        }
+        #factbox {
+          width: min(460px, 90%);
+          color: #f4f8ff;
+          border: 1px solid #456184;
+          background: #121f35;
+          border-radius: 22px;
+          padding: 26px;
+        }
+        #factbox::backdrop {
+          background: #040815bb;
+        }
+        #factbox p {
+          color: #dfebff;
+          font-size: 20px;
+          line-height: 1.5;
+          margin: 14px 0 20px;
+        }
+        @media (max-width: 840px) {
+          .welcome {
+            grid-template-columns: 1fr;
+            gap: 18px;
+            padding: 28px 0 12px;
+          }
+          .welcome h1 br {
+            display: none;
+          }
+          .welcome h1 {
+            font-size: clamp(40px, 8vw, 58px);
+          }
+          .numbers {
+            grid-template-columns: 1fr 1fr;
+          }
+          .numbers a {
+            padding: 16px;
+          }
+          #tour {
+            grid-template-columns: 1fr;
+            gap: 14px;
+            padding: 20px;
+          }
+          #mapFrame {
+            max-width: 580px;
+            width: 100%;
+            margin: auto;
+          }
+          #digest {
+            margin-top: 26px;
+          }
+        }
+        @media (max-width: 490px) {
+          #postal button {
+            padding: 12px;
+          }
+          #postal {
+            padding-left: 10px;
+          }
+          #mapFrame {
+            padding: 11px;
+          }
+          #mapFrame .mrow:first-child {
+            flex-wrap: wrap;
+            gap: 5px;
+          }
+          #placePicker {
+            width: 100%;
+            max-width: none;
+          }
+          #mapFrame .mrow:last-child {
+            flex-wrap: wrap;
+          }
+          #mapFrame #hover {
+            flex: 1 1 125px;
+          }
+          .numbers b {
+            overflow-wrap: anywhere;
+          }
+          .numbers a {
+            min-width: 0;
+          }
+          @media (max-width: 345px) {
+            .numbers {
+              grid-template-columns: 1fr;
+            }
+          }
+
+          .numbers {
+            gap: 8px;
+          }
+          .numbers a {
+            padding: 13px;
+          }
+          .numbers b {
+            font-size: 21px;
+          }
+          .numbers small {
+            font-size: 13px;
+          }
+          .numbers strong {
+            font-size: 15px;
+          }
+          .welcome p {
+            font-size: 16px;
+          }
+          .contact {
+            gap: 14px;
+          }
+          #postal input {
+            font-size: 17px;
+          }
+        }
+      </style>
+      <section class="welcome">
         <div>
-          <div class="eyebrow" data-es="Herramientas de finanzas personales">
-            Personal finance tools
+          <div class="eyebrow" data-es="Bienvenido · Finanzas personales">
+            Welcome · Personal finance
           </div>
           <h1>
-            <span data-es="¿Cuánto cuesta">What does it</span><br /><em
-              data-es="en realidad?"
-              >really cost?</em
+            <span data-es="Tu dinero,">Your money,</span> <br /><em
+              data-es="según tu zona."
+              >in your ZIP.</em
             >
           </h1>
           <p
-            class="bio"
-            data-es="Compara el costo de manejar, rentar, comprar o invertir. Ajusta los datos y revisa las fuentes de cada cálculo."
+            data-es="Explora cuánto cuesta vivir y trasladarte en tu zona. Usa un código de EE. UU. de 3 o 5 dígitos o elige un punto del mapa."
           >
-            Compare driving costs, housing, loans and stock returns. Change the
-            numbers and see where each estimate comes from.
+            See what housing and commuting could cost near you. Enter a 3- or
+            5-digit US ZIP or pick a point on the map.
           </p>
-          <div class="actions">
-            <a
-              class="cta"
-              data-dest="/commute/"
-              href="/commute/"
-              data-es="Comparar autos"
-              >Compare car costs</a
-            ><a
-              class="textlink"
-              data-dest="/housing/"
-              href="/housing/"
-              data-es="Rentar o comprar"
-              >Rent or buy</a
-            >
+          <form id="postal" novalidate>
+            <input
+              id="areaCode"
+              inputmode="numeric"
+              maxlength="5"
+              autocomplete="off"
+              value="92101"
+              aria-label="ZIP"
+              aria-describedby="locationError"
+            /><button type="submit" data-es="Ver costos →">See costs →</button>
+          </form>
+          <div class="exampleRow">
+            <span data-es="Prueba un ZIP">Try an example ZIP</span
+            ><button data-zip="92101">92101</button
+            ><button data-zip="10001">10001</button
+            ><button data-zip="60601">60601</button>
+          </div>
+          <p id="locationError" role="alert"></p>
+          <a
+            href="#tour"
+            style="
+              display: inline-block;
+              font-size: 15px;
+              color: #b7e5ff;
+              text-decoration: underline;
+              text-underline-offset: 4px;
+            "
+            data-es="Para empleadores · Recorrido de 60 segundos ↓"
+            >For hiring teams · Take the 60-second tour ↓</a
+          >
+        </div>
+        <div id="mapFrame">
+          <div class="mrow">
+            <label for="placePicker" data-es="Explora el mapa"
+              >Explore the map</label
+            ><select id="placePicker"></select>
+          </div>
+          <canvas
+            id="dotmap"
+            width="1800"
+            height="1000"
+            role="img"
+            aria-describedby="hover"
+            aria-label="US ZIP map"
+          ></canvas>
+          <div class="mrow">
+            <span id="hover"></span
+            ><button class="fact" id="fun" data-es="¿Sabías que…?">
+              Did you know?
+            </button>
           </div>
         </div>
-      </div>
+      </section>
+      <dialog id="factbox" aria-labelledby="factTitle">
+        <div class="eyebrow" id="factTitle" data-es="Un dato para recordar">
+          One thing to remember
+        </div>
+        <p id="facttext"></p>
+        <div class="mrow">
+          <button class="mvchip" id="nextFact" data-es="Otro dato">
+            Another fact</button
+          ><button class="mvchip" id="closeFact" data-es="Cerrar">Close</button>
+        </div>
+      </dialog>
+      <section id="digest" tabindex="-1">
+        <div class="mrow">
+          <h2 id="town" aria-live="polite"></h2>
+          <a
+            class="mvchip"
+            id="approach"
+            data-dest="/lab/"
+            href="/lab/"
+            data-es="Simula un aumento →"
+            >Test a raise →</a
+          >
+        </div>
+        <p id="summary"></p>
+        <div class="numbers" id="stats"></div>
+        <details style="margin-top: 14px">
+          <summary
+            style="cursor: pointer; color: #c7dbf7"
+            data-es="Datos actualizados el 26 dic 2026 · Fuentes y supuestos"
+          >
+            Data updated Dec 26, 2026 · Sources and assumptions
+          </summary>
+          <p id="sdat"></p>
+        </details>
+      </section>
+      <section id="tour">
+        <div>
+          <div
+            class="eyebrow"
+            data-es="Para empleadores · Recorrido de 60 segundos"
+          >
+            For hiring teams · 60-second tour
+          </div>
+          <h2>Marco Venegas</h2>
+          <p
+            data-es="Busco un puesto sénior de análisis de negocios o inteligencia empresarial en fintech. Convierto datos operativos en informes para directivos en inglés y español."
+          >
+            I’m targeting senior business and BI analyst roles in fintech. I
+            turn operational data into executive reporting in English and
+            Spanish.
+          </p>
+          <div class="contact">
+            <a data-dest="/resume/" href="/resume/" data-es="Currículum"
+              >Résumé</a
+            ><a href="https://www.linkedin.com/in/marcovenegas95">LinkedIn</a
+            ><a href="https://github.com/marco95vs/marcovenegas.com">GitHub</a
+            ><a href="mailto:marco95vs@gmail.com" data-es="Correo">Email</a>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow" data-es="Empieza aquí · Costos de traslado">
+            Start here · Car costs
+          </div>
+          <h2 data-es="¿A qué tarifa conviene un híbrido?">
+            When does a hybrid beat an EV?
+          </h2>
+          <p id="miniStudy"></p>
+          <figure id="tourBars">
+            <figcaption
+              data-es="Energía al mes · 40 millas al día, 250 días al año"
+            >
+              Monthly energy · 40 miles a day, 250 days a year
+            </figcaption>
+            <div id="barRows" style="display: grid; gap: 9px"></div>
+          </figure>
+          <a
+            class="feature"
+            id="startHere"
+            href="/commute/"
+            data-es="Ver la gráfica →"
+            >Explore the chart →</a
+          >
+          &nbsp;
+          <a
+            href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/sql/portfolio.sql"
+            data-es="Ver SQL"
+            >View SQL</a
+          >
+        </div>
+      </section>
+      <h2 class="blocktitle" data-es="Elige una decisión">Pick a decision</h2>
       <div class="quick">
+        <a href="/lab/" data-dest="/lab/"
+          ><svg viewBox="0 0 32 32"><path d="M5 25V14M15 25V9M25 25V4" /></svg>
+          <div>
+            <strong data-es="¿Me alcanza el aumento?"
+              >Will the raise cover rent?</strong
+            >
+            <p
+              data-es="Simula el cambio en tu presupuesto y el costo de esperar."
+            >
+              Model a raise, cut a recurring cost or test a three-year delay.
+            </p>
+          </div></a
+        >
+        <a href="/lab/#quiz" data-dest="/lab/#quiz"
+          ><svg viewBox="0 0 32 32">
+            <circle cx="16" cy="16" r="13" />
+            <path d="M12 12a4 4 0 1 1 6 3l-2 2v2m0 4v1" />
+          </svg>
+          <div>
+            <strong data-es="¿Por dónde empiezo?">Which tool fits you?</strong>
+            <p data-es="Responde cinco preguntas sin guardar datos.">
+              Take the five-question money quiz. Answers stay off the record.
+            </p>
+          </div></a
+        >
         <a data-dest="/commute/" href="/commute/"
           ><svg viewBox="0 0 32 32">
             <path
@@ -694,10 +1218,8 @@
           </svg>
           <div>
             <strong data-es="Rendimiento de acciones">Stock returns</strong>
-            <p
-              data-es="Compara el crecimiento de una inversión a 10, 20, 30, 40 o 50 años."
-            >
-              Compare how an investment grew over 10, 20, 30, 40 or 50 years.
+            <p data-es="Compara 92 series en plazos de 1 a 100 años.">
+              Compare 92 market series over periods from 1 to 100 years.
             </p>
           </div></a
         >
@@ -832,6 +1354,60 @@
           ></a>
         </div>
       </section>
+      <section class="caseNotes">
+        <div lang="en">
+          <details>
+            <summary>Behind the analysis</summary>
+            <p>
+              <b>What surprised me</b> · The sample ZIPs in San Diego’s 921 area
+              show a $490 median monthly step from one bedroom to two. Chicago’s
+              606 sample shows $255.
+            </p>
+            <p>
+              <b>What I got wrong</b> · A three-digit lookup can cross a state
+              line. Four prefixes did. The calculator asks for five digits there
+              so it can choose the right state.
+            </p>
+          </details>
+          <small
+            >Data updated Dec 26, 2026 ·
+            <a href="https://github.com/marco95vs/marcovenegas.com#readme"
+              >Sources and assumptions</a
+            >
+            ·
+            <a
+              href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/sql/decision_cases.sql"
+              >decision_cases.sql</a
+            ></small
+          >
+        </div>
+        <div lang="es">
+          <details>
+            <summary>Detrás del análisis</summary>
+            <p>
+              <b>Lo que me sorprendió</b> · En la muestra de la zona 921 de San
+              Diego, la mediana del aumento mensual al pasar de una a dos
+              recámaras es de $490. En la zona 606 de Chicago es de $255.
+            </p>
+            <p>
+              <b>Lo que corregí</b> · Cuatro prefijos abarcan más de un estado.
+              En esos casos la herramienta pide los cinco dígitos para
+              identificar el estado.
+            </p>
+          </details>
+          <small
+            >Datos actualizados el 26 dic 2026 ·
+            <a href="https://github.com/marco95vs/marcovenegas.com#readme"
+              >Fuentes y supuestos</a
+            >
+            ·
+            <a
+              href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/sql/decision_cases.sql"
+              >decision_cases.sql</a
+            ></small
+          >
+        </div>
+      </section>
     </main>
     <footer class="wrap">
       <span>© Marco Venegas</span
@@ -913,74 +1489,23 @@
           (es ? "Finanzas personales" : "Personal finance");
         for (const [node, english] of entries)
           node.textContent = es ? node.dataset.es : english;
-        for (const b of document.querySelectorAll("button"))
+        for (const b of document.querySelectorAll("#mvbar button"))
           b.setAttribute(
             "aria-pressed",
             b.lang === document.documentElement.lang,
           );
         refresh();
       }
-      for (const b of document.querySelectorAll("button"))
+      for (const b of document.querySelectorAll("#mvbar button"))
         b.onclick = () => setLanguage(b.lang === "es");
+      MV.restore(["rate"]);
       el("rate").oninput = refresh;
+      MV.share("study", () => ({ rate: el("rate").value }));
       setLanguage(new URLSearchParams(location.search).get("lang") === "es");
-
-      // Decorative wireframe of a twisted ring. This is separate from the chart.
-      const canvas = document.querySelector("canvas"),
-        ctx = canvas.getContext("2d");
-      const motion = matchMedia("(prefers-reduced-motion: reduce)");
-      let start, frame;
-      function draw(time) {
-        const w = canvas.clientWidth,
-          h = canvas.clientHeight;
-        const scale = Math.min(devicePixelRatio, 2);
-        if (!w || !h) return;
-        canvas.width = w * scale;
-        canvas.height = h * scale;
-        ctx.scale(scale, scale);
-        ctx.translate(w * 0.54, h * 0.5);
-        const size = Math.min(w * 0.47, h * 0.45);
-        ctx.scale(size, size);
-        ctx.rotate(-0.47);
-        const twoPi = 2 * Math.PI,
-          phase = motion.matches ? 0 : Math.min((time - start) / 4600, 1);
-        const spin = 0.34 * Math.sin((phase * Math.PI) / 2);
-        const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1.09);
-        glow.addColorStop(0, "#090e1b");
-        glow.addColorStop(0.55, "#222a52");
-        glow.addColorStop(1, "#090e1b00");
-        ctx.fillStyle = glow;
-        ctx.fillRect(-1.2, -1.2, 2.4, 2.4);
-        for (let i = 0; i < 148; i++) {
-          const u = (i / 148) * twoPi;
-          ctx.beginPath();
-          for (let j = 0; j <= 176; j++) {
-            const t = (j / 176) * twoPi;
-            const twist = t * 2 + spin;
-            const ribbon = 0.39 * Math.cos(u),
-              rim = 0.12 * Math.sin(u);
-            const r = 0.76 + ribbon * Math.cos(twist) - rim * Math.sin(twist);
-            const z = ribbon * Math.sin(twist) + rim * Math.cos(twist);
-            const x = r * Math.cos(t),
-              y = r * Math.sin(t) * 0.72 + z * 0.72;
-            if (j === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.lineWidth = 0.0027;
-          ctx.strokeStyle =
-            i < 74 ? "rgba(113,214,255,.56)" : "rgba(172,133,255,.5)";
-          ctx.stroke();
-        }
-        if (!motion.matches && phase < 1) frame = requestAnimationFrame(draw);
-      }
-      function begin() {
-        cancelAnimationFrame(frame);
-        start = performance.now();
-        frame = requestAnimationFrame(draw);
-      }
-      window.addEventListener("resize", begin);
-      motion.addEventListener("change", begin);
-      begin();
     </script>
+    <script src="/commute/model.js"></script>
+    <script src="/housing/model.js"></script>
+    <script src="/stocks/model.js"></script>
+    <script src="/home.js"></script>
   </body>
 </html>
