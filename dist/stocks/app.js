@@ -201,8 +201,8 @@ function panels(selected) {
     current.length === 2
       ? Math.abs(gap) < 0.005
         ? t(
-            "Both annualized returns round to the same rate.",
-            "Los rendimientos compuestos son equivalentes.",
+            "The annualized returns differ by less than 0.005 percentage points.",
+            "La diferencia anualizada es menor a 0.005 puntos porcentuales.",
           )
         : label(current[gap > 0 ? 0 : 1].symbol) +
           t(" led by ", " superó a la otra opción por ") +
@@ -427,9 +427,12 @@ $("export").onclick = () => {
   const a = document.createElement("a");
   a.download = "returns-through-" + endYear + ".csv";
   a.href = URL.createObjectURL(
-    new Blob([marketCSV(data, $("amount").valueAsNumber, endYear, es)], {
-      type: "text/csv;charset=utf-8",
-    }),
+    new Blob(
+      ["\ufeff" + marketCSV(data, $("amount").valueAsNumber, endYear, es)],
+      {
+        type: "text/csv;charset=utf-8",
+      },
+    ),
   );
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
