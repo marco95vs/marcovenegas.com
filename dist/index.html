@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marco Venegas | Business analytics</title>
+    <meta
+      name="description"
+      content="Bilingual business analyst focused on staffing, financial modeling and executive reporting. Explore a working comparison of borrowing and investment decisions."
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #0a0e0c;
+        --white: #f5f7ef;
+        --lime: #acfa61;
+        --muted: #b0bdb7;
+        --hair: #303731;
+        font:
+          16px/1.55 Arial,
+          Helvetica,
+          sans-serif;
+        background: var(--ink);
+        color: var(--white);
+        scroll-behavior: smooth;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      .wrap {
+        width: min(1170px, 90%);
+        margin: auto;
+      }
+      nav,
+      nav a,
+      .languages,
+      .bar,
+      .cta,
+      footer,
+      .meter,
+      .actions {
+        display: flex;
+        align-items: center;
+      }
+      nav {
+        gap: 38px;
+        min-height: 78px;
+        border-bottom: 1px solid var(--hair);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 6px;
+      }
+      nav a {
+        font-size: 15px;
+        font-weight: 500;
+        gap: 12px;
+      }
+      nav a:hover,
+      .textlink:hover {
+        color: var(--lime);
+      }
+      .brand {
+        margin-right: auto;
+        letter-spacing: -0.035em;
+        font-size: 19px;
+        font-weight: 600;
+      }
+      .languages {
+        border: 1px solid #37403b;
+        border-radius: 35px;
+        padding: 3px;
+      }
+      .languages button {
+        font-size: 14px;
+        font-weight: 600;
+        border-radius: 24px;
+        padding: 4px 10px;
+        border: 0;
+        background: none;
+        color: var(--muted);
+      }
+      .languages [aria-pressed="true"] {
+        background: var(--white);
+        color: var(--ink);
+      }
+      .hero {
+        min-height: 540px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        isolation: isolate;
+        padding: 65px 0 66px;
+      }
+      .art {
+        position: absolute;
+        inset: 0 -5% 0 38%;
+        overflow: hidden;
+        z-index: -1;
+        pointer-events: none;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .eyebrow {
+        font:
+          500 13px/1.5 "SFMono-Regular",
+          Consolas,
+          monospace;
+        text-transform: uppercase;
+        color: var(--lime);
+        letter-spacing: 0.13em;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .eyebrow:before {
+        content: "";
+        width: 27px;
+        height: 1px;
+        background: currentColor;
+      }
+      h1 {
+        font-weight: 500;
+        font-size: clamp(80px, 8.4vw, 118px);
+        line-height: 0.91;
+        letter-spacing: -0.079em;
+        margin: 23px 0 25px -5px;
+      }
+      h1 em {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: normal;
+        letter-spacing: -0.061em;
+      }
+      .bio {
+        font-size: clamp(17px, 1.42vw, 20px);
+        color: #c6cfc9;
+        max-width: 455px;
+        line-height: 1.55;
+        text-wrap: pretty;
+      }
+      .actions {
+        gap: 24px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+      .cta {
+        display: inline-flex;
+        gap: 10px;
+        background: var(--lime);
+        color: #0b180d;
+        min-height: 47px;
+        border-radius: 30px;
+        justify-content: center;
+        padding: 11px 22px;
+        font-weight: 600;
+        font-size: 15px;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .cta:hover {
+        background: #c6ff90;
+        transform: translateY(-2px);
+      }
+      .textlink {
+        font-size: 15px;
+        border-bottom: 1px solid #77837b;
+        line-height: 1.65;
+      }
+      section {
+        scroll-margin-top: 20px;
+      }
+      #study {
+        border-top: 1px solid var(--hair);
+        padding: 60px 0 68px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1.14fr;
+        gap: 7%;
+        align-items: center;
+      }
+      h2 {
+        font-weight: 500;
+        font-size: clamp(36px, 3.8vw, 54px);
+        line-height: 1.07;
+        letter-spacing: -0.055em;
+        text-wrap: balance;
+        margin: 19px 0;
+      }
+      p {
+        color: var(--muted);
+        font-size: 17px;
+        text-wrap: pretty;
+      }
+      .story p + p {
+        margin-top: 14px;
+      }
+      .story a:not(.cta) {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .story .cta {
+        margin-top: 26px;
+      }
+      figure {
+        border: 1px solid #344038;
+        background:
+          radial-gradient(ellipse at 96% 0%, #263422, transparent 64%), #141a16;
+        padding: 30px 32px;
+        border-radius: 22px;
+        box-shadow: 0 20px 70px #0002;
+      }
+      figcaption {
+        font-size: 15px;
+        color: #e5ece4;
+      }
+      output {
+        display: block;
+        font-size: clamp(38px, 3.8vw, 54px);
+        font-variant-numeric: tabular-nums;
+        color: var(--lime);
+        letter-spacing: -0.045em;
+        line-height: 1.3;
+      }
+      .bar {
+        justify-content: space-between;
+        gap: 8px;
+        margin: 20px 0 9px;
+        font-size: 15px;
+      }
+      .bar b {
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+        color: #f4f7f2;
+      }
+      .meter {
+        background: #303832;
+        height: 10px;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .meter i {
+        height: 100%;
+        border-radius: inherit;
+        background: #acfa61;
+      }
+      #other {
+        background: #ffad78;
+      }
+      .control {
+        border-top: 1px solid #364238;
+        margin-top: 25px;
+        padding: 1px 0 0;
+      }
+      #rate {
+        width: 100%;
+        margin: 4px 0 0;
+        accent-color: var(--lime);
+        cursor: pointer;
+      }
+      #pct {
+        font-family: monospace;
+        color: #ffb27f;
+        font-size: 17px;
+      }
+      .scale {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      #about {
+        padding: 60px 0;
+        align-items: start;
+        border-top: 1px solid var(--hair);
+      }
+      h3 {
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        margin-bottom: 5px;
+      }
+      article + article {
+        border-top: 1px solid var(--hair);
+        padding-top: 22px;
+        margin-top: 22px;
+      }
+      article p {
+        font-size: 16px;
+      }
+      footer {
+        border-top: 1px solid var(--hair);
+        justify-content: space-between;
+        padding: 26px 0 38px;
+        color: var(--muted);
+        font-size: 14px;
+        gap: 15px;
+      }
+      @media (max-width: 920px) {
+        .split {
+          gap: 4%;
+        }
+        .bio {
+          max-width: 390px;
+        }
+        .art {
+          left: 39%;
+        }
+        figure {
+          padding: 24px;
+        }
+        .hero {
+          min-height: 490px;
+        }
+        .bar {
+          font-size: 14px;
+        }
+        nav {
+          gap: 24px;
+        }
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          width: 89%;
+        }
+        nav {
+          min-height: 66px;
+          gap: 14px;
+        }
+        .brand {
+          font-size: 17px;
+          gap: 7px;
+        }
+        .brand svg {
+          width: 31px;
+        }
+        nav > a:not(.brand) {
+          display: none;
+        }
+        .hero {
+          padding: 42px 0 32px;
+          display: block;
+        }
+        .hero h1 {
+          font-size: clamp(68px, 14vw, 86px);
+          margin: 20px 0 22px -3px;
+        }
+        .art {
+          inset: 0 -6% auto auto;
+          width: 67%;
+          height: 275px;
+          opacity: 0.68;
+          mask-image: linear-gradient(90deg, transparent, #000 80%);
+        }
+        .bio {
+          max-width: 470px;
+          font-size: 17px;
+        }
+        .eyebrow {
+          font-size: 12px;
+        }
+        .actions {
+          gap: 17px;
+          margin-top: 23px;
+        }
+        .cta {
+          padding: 10px 16px;
+        }
+        .split {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        #study,
+        #about {
+          padding: 38px 0;
+        }
+        h2 {
+          font-size: 36px;
+        }
+        figure {
+          padding: 22px;
+        }
+        footer {
+          font-size: 13px;
+        }
+        .story p {
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 495px) {
+        .art {
+          height: 216px;
+          width: 55%;
+          top: 30px;
+          right: -6%;
+          opacity: 0.65;
+          mask-image: linear-gradient(90deg, transparent 4%, #000 90%);
+        }
+        .actions {
+          gap: 14px;
+        }
+        .brand {
+          font-size: 16px;
+        }
+        .hero h1 {
+          font-size: 18vw;
+        }
+        .textlink,
+        .cta {
+          font-size: 14px;
+        }
+        .hero {
+          padding-bottom: 39px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        :root {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <nav class="wrap">
+      <a href="#top" class="brand"
+        ><svg
+          width="40"
+          height="32"
+          viewBox="0 0 48 36"
+          fill="none"
+          stroke="#acfa61"
+          stroke-width="4"
+          aria-hidden="true"
+        >
+          <path d="M2 30 10 6l10 21 8-21 10 21 8-21" /></svg
+        >Marco Venegas</a
+      >
+      <a href="#study" data-es="Análisis">Case study</a>
+      <a href="#about" data-es="Experiencia">Experience</a>
+      <div class="languages">
+        <button lang="en" aria-label="English" aria-pressed="true">EN</button
+        ><button lang="es" aria-label="Español" aria-pressed="false">ES</button>
+      </div>
+    </nav>
+    <main class="wrap">
+      <div class="hero">
+        <div class="art" aria-hidden="true"><canvas></canvas></div>
+        <div>
+          <div class="eyebrow" data-es="Analista sénior de programas">
+            Senior program analyst
+          </div>
+          <h1>Marco<br /><em>Venegas</em></h1>
+          <p
+            class="bio"
+            data-es="Ayudo a equipos del sector salud a planificar su personal. Analizo la demanda, preparo pronósticos y presento resultados en inglés y español."
+          >
+            I help healthcare teams plan staffing by analyzing demand,
+            forecasting needs and presenting results in English and Spanish.
+          </p>
+          <div class="actions">
+            <a class="cta" href="#study" data-es="Ver el análisis"
+              >Explore the study</a
+            ><a href="#about" class="textlink" data-es="Mi experiencia"
+              >My experience</a
+            >
+          </div>
+        </div>
+      </div>
+      <section class="split" id="study">
+        <div class="story">
+          <div class="eyebrow" data-es="Caso práctico · Finanzas">
+            Case study · Consumer finance
+          </div>
+          <h2 data-es="¿Cuánto cuesta una tasa más alta?">
+            What does a higher rate really cost?
+          </h2>
+          <p id="finding">
+            On a $30,000 loan over 60 months, moving from 7.54% to 11% adds
+            $50.56 to the monthly payment. Over five years, that adds up to
+            $3,033.83 in extra interest.
+          </p>
+          <p>
+            <span data-es="La referencia del 7.54% proviene de "
+              >The 7.54% benchmark comes from </span
+            ><a
+              href="https://fred.stlouisfed.org/series/RIFLPBCIANM60NM"
+              rel="noopener noreferrer"
+              target="_blank"
+              >FRED</a
+            ><span
+              data-es=" y corresponde a créditos para autos nuevos a 60 meses en bancos comerciales de EE. UU. en agosto de 2026. La segunda tasa es hipotética. Se excluyen impuestos y comisiones."
+            >
+              for 60-month new-car loans at U.S. commercial banks in August
+              2026. The second rate is hypothetical. Taxes and fees are
+              excluded.</span
+            >
+          </p>
+          <a class="cta" id="tool" href="/loans/" data-es="Abrir el comparador"
+            >Open loan comparison</a
+          >
+        </div>
+        <figure>
+          <figcaption id="caption">
+            Additional interest over 60 months
+          </figcaption>
+          <output for="rate" id="cost" aria-labelledby="caption"
+            >$3,033.83</output
+          >
+          <div class="bar">
+            <span data-es="Referencia · 7.54%">Benchmark · 7.54%</span
+            ><b id="base"></b>
+          </div>
+          <div class="meter"><i id="fixed"></i></div>
+          <div class="bar"><span id="hypo"></span><b id="total"></b></div>
+          <div class="meter"><i id="other"></i></div>
+          <div class="control">
+            <div class="bar">
+              <label for="rate" data-es="Ajusta la tasa anual"
+                >Adjust the annual rate</label
+              ><b id="pct">11.00%</b>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="20"
+              step="0.01"
+              id="rate"
+              value="11"
+            />
+            <div class="scale"><span>0%</span><span>20%</span></div>
+          </div>
+        </figure>
+      </section>
+      <section class="split" id="about">
+        <div>
+          <div class="eyebrow" data-es="Experiencia">Experience</div>
+          <h2 data-es="Análisis operativo y financiero">
+            Operations &amp; analytics
+          </h2>
+          <p
+            data-es="Formación en negocios internacionales. Trabajo con Excel, Power Query, SQL y Power BI."
+          >
+            My background is in international business. I work with Excel, Power
+            Query, SQL and Power BI.
+          </p>
+        </div>
+        <div>
+          <article>
+            <h3>Aya Healthcare</h3>
+            <p
+              data-es="Analizo tendencias de personal, automatizo informes y preparo revisiones trimestrales para clientes del sector salud."
+            >
+              I analyze workforce trends, automate recurring reports and present
+              quarterly business reviews to healthcare clients.
+            </p>
+          </article>
+          <article>
+            <h3>Hyundai</h3>
+            <p
+              data-es="Preparé informes de cumplimiento y revisé datos operativos para identificar excepciones que requerían seguimiento."
+            >
+              I prepared compliance reports and reviewed operational data for
+              exceptions that needed follow-up.
+            </p>
+          </article>
+          <article>
+            <h3 data-es="Cómo desarrollé este proyecto">
+              Building this project
+            </h3>
+            <p
+              data-es="Con ayuda de IA, desarrollé un modelo bilingüe de amortización. Una consulta en SQL verifica los pagos de forma independiente. Puedes descargar los resultados mensuales en CSV para revisarlos en Excel."
+            >
+              I used AI to help build this bilingual loan model. A separate SQL
+              calculation checks the monthly payments. The calculator exports
+              month-by-month results to CSV for review in Excel.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© Marco Venegas</span
+      ><a class="textlink" href="#top" data-es="Volver arriba">Back to top</a>
+    </footer>
+    <script src="/model.js"></script>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const entries = [...document.querySelectorAll("[data-es]")].map(
+        (node) => [node, node.textContent],
+      );
+      const usd = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      });
+      let spanish = false;
+      function refresh() {
+        const rate = Number(el("rate").value);
+        const { interest, secondInterest } = calc(0, 30000, 60, 7.54, rate);
+        const diff = secondInterest - interest,
+          maximum = Math.max(interest, secondInterest);
+        const pct = rate.toFixed(2) + "%";
+        const monthly = usd.format(Math.abs(diff) / 60);
+        const interestDelta = usd.format(Math.abs(diff));
+        el("finding").textContent = spanish
+          ? "En un préstamo de $30,000 a 60 meses, " +
+            (rate === 7.54
+              ? "las dos tasas son iguales y el costo es el mismo."
+              : "pasar del 7.54% al " +
+                pct +
+                (diff > 0 ? " aumenta" : " reduce") +
+                " el pago mensual en " +
+                monthly +
+                ". En cinco años pagas " +
+                interestDelta +
+                (diff > 0 ? " más" : " menos") +
+                " en intereses.")
+          : "On a $30,000 loan over 60 months, " +
+            (rate === 7.54
+              ? "both rates are equal and the cost is the same."
+              : "moving from 7.54% to " +
+                pct +
+                (diff > 0 ? " raises" : " lowers") +
+                " your monthly payment by " +
+                monthly +
+                ". Over five years you pay " +
+                interestDelta +
+                (diff > 0 ? " more" : " less") +
+                " in interest.");
+        el("base").textContent = usd.format(interest);
+        el("total").textContent = usd.format(secondInterest);
+        el("fixed").style.width = (interest / maximum) * 100 + "%";
+        el("other").style.width = (secondInterest / maximum) * 100 + "%";
+        el("cost").textContent = usd.format(Math.abs(diff));
+        el("caption").textContent =
+          diff < -0.005
+            ? spanish
+              ? "Ahorro en intereses en 60 meses"
+              : "Interest saved over 60 months"
+            : spanish
+              ? "Interés adicional en 60 meses"
+              : "Additional interest over 60 months";
+        el("hypo").textContent = (spanish ? "Ejemplo · " : "Scenario · ") + pct;
+        el("rate").setAttribute("aria-valuetext", pct);
+        el("pct").textContent = pct;
+        el("tool").href =
+          "/loans/?" + (spanish ? "lang=es&" : "") + "rate=" + rate;
+      }
+      function setLanguage(es) {
+        spanish = es;
+        document.documentElement.lang = es ? "es" : "en";
+        document.title =
+          "Marco Venegas | " +
+          (es ? "Análisis de negocios" : "Business analytics");
+        for (const [node, english] of entries)
+          node.textContent = es ? node.dataset.es : english;
+        for (const b of document.querySelectorAll("button"))
+          b.setAttribute(
+            "aria-pressed",
+            b.lang === document.documentElement.lang,
+          );
+        refresh();
+      }
+      for (const b of document.querySelectorAll("button"))
+        b.onclick = () => setLanguage(b.lang === "es");
+      el("rate").oninput = refresh;
+      setLanguage(new URLSearchParams(location.search).get("lang") === "es");
+
+      // Decorative wireframe of a twisted ring. This is separate from the chart.
+      const canvas = document.querySelector("canvas"),
+        ctx = canvas.getContext("2d");
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      let start, frame;
+      function draw(time) {
+        const w = canvas.clientWidth,
+          h = canvas.clientHeight;
+        const scale = Math.min(devicePixelRatio, 2);
+        if (!w || !h) return;
+        canvas.width = w * scale;
+        canvas.height = h * scale;
+        ctx.scale(scale, scale);
+        ctx.translate(w * 0.54, h * 0.5);
+        const size = Math.min(w * 0.47, h * 0.45);
+        ctx.scale(size, size);
+        ctx.rotate(-0.47);
+        const twoPi = 2 * Math.PI,
+          phase = motion.matches ? 0 : Math.min((time - start) / 4600, 1);
+        const spin = 0.34 * Math.sin((phase * Math.PI) / 2);
+        const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1.09);
+        glow.addColorStop(0, "#0a0e0c");
+        glow.addColorStop(0.55, "#172919");
+        glow.addColorStop(1, "#0a0e0c00");
+        ctx.fillStyle = glow;
+        ctx.fillRect(-1.2, -1.2, 2.4, 2.4);
+        for (let i = 0; i < 148; i++) {
+          const u = (i / 148) * twoPi;
+          ctx.beginPath();
+          for (let j = 0; j <= 176; j++) {
+            const t = (j / 176) * twoPi;
+            const twist = t * 2 + spin;
+            const ribbon = 0.39 * Math.cos(u),
+              rim = 0.12 * Math.sin(u);
+            const r = 0.76 + ribbon * Math.cos(twist) - rim * Math.sin(twist);
+            const z = ribbon * Math.sin(twist) + rim * Math.cos(twist);
+            const x = r * Math.cos(t),
+              y = r * Math.sin(t) * 0.72 + z * 0.72;
+            if (j === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.lineWidth = 0.0027;
+          ctx.strokeStyle =
+            i < 74 ? "rgba(167,249,102,.53)" : "rgba(74,194,170,.32)";
+          ctx.stroke();
+        }
+        if (!motion.matches && phase < 1) frame = requestAnimationFrame(draw);
+      }
+      function begin() {
+        cancelAnimationFrame(frame);
+        start = performance.now();
+        frame = requestAnimationFrame(draw);
+      }
+      window.addEventListener("resize", begin);
+      motion.addEventListener("change", begin);
+      begin();
+    </script>
+  </body>
+</html>
