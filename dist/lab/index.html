@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Money scenarios | Marco Venegas</title>
+    <meta
+      name="description"
+      content="A raise, a daily habit or three years of waiting. Explore in English or Spanish with Marco Venegas."
+    />
+    <meta property="og:title" content="Money scenarios | Marco Venegas" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="A raise, a daily habit or three years of waiting. English and Spanish."
+    />
+    <meta property="og:url" content="https://marcovenegas.com/lab/" />
+    <meta
+      property="og:image"
+      content="https://marcovenegas.com/previews/lab.png"
+    />
+    <meta property="og:image:alt" content="Marco Venegas · What if?" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23f2b7df'/%3E%3Ctext x='20' y='30' font-family='Arial' font-weight='bold' font-size='27' text-anchor='middle' fill='%230b1223'%3E%3F%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: #090e1b;
+        color: #eef6ff;
+        color-scheme: dark;
+        font:
+          16px/1.55 Arial,
+          sans-serif;
+      }
+      body {
+        margin: auto;
+        width: min(1120px, 92%);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(43px, 6vw, 75px);
+        letter-spacing: -0.06em;
+        line-height: 1.05;
+        font-weight: 500;
+        max-width: 820px;
+      }
+      h2 {
+        font-size: clamp(23px, 3vw, 32px);
+        letter-spacing: -0.035em;
+        line-height: 1.12;
+        font-weight: 500;
+      }
+      p,
+      small,
+      label {
+        color: #c2d0e4;
+      }
+      p {
+        margin: 12px 0;
+      }
+      a {
+        color: #94dfff;
+      }
+      main {
+        padding: 46px 0;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button,
+      summary {
+        cursor: pointer;
+      }
+      #tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 26px;
+      }
+      #work,
+      #quiz {
+        background: linear-gradient(125deg, #14243d, #101626);
+        border: 1px solid #304363;
+        border-radius: 22px;
+        padding: clamp(18px, 3vw, 32px);
+        margin: 22px 0;
+      }
+      #work {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 36px;
+      }
+      #fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        align-items: end;
+        margin-top: 23px;
+      }
+      label {
+        font-size: 15px;
+        display: block;
+      }
+      input {
+        min-width: 0;
+        width: 100%;
+        background: #0a1426;
+        color: white;
+        padding: 13px 10px;
+        border-radius: 12px;
+        border: 1px solid #516480;
+        display: block;
+        margin-top: 6px;
+        font-size: 17px;
+      }
+      input:invalid {
+        border-color: #ff997a;
+      }
+      .num {
+        font-variant-numeric: tabular-nums;
+      }
+      #big {
+        font-size: clamp(34px, 4vw, 55px);
+        line-height: 1.15;
+        color: #9aeaff;
+        letter-spacing: -0.04em;
+        overflow-wrap: anywhere;
+      }
+      #ans {
+        background: #0c1425;
+        border-radius: 16px;
+        padding: 20px;
+        min-width: 0;
+      }
+      #title {
+        color: #95ebd6;
+        margin-top: 0;
+        font-size: 19px;
+        line-height: 1.3;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #324058;
+        padding: 10px 0;
+      }
+      .row b {
+        font-weight: 500;
+      }
+      #quiz {
+        scroll-margin-top: 10px;
+        margin-top: 38px;
+      }
+      #options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 22px 0;
+      }
+      #options button {
+        border-radius: 12px;
+        text-align: left;
+      }
+      summary {
+        color: #bbdefe;
+      }
+      #go {
+        margin: 16px 0;
+      }
+      .tag {
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #97e6d8;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 760px) {
+        #work {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        #options {
+          grid-template-columns: 1fr;
+        }
+        #tabs {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        #fields {
+          gap: 10px;
+        }
+        label {
+          font-size: 14px;
+        }
+        #ans {
+          padding: 14px;
+        }
+        .row {
+          flex-wrap: wrap;
+          gap: 4px;
+        }
+        .row b {
+          margin-left: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script src="/nav.js"></script>
+    <main>
+      <div class="tag" data-es="Decisiones cotidianas">Everyday decisions</div>
+      <h1 data-es="¿Qué cambia tu presupuesto?">What moves your budget?</h1>
+      <p
+        data-es="Compara los ejemplos o usa tus propios datos. ¿No sabes por dónde empezar?"
+      >
+        Compare realistic examples or enter your own figures. Unsure where to
+        start?
+      </p>
+      <a href="#quiz" data-es="Haz el test de cinco preguntas ↓"
+        >Take the five-question quiz ↓</a
+      >
+      <div id="tabs"></div>
+      <section id="work">
+        <div>
+          <h2 id="q"></h2>
+          <div id="fields"></div>
+          <p id="basis"></p>
+        </div>
+        <div id="ans" aria-live="polite" class="num"></div>
+      </section>
+      <details>
+        <summary data-es="Datos al 26 dic 2026 · Fuentes y supuestos">
+          Data updated Dec 26, 2026 · Sources and assumptions
+        </summary>
+        <p
+          data-es="Son ejemplos editables. Para un aumento usa la tasa marginal combinada estimada sobre el ingreso adicional. No calcula impuestos por tramos, deducciones o prestaciones. Para el auto, compara el mismo plazo y suma los cargos de cambio por separado."
+        >
+          All inputs are editable examples. Use your estimated combined marginal
+          rate on additional earnings. Tax brackets, deductions and benefits are
+          outside this calculation. Compare car payments over equal terms and
+          check switching costs separately.
+        </p>
+        <p
+          data-es="La espera dura 36 meses. Usamos tasas anuales efectivas constantes sin impuestos ni comisiones. En vivienda, ambos terminan con la misma casa. Quien espera invierte el precio inicial y la diferencia mensual entre costos de propietario y renta, que puede ser negativa. No hay hipoteca ni gastos de compraventa."
+        >
+          Waiting lasts 36 months. Annual effective returns are constant with no
+          taxes or fees. For housing, both paths end with the same home. The
+          person waiting invests the initial price and the monthly difference
+          between owner expenses and rent, which may be negative. No mortgage or
+          transaction costs.
+        </p>
+        <a
+          href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets"
+          >IRS</a
+        >
+        ·
+        <a
+          href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+          >Investor.gov</a
+        >
+        · <a href="https://www.consumerfinance.gov/owning-a-home/">CFPB</a>
+      </details>
+      <section id="quiz">
+        <div class="tag" data-es="Tu estilo financiero">Money personality</div>
+        <h2 id="prompt" tabindex="-1"></h2>
+        <p
+          data-es="Cinco preguntas para elegir una herramienta. No guardamos ni compartimos tus respuestas."
+        >
+          Five questions to find a tool. Your answers are never saved or shared.
+        </p>
+        <div id="options"></div>
+        <div id="go"></div>
+        <button class="mvchip" id="restart" data-es="Reiniciar">
+          Start over
+        </button>
+      </section>
+      <section class="caseNotes">
+        <div lang="en">
+          <details>
+            <summary>Behind the analysis</summary>
+            <p>
+              <b>What surprised me</b> · With a 30% marginal tax assumption and
+              $250 more in monthly bills, a $5,000 annual raise leaves just
+              $41.67 a month.
+            </p>
+            <p>
+              <b>What I got wrong</b> · Assuming idle cash earns zero favors
+              investing now. The model gives cash its own return. Try 4% on
+              savings and a negative investment return to see when waiting wins.
+            </p>
+          </details>
+          <small
+            >Data updated Dec 26, 2026 ·
+            <a href="https://github.com/marco95vs/marcovenegas.com#readme"
+              >Sources and assumptions</a
+            >
+            ·
+            <a
+              href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/lab/model.js"
+              >model.js</a
+            ></small
+          >
+        </div>
+        <div lang="es">
+          <details>
+            <summary>Detrás del análisis</summary>
+            <p>
+              <b>Lo que me sorprendió</b> · Con una tasa marginal del 30% y $250
+              más de gastos mensuales, un aumento anual de $5,000 deja solo
+              $41.67 al mes.
+            </p>
+            <p>
+              <b>Lo que corregí</b> · Suponer que el efectivo no genera
+              intereses favorece invertir hoy. El modelo asigna una tasa al
+              ahorro. Prueba un 4% de ahorro y un rendimiento de inversión
+              negativo para ver cuándo conviene esperar.
+            </p>
+          </details>
+          <small
+            >Datos actualizados el 26 dic 2026 ·
+            <a href="https://github.com/marco95vs/marcovenegas.com#readme"
+              >Fuentes y supuestos</a
+            >
+            ·
+            <a
+              href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/lab/model.js"
+              >model.js</a
+            ></small
+          >
+        </div>
+      </section>
+    </main>
+    <script src="model.js"></script>
+    <script>
+      const el = (id) => document.getElementById(id),
+        tr = MV.tr;
+      let es = new URLSearchParams(location.search).get("lang") === "es";
+      const words = [...document.querySelectorAll("[data-es]")].map((a) => [
+        a,
+        a.textContent,
+      ]);
+      const cases = [
+        [
+          "Raise",
+          "Aumento",
+          "Will a raise cover the move?",
+          "¿Cubre el aumento la mudanza?",
+          [
+            ["Annual raise ($)", "Aumento al año ($)", 5000, 0, 1e7],
+            ["Marginal tax (%)", "Tasa marginal (%)", 30, 0, 100],
+            ["Extra rent / mo", "Renta adicional al mes", 200, -1e5, 1e5],
+            ["Extra travel / mo", "Traslado adicional al mes", 50, -1e5, 1e5],
+          ],
+          "Use the combined tax rate on the extra pay. Negative expenses mean savings.",
+          "Usa la tasa combinada sobre el ingreso extra. Un gasto negativo representa ahorro.",
+        ],
+        [
+          "Coffee vs. car",
+          "Café o auto",
+          "Which change saves more?",
+          "¿Qué cambio ahorra más?",
+          [
+            ["Coffee price ($)", "Precio del café ($)", 6, 0, 500],
+            ["Cups per month", "Tazas al mes", 20, 0, 500],
+            ["Current payment ($)", "Pago actual ($)", 550, 0, 1e5],
+            ["Lower payment ($)", "Pago propuesto ($)", 400, 0, 1e5],
+          ],
+          "Compare skipping those purchases with changing the monthly payment for the same term.",
+          "Compara omitir esas compras con cambiar el pago mensual sin extender el plazo.",
+        ],
+        [
+          "Invest or wait",
+          "Invertir o esperar",
+          "What if you wait three years?",
+          "¿Y si esperas tres años?",
+          [
+            ["Starting cash ($)", "Monto inicial ($)", 10000, 1, 1e8],
+            ["Investment % / yr", "Inversión % anual", 7, -99, 100],
+            ["Savings % / yr", "Ahorro % anual", 4, -99, 100],
+          ],
+          "Try −5% for the investment. Waiting in savings can win when returns fall.",
+          "Prueba −5% para la inversión. Esperar con el dinero en ahorro puede convenir si baja el rendimiento.",
+        ],
+        [
+          "Buy or wait",
+          "Comprar o esperar",
+          "Buy a home with cash now or in three years?",
+          "¿Comprar casa al contado hoy o en tres años?",
+          [
+            ["Cash price ($)", "Precio de contado ($)", 400000, 1, 1e8],
+            ["Price growth % / yr", "Plusvalía % anual", 3, -50, 50],
+            ["Savings % / yr", "Ahorro % anual", 4, -50, 50],
+            ["Rent / mo ($)", "Renta mensual ($)", 2200, 0, 1e6],
+            [
+              "Owner costs / mo ($)",
+              "Gastos del dueño al mes ($)",
+              950,
+              0,
+              1e6,
+            ],
+          ],
+          "Include tax, insurance, repairs and dues. Try flat home prices or a decline.",
+          "Incluye predial, seguro, reparaciones y cuotas. Prueba un precio estable o a la baja.",
+        ],
+      ];
+      const money = (v) =>
+        v.toLocaleString("en-US", { style: "currency", currency: "USD" });
+      let mode = Number(MV.saved.get("scenario")) || 0;
+      if (!Number.isInteger(mode) || !cases[mode]) mode = 0;
+      const cache = cases.map((c) => c[4].map((f) => f[2]));
+      let ids = [],
+        valid = false;
+      function calculate() {
+        const ans = el("ans");
+        valid = ids.every((id) => el(id).validity.valid);
+        if (!valid) {
+          ans.textContent = tr(
+            "Enter a valid number in each field. Check the highlighted amount.",
+            "Ingresa un número válido en cada campo. Revisa la cifra resaltada.",
+          );
+          return;
+        }
+        const a = (cache[mode] = ids.map((id) => el(id).valueAsNumber));
+        let headline, amount, rows, note;
+        if (mode === 0) {
+          const r = choices.raise(...a);
+          amount = r.monthly;
+          headline =
+            amount < 0
+              ? tr(
+                  "The new expenses exceed your raise each month.",
+                  "Los gastos adicionales superan tu aumento mensual.",
+                )
+              : amount === 0
+                ? tr(
+                    "Your raise just covers the change.",
+                    "El aumento cubre justo el cambio.",
+                  )
+                : tr(
+                    "This is what you keep each month after the move.",
+                    "Esto te queda cada mes tras la mudanza.",
+                  );
+          rows = [
+            [tr("After-tax raise", "Aumento neto anual"), r.net],
+            [tr("Annual change", "Cambio anual"), r.annual],
+          ];
+          note =
+            r.threshold >= 0
+              ? tr(
+                  "Break-even rent increase per month is ",
+                  "El aumento mensual de renta que agota el beneficio es ",
+                ) +
+                money(r.threshold) +
+                "."
+              : tr(
+                  "Travel alone exceeds the net raise.",
+                  "El traslado por sí solo supera el aumento neto.",
+                );
+        } else if (mode === 1) {
+          const r = choices.spending(...a);
+          amount = Math.abs(r.difference) * 12;
+          headline =
+            amount < 0.005
+              ? tr(
+                  "These changes save the same amount.",
+                  "Ambos cambios ahorran lo mismo.",
+                )
+              : r.difference > 0
+                ? tr(
+                    "Changing the car payment saves this much more per year.",
+                    "Cambiar el pago del auto ahorra esta cantidad adicional al año.",
+                  )
+                : tr(
+                    "Skipping coffee saves this much more per year.",
+                    "Dejar el café ahorra esta cantidad adicional al año.",
+                  );
+          rows = [
+            [tr("Coffee savings / mo", "Ahorro en café al mes"), r.coffee],
+            [tr("Payment savings / mo", "Ahorro en el pago mensual"), r.car],
+          ];
+          note = tr(
+            "A smaller payment can cost more overall if the loan runs longer.",
+            "Una mensualidad menor puede salir más cara si se extiende el plazo.",
+          );
+        } else {
+          const r = mode === 2 ? choices.wait(...a) : choices.purchase(...a);
+          amount = Math.abs(r.delta);
+          headline =
+            amount < 0.005
+              ? tr("Both paths break even.", "Ambas opciones quedan iguales.")
+              : r.delta < 0
+                ? tr(
+                    "Waiting leaves this much more in three years.",
+                    "Esperar deja esta cantidad adicional en tres años.",
+                  )
+                : tr(
+                    "Acting today leads by this amount in three years.",
+                    "Actuar hoy deja esta ventaja en tres años.",
+                  );
+          rows =
+            mode === 2
+              ? [
+                  [tr("Invested balance", "Saldo invertido"), r.now],
+                  [tr("Savings balance", "Saldo ahorrado"), r.later],
+                ]
+              : [
+                  [tr("Future purchase price", "Precio futuro"), r.future],
+                  [tr("Funds if you wait", "Fondos si esperas"), r.reserve],
+                ];
+          note =
+            mode === 2
+              ? tr(
+                  "These are scenarios. Neither return is guaranteed.",
+                  "Son escenarios. Ningún rendimiento está garantizado.",
+                )
+              : tr(
+                  "The difference is the extra cash or shortfall at purchase. A negative reserve implies additional funding.",
+                  "La diferencia es el sobrante o faltante al comprar. Una reserva negativa requiere fondos adicionales.",
+                );
+        }
+        ans.innerHTML =
+          '<p id="title">' +
+          headline +
+          '</p><div id="big">' +
+          money(amount) +
+          "</div>" +
+          rows
+            .map(
+              ([a, b]) =>
+                '<div class="row"><span>' +
+                a +
+                "</span><b>" +
+                money(b) +
+                "</b></div>",
+            )
+            .join("") +
+          "<p>" +
+          note +
+          "</p>";
+      }
+      function show(initial = false) {
+        document.documentElement.lang = es ? "es" : "en";
+        document.title =
+          tr("Money scenarios", "Escenarios financieros") + " | Marco Venegas";
+        words.forEach(([n, w]) => (n.textContent = es ? n.dataset.es : w));
+        const c = cases[mode];
+        el("q").textContent = c[2 + Number(es)];
+        el("basis").textContent = c[5 + Number(es)];
+        el("tabs").innerHTML = cases
+          .map(
+            (v, i) =>
+              '<button class="mvchip" aria-pressed="' +
+              (mode === i) +
+              '">' +
+              v[+es] +
+              "</button>",
+          )
+          .join("");
+        [...el("tabs").children].forEach(
+          (b, i) =>
+            (b.onclick = () => {
+              mode = i;
+              show();
+              el("tabs").children[i].focus();
+            }),
+        );
+        ids = c[4].map((_, i) => "value" + i);
+        el("fields").innerHTML = c[4]
+          .map(
+            ([en, sp, v, min, max], i) =>
+              "<label>" +
+              tr(en, sp) +
+              '<input required type="number" step="' +
+              (mode === 1 && i === 1 ? 1 : "any") +
+              '" inputmode="decimal" id="' +
+              ids[i] +
+              '" value="' +
+              cache[mode][i] +
+              '" min="' +
+              min +
+              '" max="' +
+              max +
+              '"></label>',
+          )
+          .join("");
+        if (initial) MV.restore(ids);
+        calculate();
+        quiz();
+      }
+      el("fields").oninput = calculate;
+      const quizRows = [
+        [
+          "What is changing first?",
+          "¿Qué cambia primero?",
+          ["My home", "My commute", "My debt", "My investments"],
+          ["Mi casa", "Mi traslado", "Mis deudas", "Mis inversiones"],
+        ],
+        [
+          "Which number do you check most?",
+          "¿Qué cifra consultas más?",
+          ["Rent", "Gas price", "Interest rate", "Account growth"],
+          ["Renta", "Gasolina", "Tasa de interés", "Crecimiento del saldo"],
+        ],
+        [
+          "What would you research with an extra hour?",
+          "¿Qué investigarías con una hora libre?",
+          ["Neighborhoods", "Car models", "Refinancing", "Funds"],
+          ["Colonias", "Modelos de autos", "Refinanciamiento", "Fondos"],
+        ],
+        [
+          "Which risk concerns you most?",
+          "¿Qué riesgo te preocupa más?",
+          [
+            "Moving soon",
+            "Rising power costs",
+            "Missing payments",
+            "A market loss",
+          ],
+          [
+            "Mudarme pronto",
+            "Aumento de luz",
+            "Atrasarme en pagos",
+            "Pérdidas bursátiles",
+          ],
+        ],
+        [
+          "Which decision deserves a second opinion?",
+          "¿Qué decisión merece una segunda opinión?",
+          [
+            "Buying a home",
+            "Switching to an EV",
+            "Paying cash",
+            "When to invest",
+          ],
+          [
+            "Comprar casa",
+            "Cambiar a eléctrico",
+            "Pagar al contado",
+            "Cuándo invertir",
+          ],
+        ],
+      ];
+      let step = 0,
+        tally = [0, 0, 0, 0];
+      function quiz() {
+        const r = quizRows[step],
+          answers = el("options"),
+          link = el("go");
+        answers.replaceChildren();
+        link.replaceChildren();
+        if (!r) {
+          const i = tally.indexOf(Math.max(...tally));
+          el("prompt").textContent = tr(
+            [
+              "The home planner",
+              "The route optimizer",
+              "The careful borrower",
+              "The long-term investor",
+            ][i],
+            [
+              "Planificación del hogar",
+              "Eficiencia al viajar",
+              "Crédito prudente",
+              "Inversión a largo plazo",
+            ][i],
+          );
+          link.innerHTML =
+            '<a class="mvchip" href="/' +
+            ["housing", "commute", "loans", "stocks"][i] +
+            "/" +
+            (es ? "?lang=es" : "") +
+            '">' +
+            tr("Try ", "Prueba ") +
+            tr(
+              ["Rent or buy", "Car costs", "Loans", "Stocks"][i],
+              ["Rentar o comprar", "Autos", "Préstamos", "Bolsa"][i],
+            ) +
+            " →</a>";
+          return;
+        }
+        el("prompt").textContent = step + 1 + " / 5 · " + r[+es];
+        r[2 + Number(es)].forEach((x, i) => {
+          let b = document.createElement("button");
+          b.className = "mvchip";
+          b.textContent = x;
+          b.onclick = () => {
+            tally[i] += 1 + step * 0.01;
+            step++;
+            quiz();
+            el("prompt").focus();
+          };
+          answers.append(b);
+        });
+      }
+      el("restart").onclick = () => {
+        step = 0;
+        tally.fill(0);
+        quiz();
+        el("prompt").focus();
+      };
+      document.querySelectorAll("#mvbar button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            es = b.lang === "es";
+            show();
+          }),
+      );
+      show(true);
+      MV.share("work", () =>
+        valid ? { scenario: mode, ...MV.collect(ids) } : null,
+      );
+    </script>
+  </body>
+</html>
