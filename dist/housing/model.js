@@ -73,6 +73,39 @@ function housing(a) {
 }
 // Match each measure independently. Prefix estimates weight each observed ZIP once.
 // Do not infer association dues from nearby addresses.
+// Join complete bedroom schedules to the matching five-digit postal codes.
+// Preserve the original URL for any two-bedroom observations already supplied.
+housing.extend = function (base, groups) {
+  const sizes = {};
+  for (const file of groups)
+    for (const [url, rows] of Object.entries(file)) {
+      for (const [amounts, keys] of rows)
+        for (const z of keys.split(" ")) {
+          if (
+            sizes[z] ||
+            (base.rentFY2027[z] && base.rentFY2027[z] !== amounts[2])
+          )
+            throw Error("Inconsistent HUD observations for " + z);
+          sizes[z] = { values: amounts, source: url };
+          if (!base.rentFY2027[z]) {
+            base.rentFY2027[z] = amounts[2];
+            base.sources.rentByZip[z] = url;
+          }
+        }
+    }
+  base.sizes = sizes;
+  return base;
+};
+housing.load = async function () {
+  const [base, ...groups] = await Promise.all(
+    ["data", "rents0", "rents1"].map(async (file) => {
+      const response = await fetch("/housing/" + file + ".json");
+      if (!response.ok) throw Error("Missing rent data");
+      return response.json();
+    }),
+  );
+  return housing.extend(base, groups);
+};
 housing.lookup = function (z, state, index, data) {
   const result = {
     tax: state === "CA" ? 1 : (data.taxRates2024[state] ?? ""),
@@ -120,13 +153,14 @@ housing.reference = function (k, z, defaults, data) {
   if (!defaults[k]) return "unavailable";
   if (tier === "State")
     return k === "rent" ? data.sources.stateRent : data.sources.statePrice;
-  if (tier === "Prefix") return "https://marcovenegas.com/housing/data.json";
+  if (tier === "Prefix")
+    return "https://github.com/marco95vs/marcovenegas.com/tree/main/dist/housing";
   return k === "rent"
     ? data.sources.rentByZip[z] || data.sources.rent.replace("{zip}", z)
     : data.sale.url.replace("{zip}", z);
 };
 // Shared by the browser download and the regression suite.
-housing.csv = function ({ a, r, z, state, defaults, data }) {
+housing.csv = function ({ a, r, z, state, defaults, data, es = false }) {
   const rows = [
     ["ZIP", "US " + z],
     ["state", state],
@@ -220,6 +254,99 @@ housing.csv = function ({ a, r, z, state, defaults, data }) {
       ].map((n) => n.toFixed(2)),
     ]),
   ];
+  if (es) {
+    const labels = {
+      state: "estado",
+      reference_date: "fecha_de_revisión",
+      rent_reference: "fuente_renta",
+      rent_geography: "zona_renta",
+      rent_zip_count: "número_zip_renta",
+      price_reference: "fuente_precio",
+      price_geography: "zona_precio",
+      price_zip_count: "número_zip_precio",
+      hoa_reference: "fuente_hoa",
+      hoa_median: "mediana_hoa",
+      tax_reference: "fuente_predial",
+      base_or_state_tax_pct: "predial_base_o_estatal_pct",
+      mortgage_reference: "fuente_hipoteca",
+      mortgage_snapshot_pct: "tasa_de_referencia_pct",
+      mortgage_date: "fecha_hipoteca",
+      costs: "gastos",
+      units: "unidades",
+      assumption: "supuesto",
+      value: "valor",
+      year: "año",
+      home_value: "valor_vivienda",
+      loan_balance: "saldo_hipoteca",
+      selling_cost: "gastos_venta",
+      net_sale: "venta_neta",
+      buyer_investment: "inversión_comprador",
+      owner_total: "saldo_comprador",
+      renter_total: "saldo_inquilino",
+      buy_minus_rent: "comprar_menos_rentar",
+      cumulative_interest: "intereses_acumulados",
+      break_even_starting_gross_rent_floor_zero:
+        "renta_inicial_equilibrio_mínimo_cero",
+      rent: "renta",
+      price: "precio",
+      down: "enganche",
+      years: "años",
+      term: "plazo",
+      rate: "tasa",
+      tax: "predial",
+      insurance: "seguro",
+      upkeep: "mantenimiento",
+      utility: "servicios",
+      extra: "cargos",
+      renter: "seguro_inquilino",
+      closing: "cierre",
+      sale: "venta",
+      gain: "plusvalía",
+      rentGrowth: "crecimiento_renta",
+      inflation: "inflación",
+      roi: "rendimiento",
+      upfront_USD: "pago_inicial_usd",
+      first_principal: "capital_inicial_pagado",
+      first_interest: "interés_mes_1",
+      first_month_own: "primer_mes_compra",
+      first_month_rent: "primer_mes_renta",
+      ZIP: "ZIP",
+      State: "Estado",
+      Prefix: "Prefijo",
+      unavailable: "sin_dato",
+      payment_month_1: "hipoteca_mes_1",
+      tax_month_1: "predial_mes_1",
+      hoa_month_1: "hoa_mes_1",
+      home_insurance_month_1: "seguro_hogar_mes_1",
+      maintenance_month_1: "mantenimiento_mes_1",
+      PMI_month_1: "seguro_hipotecario_mes_1",
+      utilities_plus_assessments_month_1: "servicios_y_cargos_mes_1",
+      monthly_fields: "mensuales",
+      annual_percent_fields: "porcentajes_anuales",
+      one_time_percent_fields: "porcentajes_únicos",
+      term_and_years: "plazo_y_duración",
+      state_all_unit_gross_rent_ACS_2020_24: "renta_estatal_ACS_2020_24",
+      HUD_2br_gross_rent_FY2027: "renta_HUD_2_rec_2027",
+      state_owner_home_value_2024: "valor_estatal_2024",
+      all_home_types_sale_3mo_to_Nov2026: "venta_tres_meses_a_nov_2026",
+    };
+    const explain = {
+      costs: "Seguros, servicios, cargos y crecimiento son supuestos",
+      units: "USD y porcentajes. Flujos mensuales salvo indicación.",
+      monthly_fields:
+        "renta con servicios, seguro inquilino, HOA, seguro hogar, servicios y cargos",
+      annual_percent_fields:
+        "tasa, predial, mantenimiento, PMI, rendimiento, inflación, crecimiento renta y plusvalía",
+      one_time_percent_fields: "enganche, cierre y venta",
+      term_and_years: "años",
+    };
+    for (const row of rows) {
+      if (explain[row[0]]) row[1] = explain[row[0]];
+      row.forEach((v, i) => {
+        if (Object.hasOwn(labels, v)) row[i] = labels[v];
+      });
+    }
+  }
   return rows
     .map((row) =>
       row.map((v) => '"' + String(v).replaceAll('"', '""') + '"').join(","),
