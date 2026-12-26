@@ -89,7 +89,7 @@ console.table(base.rows.map(row=>[row.model,...row.costs.map(amount=>amount.toFi
 
 // Housing. Synthetic checks isolate each cash flow from the market snapshot.
 const housing = require('./dist/housing/model.js');
-const housingData = require('./dist/housing/data.json');
+const housingData = housing.extend(require('./dist/housing/data.json'),[require('./dist/housing/rents0.json'),require('./dist/housing/rents1.json')]);
 const neutral = {
   price:120000, term:10, down:0, rate:0, closing:0, tax:0, upkeep:0, pmi:0,
   roi:0, years:10, inflation:0, hoa:0, insurance:0, extra:0, utility:0,
@@ -119,8 +119,8 @@ check(scenario({years:2,renter:20,hoa:200,inflation:5,rentGrowth:10}).end.rentFu
 const {sale,rentFY2027,hoaDuesAndCount,taxRates2024,mortgage}=housingData;
 assert.equal(Object.keys(taxRates2024).length,51);
 assert.equal(Object.keys(hoaDuesAndCount).length,30);
-assert.equal(Object.keys(sale.prices).length,107);
-assert.equal(Object.keys(rentFY2027).length,856);
+assert.equal(Object.keys(sale.prices).length,140);
+assert.equal(Object.keys(rentFY2027).length,7257);
 assert.equal(rentFY2027['02116'],4130);
 assert.equal(hoaDuesAndCount['92171'],undefined);
 assert.equal(lookup('92101').state,'CA');
@@ -189,7 +189,7 @@ for(const z of index.keys()){
     coverage[k][level]=(coverage[k][level]||0)+1;
   }
 }
-assert.deepEqual(coverage,{rent:{State:40365,Prefix:468,ZIP:856},price:{State:41381,Prefix:201,ZIP:107}});
+assert.deepEqual(coverage,{rent:{State:28482,Prefix:5950,ZIP:7257},price:{State:41301,Prefix:248,ZIP:140}});
 const geoCsv=housing.csv({a:sdHome,r:sd,z:'921',state:'CA',defaults:region,data:housingData});
 assert.ok(geoCsv.includes('"price_zip_count","32"')&&geoCsv.includes('"rent_geography","Prefix"'));
 assert.ok(!geoCsv.includes('zipcode/921/'));
@@ -209,7 +209,7 @@ console.log('Checked 907 usable prefixes, 4 shared prefixes, all housing fallbac
 const {performance:market,marketCSV}=require('./dist/stocks/model.js');
 const history=require('./dist/stocks/returns.json');
 const stock=name=>history.rows.find(r=>r[0]===name);
-assert.equal(new Set(history.rows.map(r=>r[0])).size,27);
+assert.equal(new Set(history.rows.map(r=>r[0])).size,92);
 assert.equal(history.through,2025);
 assert.equal(market(stock('MSFT'),40),null);
 assert.equal(market(stock('AAPL'),50),null);
@@ -224,7 +224,7 @@ assert.throws(()=>market(stock('KO'),10,0));
 for(const row of history.rows){
   assert.ok(row[4].startsWith('https://'));
   assert.equal(row[2]+row[3].length,2026);
-  for(const y of [10,20,30,40,50]){
+  for(const y of history.periods){
     const s=market(row,y,2500);
     if(!s){assert.ok(row[3].length<y);continue;}
     assert.equal(s.growth.length,y+1);
@@ -233,6 +233,64 @@ for(const row of history.rows){
   }
 }
 const stockExport=marketCSV(history,10000);
-assert.equal(stockExport.split('\r\n').length,90);
+assert.equal(stockExport.split('\r\n').length,669);
 assert.doesNotMatch(stockExport,/Infinity|undefined|NaN/);
-console.log('Verified 89 complete market comparisons, missing periods, compounding and CSV.');
+console.log('Verified 668 complete market comparisons, missing periods, compounding and CSV.');
+
+// A real route for each year, category and trim, including all four periods.
+const otherYears=require('./dist/commute/years.json');
+const vehicles=new Set();
+for(const [year,models] of Object.entries({...otherYears,'2025':d})){
+  if(year!=='2025')assert.ok(models.source.toLowerCase().endsWith('feg'+year+'.pdf'));
+  for(const [i,k] of ['gas','hybrid','ev'].entries()){
+    assert.ok(models[k].length>0);
+    for(const row of models[k]){
+      const fleet=cars.slice();fleet[i]=row;
+      vehicles.add([year,k,row[0]].join('|'));
+      for(const split of [true,false]){
+        const got=estimate({cars:fleet,split}).rows[i];
+        const units=split?15/row[1]+25/row[2]:40/row[3];
+        const daily=units*(i===2?33.7*trip.power:trip.gas);
+        [1,5,250/12,250].forEach((days,j)=>check(got.costs[j],daily*days,1e-7));
+      }
+    }
+  }
+}
+assert.equal(vehicles.size,604);
+const mapData=require('./dist/map.json');
+assert.equal(new Set(mapData.pins.map(p=>p[0])).size,156);
+for(const [zip,city,state,x,y] of mapData.pins){
+  assert.equal(lookup(zip).state,state);
+  assert.ok(city && x>=50 && x<=950 && y>=60 && y<=560,zip);
+}
+assert.equal(Object.keys(housingData.sizes).length,6944);
+for(const [zip,{values,source}] of Object.entries(housingData.sizes)){
+  assert.ok(index.has(zip)&&source.startsWith('https://'));
+  assert.equal(values.length,5);
+  assert.ok(values.every(n=>Number.isInteger(n)&&n>0));
+  assert.equal(values[2],ref(zip).rent);
+}
+const spanishHousing=housing.csv({a:sdHome,r:sd,z:'92101',state:'CA',defaults,data:housingData,es:true});
+assert.match(spanishHousing,/venta_neta/);
+assert.match(spanishHousing,/primer_mes_compra/);
+assert.match(marketCSV(history,1000,2020,true),/último_año/);
+assert.equal(market(stock('SP500'),100,1,2024),null);
+check(market(stock('SP500'),100,1).growth.length,101);
+for(let year=1935;year<=2025;year++){
+  const r=market(stock('SP500'),10,1,year);
+  const rates=stock('SP500')[3].slice(year-1935,year-1925);
+  check(r.value,rates.reduce((n,v)=>n*(1+v/100),1),1e-9);
+}
+const choices=require('./dist/lab/model.js');
+check(choices.raise(5000,30,200,50).monthly,41.67);
+check(choices.raise(5000,30,200,50).annual,500);
+check(choices.raise(5000,30,0,50).threshold,241.67);
+assert.ok(choices.raise(5000,30,300,50).monthly<0);
+check(choices.spending(5,20,400,300).difference,0);
+check(choices.wait(10000,4,4).delta,0);
+assert.ok(choices.wait(10000,-4,4).delta<0);
+assert.ok(choices.wait(10000,9,4).delta>0);
+check(choices.purchase(400000,0,0,2000,1000).delta,36000);
+check(choices.purchase(400000,4,4,1000,1000).delta,0);
+assert.ok(choices.purchase(400000,-3,4,2000,1800).delta<0);
+console.log('Passed fleet, map, five rent sizes, Spanish CSV, all 91 index decades and four budget scenarios.');
