@@ -6,7 +6,7 @@
     <title>Stock returns | Marco Venegas</title>
     <meta
       name="description"
-      content="Compare historical compound returns and growth of a single investment across 10, 20, 30, 40 or 50 complete calendar years."
+      content="Compare historical compound returns and growth of a single investment across 1 to 100 complete calendar years."
     />
     <style>
       * {
@@ -391,6 +391,65 @@
           font-size: clamp(25px, 7.8vw, 37px);
         }
       }
+      .periods {
+        flex-wrap: wrap;
+        border-radius: 20px;
+        margin-top: 17px;
+        width: 100%;
+      }
+      .periods button {
+        padding: 0 8px;
+        min-width: 51px;
+        flex: 1;
+      }
+      #ending {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      #endyear {
+        width: auto;
+        margin: 0;
+      }
+      #search {
+        width: min(100%, 340px);
+        border-radius: 12px;
+        padding: 11px 17px;
+        background: #0b1323;
+        border: 1px solid #3d4b69;
+        color: #fff;
+        margin: 0 0 15px;
+        cursor: text;
+      }
+      #yearTable {
+        margin-top: 14px;
+        max-height: 325px;
+      }
+      #windowNote {
+        margin-top: 12px;
+        font-size: 14px;
+      }
+      #returnsByYear {
+        margin-top: 15px;
+      }
+      @media (max-width: 750px) {
+        .periods {
+          display: grid;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 3px;
+        }
+        .periods button {
+          min-width: 0;
+          padding: 0 2px;
+          font-size: 13px;
+        }
+        #dates {
+          font-size: 22px;
+        }
+        .picks {
+          margin-top: 16px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -415,8 +474,13 @@
       <section class="panel" id="compare">
         <div class="flex">
           <h2 id="dates">2016 – 2025</h2>
-          <div id="windows" class="periods" role="group"></div>
+          <label id="ending"
+            ><span data-es="Año final">Ending year</span
+            ><select id="endyear"></select
+          ></label>
         </div>
+        <div id="windows" class="periods" role="group"></div>
+        <p id="windowNote"></p>
         <div class="picks">
           <label
             ><span data-es="Primera inversión">First investment</span
@@ -453,6 +517,12 @@
             <input type="range" id="cursor" min="0" max="10" value="10" />
             <div id="readout" class="num"></div>
           </div>
+          <details id="returnsByYear">
+            <summary data-es="Ver rendimientos año por año">
+              View calendar-year returns
+            </summary>
+            <div class="scroll" tabindex="0" id="yearTable"></div>
+          </details>
           <div id="conclusion" class="verdict"></div>
         </div>
       </section>
@@ -470,6 +540,12 @@
           full period is unavailable. On small screens, scroll the table
           sideways for more years.
         </p>
+        <input
+          type="search"
+          id="search"
+          aria-label="Search symbols"
+          placeholder="Search ticker or name"
+        />
         <div class="scroll" tabindex="0" role="region" id="region">
           <table id="grid"></table>
         </div>
@@ -497,8 +573,9 @@
       <section class="details">
         <h2 data-es="Fuentes y límites">Sources and limitations</h2>
         <p
-          data-es="Slickcharts proporciona el rendimiento total del índice S&amp;P 500. Total Real Returns proporciona los rendimientos nominales de las acciones y fondos (ETF). Pulsa el símbolo de cada resultado para consultar su serie. El índice es una referencia sin costos de inversión directa."
+          data-es="Antes de 1957 se presenta el índice predecesor S&amp;P Composite. Slickcharts proporciona el rendimiento total del índice S&amp;P 500. Total Real Returns proporciona los rendimientos nominales de las acciones y fondos (ETF). Pulsa el símbolo de cada resultado para consultar su serie. El índice es una referencia sin costos de inversión directa."
         >
+          Before 1957 the series uses the predecessor S&amp;P Composite index.
           Slickcharts provides total returns for the S&amp;P 500 index. Total
           Real Returns provides nominal returns for stocks and exchange-traded
           funds (ETFs). Open a result’s symbol for its series. The index is a
