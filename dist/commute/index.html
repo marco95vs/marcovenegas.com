@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compare commuting costs | Marco Venegas</title>
+    <meta
+      name="description"
+      content="Compare gasoline, hybrid and electric commuting costs by ZIP code, car model and route. Estimate daily, weekly, monthly and annual spending."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        font:
+          16px/1.5 Arial,
+          Helvetica,
+          sans-serif;
+        background: #090e1b;
+        color: #f5f7ff;
+        --text: #f5f7ff;
+        --dim: #acbbd3;
+        --edge: #2a3852;
+        --ice: #8bdcff;
+        --violet: #b9abff;
+        --teal: #72e5cf;
+        font-variant-numeric: tabular-nums;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        width: min(1180px, 91%);
+        margin: 0 auto;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(2.1rem, 4.7vw, 4.3rem);
+        letter-spacing: -0.061em;
+        line-height: 1.06;
+        font-weight: 500;
+      }
+      h2 {
+        font-size: 1.45rem;
+        font-weight: 500;
+        letter-spacing: -0.04em;
+      }
+      p {
+        color: var(--dim);
+        text-wrap: pretty;
+      }
+      a {
+        color: var(--ice);
+        text-underline-offset: 3px;
+      }
+      .intro {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 44px 0 32px;
+      }
+      .intro p {
+        margin-top: 12px;
+        font-size: 1.08rem;
+      }
+      button,
+      input,
+      select {
+        color: inherit;
+        font: inherit;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        background: none;
+        border: 0;
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: var(--ice);
+        padding: 5px 0;
+      }
+      button:hover,
+      a:hover {
+        color: white;
+      }
+      :focus-visible {
+        outline: 2px solid var(--ice);
+        outline-offset: 4px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .deck {
+        display: grid;
+        grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.32fr);
+        align-items: start;
+        gap: clamp(30px, 4vw, 62px);
+      }
+      .form {
+        padding-top: 13px;
+        min-width: 0;
+      }
+      .flex {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      label,
+      .meta {
+        font-size: 0.91rem;
+        color: #c6cfe2;
+        min-width: 0;
+      }
+      input,
+      select {
+        appearance: none;
+        display: block;
+        width: 100%;
+        height: 46px;
+        color: var(--text);
+        background: #111a2e;
+        border: 1px solid #354460;
+        border-radius: 11px;
+        padding: 10px 13px;
+        margin-top: 6px;
+        font-size: 1.03rem;
+        min-width: 0;
+      }
+      select {
+        padding-right: 35px;
+        text-overflow: ellipsis;
+        background: #111a2e
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23b4c8ea' stroke-width='1.8'/%3E%3C/svg%3E")
+          right 13px center / 15px 15px no-repeat;
+      }
+      input[type="number"] {
+        appearance: textfield;
+      }
+      input::-webkit-inner-spin-button {
+        appearance: none;
+      }
+      input:invalid,
+      input[aria-invalid="true"] {
+        border-color: #ffb09b;
+      }
+      .switch {
+        display: flex;
+        gap: 3px;
+        margin: 16px 0;
+        border-radius: 14px;
+        padding: 4px;
+        background: #151e33;
+      }
+      .switch button {
+        font-weight: 500;
+        flex: 1;
+        color: var(--dim);
+        padding: 9px 7px;
+        border-radius: 11px;
+        transition: background 0.2s;
+      }
+      .switch button[aria-pressed="true"] {
+        color: var(--text);
+        background: #32415e;
+        box-shadow: 0 2px 5px #080c1644;
+      }
+      #mixed,
+      #split {
+        margin-bottom: 14px;
+      }
+      .form section {
+        border-top: 1px solid var(--edge);
+        margin-top: 26px;
+        padding-top: 23px;
+      }
+      .location {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        align-items: center;
+        gap: 16px;
+        margin: 14px 0 18px;
+      }
+      .location p {
+        font-size: 0.93rem;
+        padding-top: 15px;
+      }
+      small,
+      .small {
+        font-size: 0.85rem;
+        color: var(--dim);
+        line-height: 1.45;
+      }
+      .ref {
+        display: block;
+        margin-top: 7px;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        color: var(--dim);
+      }
+      #tariff {
+        margin-top: 15px;
+        display: block;
+      }
+      #tariff select {
+        font-size: 0.96rem;
+      }
+      #results {
+        position: sticky;
+        top: 14px;
+        min-width: 0;
+      }
+      .panel {
+        background:
+          radial-gradient(ellipse at 96% -10%, #30315c, transparent 53%),
+          linear-gradient(120deg, #131f38, #0f1629);
+        border: 1px solid #32405d;
+        box-shadow: 0 16px 65px #04071055;
+        border-radius: 24px;
+        padding: clamp(20px, 2.7vw, 34px);
+        overflow: hidden;
+        position: relative;
+        isolation: isolate;
+      }
+      .contours {
+        pointer-events: none;
+        position: absolute;
+        z-index: -1;
+        right: -4%;
+        width: 47%;
+        top: -12%;
+        opacity: 0.66;
+        mask-image: linear-gradient(95deg, transparent, #fff 75%);
+      }
+      #yearCost {
+        font-size: clamp(2.5rem, 4.8vw, 4.2rem);
+        font-weight: 500;
+        line-height: 1.15;
+        letter-spacing: -0.058em;
+        display: block;
+        margin: 5px 0;
+        color: var(--teal);
+      }
+      #lead {
+        font-size: 0.98rem;
+        color: #d5def1;
+        max-width: 92%;
+      }
+      #bars {
+        margin: 26px 0 24px;
+      }
+      .metric {
+        margin-top: 16px;
+      }
+      .metric b {
+        font-weight: 500;
+        font-size: 1.06rem;
+        letter-spacing: -0.02em;
+      }
+      .metric .flex {
+        align-items: flex-end;
+      }
+      .track {
+        height: 9px;
+        background: #293552;
+        border-radius: 12px;
+        overflow: hidden;
+        margin: 7px 0 5px;
+      }
+      .track i {
+        background: linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--tone), #274985 42%),
+          var(--tone)
+        );
+        border-radius: inherit;
+        width: 0%;
+        display: block;
+        height: 100%;
+        transition: width 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .metric .desc {
+        font-size: 0.84rem;
+        color: var(--dim);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+        font-size: 1rem;
+        white-space: nowrap;
+      }
+      td,
+      th {
+        padding: 11px 0 11px 9px;
+        border-top: 1px solid #303c54;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+        padding-left: 0;
+      }
+      th {
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: #becae0;
+      }
+      tr:last-child td {
+        font-weight: 600;
+      }
+      #sheet {
+        overflow: auto;
+      }
+      .caption {
+        font-size: 0.88rem;
+        margin: 15px 0 0;
+      }
+      .cta {
+        font-size: 0.89rem;
+        border: 1px solid #425574;
+        border-radius: 25px;
+        padding: 9px 17px;
+        color: #ddecff;
+      }
+      .cta:hover {
+        background: #223250;
+      }
+      #insight {
+        padding: 18px 0;
+        color: #ccd8ed;
+        font-size: 0.97rem;
+      }
+      #insight strong {
+        color: var(--ice);
+      }
+      #message {
+        color: #ffd0ba;
+        min-height: 80px;
+      }
+      .model {
+        margin: 16px 0 20px;
+      }
+      .model .specs {
+        margin-top: 7px;
+        font-size: 0.84rem;
+      }
+      .model .mark {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        background: var(--tone);
+        border-radius: 3px;
+        margin-right: 8px;
+      }
+      .custom {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .custom label:only-child {
+        grid-column: 1/-1;
+      }
+      .help {
+        margin: 10px 0 0;
+      }
+      .doc {
+        border-top: 1px solid var(--edge);
+        padding: 23px 0;
+        margin-top: 26px;
+      }
+      summary {
+        font-size: 1.1rem;
+        color: #ebf0ff;
+        letter-spacing: -0.018em;
+      }
+      .doc p {
+        max-width: 900px;
+        margin-top: 14px;
+      }
+      .doc a {
+        display: inline-block;
+      }
+      footer {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        color: var(--dim);
+        border-top: 1px solid var(--edge);
+        font-size: 0.89rem;
+        padding: 23px 0 48px;
+      }
+      #preview {
+        display: none;
+      }
+      #loading {
+        padding: 25px 0;
+      }
+      @media (max-width: 930px) {
+        .deck {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+          gap: 24px;
+        }
+        table {
+          font-size: 0.87rem;
+        }
+        .panel {
+          padding: 19px;
+        }
+      }
+      @media (max-width: 790px) {
+        .deck {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .intro {
+          padding: 30px 0 20px;
+        }
+        .intro p {
+          font-size: 1rem;
+        }
+        .form {
+          padding-top: 6px;
+        }
+        #results {
+          position: static;
+        }
+        .panel {
+          padding: 20px 17px;
+          border-radius: 18px;
+        }
+        #lead {
+          max-width: none;
+        }
+        #yearCost {
+          font-size: 2.6rem;
+        }
+        .switch button {
+          font-size: 0.88rem;
+        }
+        .fields {
+          gap: 12px;
+        }
+        #preview {
+          position: sticky;
+          top: 6px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          background: #192640f7;
+          backdrop-filter: blur(12px);
+          border: 1px solid #3c5078;
+          border-radius: 16px;
+          padding: 11px 15px;
+          box-shadow: 0 8px 24px #04071044;
+          z-index: 2;
+          text-decoration: none;
+          margin-bottom: 18px;
+        }
+        #preview span:first-child {
+          font-size: 0.89rem;
+          color: var(--teal);
+          font-weight: 600;
+        }
+        #preview span:last-child {
+          font-size: 0.84rem;
+          color: #edf2ff;
+          white-space: nowrap;
+          text-decoration: underline;
+        }
+        #preview.away {
+          visibility: hidden;
+        }
+        th {
+          font-size: 0.83rem;
+        }
+        .caption {
+          font-size: 0.84rem;
+        }
+        td,
+        th {
+          padding: 10px 0 10px 6px;
+        }
+        .metric .desc {
+          font-size: 0.84rem;
+        }
+        #results {
+          scroll-margin-top: 8px;
+        }
+        .location {
+          grid-template-columns: 107px 1fr;
+        }
+        .doc {
+          margin-top: 12px;
+        }
+      }
+      @media (max-width: 389px) {
+        table,
+        th {
+          font-size: 0.78rem;
+        }
+        .panel {
+          padding: 18px 12px;
+        }
+        .intro h1 {
+          font-size: 1.9rem;
+        }
+        #yearCost {
+          font-size: 2.2rem;
+        }
+        .fields label {
+          font-size: 0.84rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script src="/nav.js"></script>
+    <div id="loading" role="status">Loading data… / Cargando datos…</div>
+    <main hidden>
+      <div class="intro">
+        <div>
+          <h1 data-es="¿Cuánto cuesta tu traslado?">
+            What does your commute cost?
+          </h1>
+          <p
+            data-es="Compara gasolina, híbrido y eléctrico en la misma ruta. Solo incluye combustible y recarga."
+          >
+            Compare gas, hybrid and electric cars on the same route. Estimates
+            cover fuel and charging only.
+          </p>
+        </div>
+      </div>
+      <a id="preview" href="#results"
+        ><span id="peek"></span
+        ><span data-es="Ver resultados">View results</span></a
+      >
+      <div class="deck">
+        <div class="form" id="controls">
+          <div class="flex">
+            <h2 data-es="Tu recorrido">Your drive</h2>
+            <button id="reset" data-es="Restablecer">Reset</button>
+          </div>
+          <div class="switch" id="route">
+            <button aria-pressed="true" data-es="Millas al día">
+              Daily miles</button
+            ><button aria-pressed="false" data-es="Ciudad y carretera">
+              City &amp; highway
+            </button>
+          </div>
+          <div id="mixed">
+            <label
+              ><span data-es="Millas diarias de ida y vuelta"
+                >Daily round-trip miles</span
+              ><input
+                type="number"
+                id="miles"
+                min="0"
+                max="2000"
+                step="any"
+                inputmode="decimal"
+                value="40"
+                required
+            /></label>
+          </div>
+          <div id="split" class="fields" hidden>
+            <label
+              ><span data-es="Millas en ciudad">City miles</span
+              ><input
+                type="number"
+                min="0"
+                max="2000"
+                step="any"
+                id="city"
+                value="15"
+                inputmode="decimal"
+                required /></label
+            ><label
+              ><span data-es="Millas en carretera">Highway miles</span
+              ><input
+                type="number"
+                min="0"
+                max="2000"
+                step="any"
+                id="highway"
+                value="25"
+                inputmode="decimal"
+                required
+            /></label>
+            <p class="small" id="sum" style="grid-column: 1/-1"></p>
+          </div>
+          <div class="fields">
+            <label
+              ><span data-es="Días por semana">Days per week</span
+              ><input
+                type="number"
+                id="days"
+                value="5"
+                min="1"
+                max="7"
+                step="1"
+                required
+                inputmode="numeric"
+            /></label>
+            <label
+              ><span data-es="Semanas al año">Weeks per year</span
+              ><input
+                type="number"
+                id="weeks"
+                value="50"
+                min="1"
+                max="52"
+                step="1"
+                required
+                inputmode="numeric"
+            /></label>
+          </div>
+          <section>
+            <div class="flex">
+              <h2 data-es="Precios por zona">Local prices</h2>
+              <button id="restore" data-es="Usar promedios">
+                Use averages
+              </button>
+            </div>
+            <div class="location">
+              <label
+                ><span data-es="Código postal">US ZIP code</span
+                ><input
+                  type="text"
+                  id="zip"
+                  value="92101"
+                  autocomplete="off"
+                  inputmode="numeric"
+                  maxlength="5"
+                  pattern="[0-9]{5}"
+                  required
+              /></label>
+              <p id="area"></p>
+            </div>
+            <div class="fields">
+              <div>
+                <label
+                  ><span data-es="Regular ($/gal)">Regular ($/gal)</span
+                  ><input
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="any"
+                    id="gasprice"
+                    inputmode="decimal"
+                    required /></label
+                ><span class="ref" id="gasref"></span>
+              </div>
+              <div>
+                <label
+                  ><span data-es="Electricidad ($/kWh)"
+                    >Electricity ($/kWh)</span
+                  ><input
+                    type="number"
+                    min="0"
+                    max="10"
+                    step="any"
+                    id="power"
+                    inputmode="decimal"
+                    required /></label
+                ><span class="ref" id="powerref"></span>
+              </div>
+            </div>
+            <label id="tariff" hidden
+              ><span data-es="Tarifa de ejemplo">Charging rate scenario</span
+              ><select id="plan"></select
+            ></label>
+            <p
+              class="small help"
+              data-es="El código postal busca promedios de la zona o del estado. Para mayor precisión, ingresa el precio de tu gasolinera y la tarifa de tu factura o cargador."
+            >
+              ZIP lookup uses area or state averages. Enter your pump price and
+              your bill or charger rate for a closer estimate.
+            </p>
+          </section>
+          <section>
+            <h2 data-es="Elige tres autos">Choose three cars</h2>
+            <p
+              class="small help"
+              data-es="Modelos 2025 de la EPA. También puedes ingresar tu propio rendimiento."
+            >
+              2025 EPA ratings. You can also enter your own efficiency.
+            </p>
+            <div id="models"></div>
+          </section>
+        </div>
+        <div id="results" tabindex="-1">
+          <div class="panel">
+            <svg
+              viewBox="0 0 320 305"
+              class="contours"
+              fill="none"
+              aria-hidden="true"
+            ></svg>
+            <div id="message" hidden role="alert"></div>
+            <div id="answer">
+              <div role="status">
+                <div class="meta" id="winner"></div>
+                <output id="yearCost"></output>
+                <p id="lead"></p>
+              </div>
+              <div id="bars"></div>
+              <div id="sheet">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-es="Periodo">Period</th>
+                      <th data-es="Gasolina">Gas</th>
+                      <th data-es="Híbrido">Hybrid</th>
+                      <th data-es="Eléctrico">Electric</th>
+                    </tr>
+                  </thead>
+                  <tbody id="totals"></tbody>
+                </table>
+              </div>
+              <p class="caption" id="annual"></p>
+            </div>
+          </div>
+          <p id="insight"></p>
+          <div class="flex">
+            <a href="#controls" class="small" data-es="Editar recorrido"
+              >Edit route</a
+            ><button id="export" class="cta" data-es="Descargar CSV">
+              Download CSV
+            </button>
+          </div>
+        </div>
+      </div>
+      <details id="method" class="doc">
+        <summary data-es="Cálculos, fuentes y cobertura">
+          Calculations, sources &amp; coverage
+        </summary>
+        <p
+          data-es="El total diario corresponde a un día de traslado de ida y vuelta. El semanal multiplica el diario por días. El anual multiplica el semanal por semanas. El mensual es el anual dividido entre 12. Los precios se mantienen constantes y solo redondeamos al mostrar los resultados."
+        >
+          A day is one round trip. Weekly cost equals daily cost times commuting
+          days. Annual cost equals weekly cost times commuting weeks. Monthly
+          cost is the annual total divided by 12. Prices stay constant and
+          rounding occurs only for display.
+        </p>
+        <p
+          data-es="Con millas totales se usa el rendimiento combinado. Si separas el recorrido, dividimos las millas de ciudad y carretera entre sus respectivos rendimientos y sumamos los resultados. Para eléctricos multiplicamos el resultado en MPGe por 33.7 kWh por galón equivalente. La EPA ya incluye las pérdidas de recarga de nivel 2."
+        >
+          Total miles use the combined rating. For a split route, divide city
+          and highway miles by their respective ratings and add the results. For
+          EVs, multiply miles divided by MPGe by 33.7 kWh per equivalent gallon.
+          EPA ratings already include Level 2 charging losses.
+        </p>
+        <p>
+          <a id="epaLink" data-es="Metodología de la EPA"
+            >EPA testing &amp; MPGe</a
+          >
+          ·
+          <a
+            href="https://www.fueleconomy.gov/feg/findacar.shtml"
+            data-es="Busca otro modelo"
+            >Find another vehicle</a
+          >
+        </p>
+        <p
+          data-es="Los códigos postales se agrupan por ciudad postal y estado. Usamos la media del área metropolitana cuando hay coincidencia y la estatal en los demás casos. Son referencias históricas, sin precios en tiempo real. Las zonas de servicio y tu tarifa podrían variar. Si tu código no aparece, puedes ingresar ambos precios manualmente."
+        >
+          ZIPs are grouped by postal city and state. Matched cities use metro
+          gas averages, with statewide fallback. These dated samples do not
+          track live prices. Utility areas and your rate may differ. If your ZIP
+          is missing, enter both prices manually.
+        </p>
+        <p id="references"></p>
+        <p
+          data-es="La tarifa eléctrica residencial puede incluir cargos fijos. El modelo aplica el precio por kWh sin añadir cargos fijos por separado. Las opciones de horario suponen que siempre recargas a esa tarifa. No se incluyen compra, depreciación, financiamiento, seguro, peajes ni mantenimiento. Los híbridos no son enchufables."
+        >
+          Residential averages can include fixed charges. We apply the displayed
+          price per kWh without adding separate fixed fees. Time-of-use
+          scenarios assume every charge occurs at the chosen rate. Estimates
+          exclude purchase, depreciation, financing, insurance, tolls and
+          maintenance. Hybrids are non-plug-in.
+        </p>
+        <p>
+          <a href="/commute/data.json" download data-es="Datos y fuentes (JSON)"
+            >Prices &amp; ratings (JSON)</a
+          >
+          ·
+          <a
+            href="/commute/zips.json"
+            download
+            data-es="Cobertura postal y licencia"
+            >ZIP coverage &amp; license</a
+          >
+          ·
+          <a
+            href="https://github.com/marco95vs/marcovenegas.com"
+            data-es="Código y pruebas"
+            >Code &amp; tests</a
+          >
+        </p>
+      </details>
+      <footer>
+        <span data-es="Los cálculos se realizan en tu navegador."
+          >Calculations stay in your browser.</span
+        ><a
+          data-dest="/loans/#cash"
+          href="/loans/#cash"
+          data-es="Comparar contado y crédito"
+          >Compare paying cash and financing</a
+        >
+      </footer>
+    </main>
+    <script src="/commute/model.js"></script>
+    <script src="/commute/app.js"></script>
+  </body>
+</html>
