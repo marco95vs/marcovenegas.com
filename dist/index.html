@@ -6,7 +6,7 @@
     <title>Financial tools | Marco Venegas</title>
     <meta
       name="description"
-      content="Compare driving costs, financing and credit in English or Spanish. Check EPA ratings and local prices, then export your estimates."
+      content="Compare driving costs, housing, financing, credit and stock returns in English or Spanish. Check EPA ratings and local prices, then export your estimates."
     />
 
     <style>
@@ -504,7 +504,7 @@
       }
       .quick {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 16px;
         margin: 0 0 58px;
       }
@@ -617,9 +617,9 @@
           </h1>
           <p
             class="bio"
-            data-es="Compara el costo de manejar, pedir un préstamo o invertir. Ajusta los datos y revisa las fuentes de cada cálculo."
+            data-es="Compara el costo de manejar, rentar, comprar o invertir. Ajusta los datos y revisa las fuentes de cada cálculo."
           >
-            Compare the cost of driving, borrowing and investing. Change the
+            Compare driving costs, housing, loans and stock returns. Change the
             numbers and see where each estimate comes from.
           </p>
           <div class="actions">
@@ -631,10 +631,10 @@
               >Compare car costs</a
             ><a
               class="textlink"
-              data-dest="/loans/"
-              href="/loans/"
-              data-es="Comparar préstamos"
-              >Compare loans</a
+              data-dest="/housing/"
+              href="/housing/"
+              data-es="Rentar o comprar"
+              >Rent or buy</a
             >
           </div>
         </div>
@@ -650,6 +650,17 @@
             <strong data-es="Costo del viaje">Commute costs</strong>
             <p data-es="Gasolina, híbrido o eléctrico por código postal.">
               Gas, hybrid or electric by ZIP code.
+            </p>
+          </div></a
+        >
+        <a data-dest="/housing/" href="/housing/">
+          <svg viewBox="0 0 32 32">
+            <path d="M3 15 16 4l13 11M6 13v14h7v-8h6v8h7V13" />
+          </svg>
+          <div>
+            <strong data-es="Rentar o comprar">Rent or buy</strong>
+            <p data-es="Compara renta, hipoteca, predial y cuotas HOA.">
+              Compare rent, mortgage, taxes and HOA dues.
             </p>
           </div></a
         >
@@ -674,6 +685,37 @@
             <strong data-es="Puntaje de crédito">Credit scores</strong>
             <p data-es="Explora tasas por rango de puntaje.">
               See rates across credit score bands.
+            </p>
+          </div></a
+        >
+        <a data-dest="/stocks/" href="/stocks/"
+          ><svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M3 4v23h26M6 21l7-8 5 4L29 5m-8 0h8v8" />
+          </svg>
+          <div>
+            <strong data-es="Rendimiento de acciones">Stock returns</strong>
+            <p
+              data-es="Compara el crecimiento de una inversión a 10, 20, 30, 40 o 50 años."
+            >
+              Compare how an investment grew over 10, 20, 30, 40 or 50 years.
+            </p>
+          </div></a
+        >
+        <a
+          href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/sql/portfolio.sql"
+          ><svg viewBox="0 0 32 32" aria-hidden="true">
+            <ellipse cx="16" cy="7" rx="12" ry="4" />
+            <path d="M4 7v18c0 5 24 5 24 0V7M4 16c0 5 24 5 24 0" />
+          </svg>
+          <div>
+            <strong data-es="Casos prácticos de SQL ↗"
+              >SQL case studies ↗</strong
+            >
+            <p
+              data-es="Explora cómo se analizan vivienda, transporte e inversiones en GitHub."
+            >
+              Explore the queries behind housing, driving costs and returns on
+              GitHub.
             </p>
           </div></a
         >
