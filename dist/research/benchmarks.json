@@ -1,0 +1,33 @@
+{
+  "edition": "2026-12-25",
+  "currency": "USD",
+  "sources": {
+    "bank": "https://fred.stlouisfed.org/series/RIFLPBCIANM60NM",
+    "tiers": "https://www.experian.com/blogs/ask-experian/average-car-loan-interest-rates-by-credit-score/",
+    "cards": "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-credit.htm"
+  },
+  "bank": {"period":"2026-08","series":"RIFLPBCIANM60NM","months":60,"ratePct":7.54},
+  "examples": {
+    "principal": 30000, "comparisonPct": 11, "returnPct": 5,
+    "debt": 10000, "debtMonths": 36, "debtRatePct": 18, "debtReturnPct": 6
+  },
+  "auto": {
+    "period":"2026-Q2",
+    "score":"VantageScore 4.0",
+    "tiers":[
+      {"min":300,"max":500,"newPct":16.11,"usedPct":21.62},
+      {"min":501,"max":600,"newPct":13.52,"usedPct":19.10},
+      {"min":601,"max":660,"newPct":9.71,"usedPct":13.93},
+      {"min":661,"max":780,"newPct":6.15,"usedPct":8.81},
+      {"min":781,"max":850,"newPct":4.41,"usedPct":6.29}
+    ]
+  },
+  "cards": {
+    "period":2025,"table":40,
+    "measure":"Carried a credit card balance at least once in the past year",
+    "columns":["group","ownersPctOfAdults","balancePctOfOwners","balancePctOfAdults"],
+    "overall":["US",82,45,37],
+    "age":[["18–29",65,46,30],["30–44",78,50,39],["45–59",86,52,45],["60+",92,36,33]],
+    "income":[["< $25,000",46,52,24],["$25,000–49,999",71,57,41],["$50,000–99,999",88,50,44],["$100,000+",97,37,36]]
+  }
+}
