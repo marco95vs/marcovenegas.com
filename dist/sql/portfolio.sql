@@ -70,7 +70,7 @@ FROM totals;
 -- Compute the geometric mean in log space. First/last checks plus the row
 -- count prevent a shorter history from appearing in a longer comparison.
 CREATE VIEW investment_windows AS
-WITH periods(n) AS (VALUES(10),(20),(30),(40),(50)),
+WITH periods(n) AS (VALUES(1),(3),(5),(10),(15),(20),(25),(30),(40),(50),(60),(75),(100)),
 stats AS (
     SELECT r.symbol,p.n, count(*) AS observed_years,
            100*(exp(avg(ln(1+r.pct/100.0)))-1) AS cagr,
