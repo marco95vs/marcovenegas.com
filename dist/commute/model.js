@@ -17,8 +17,23 @@ const Driving = (() => {
     }
     return index;
   }
+  // Only use a metro for a prefix if every listed ZIP has that metro.
+  // Never guess the state when a prefix crosses a boundary.
+  function resolve(zip, index) {
+    if (/^[0-9]{5}$/.test(zip)) return index.get(zip);
+    if (!/^[0-9]{3}$/.test(zip)) return;
+    let match;
+    for (let i = 0; i < 100; i++) {
+      const key = index.get(zip + String(i).padStart(2, "0"));
+      if (!key) continue;
+      if (!match) match = key;
+      if (match.slice(0, 2) !== key.slice(0, 2)) return;
+      if (match !== key) match = key.slice(0, 2);
+    }
+    return match;
+  }
   function prices(zip, index, d) {
-    const key = index.get(zip);
+    const key = resolve(zip, index);
     if (!key) return null;
     const state = key.slice(0, 2),
       m = key.slice(2);
@@ -93,6 +108,6 @@ const Driving = (() => {
     const breakEven = distance ? rows[1].costs[0] / rows[2].quantity : null;
     return { distance, mileage: distance * days * weeks, rows, breakEven };
   }
-  return { unpack, prices, estimate };
+  return { unpack, resolve, prices, estimate };
 })();
 if (typeof module !== "undefined") module.exports = Driving;
