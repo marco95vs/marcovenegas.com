@@ -188,7 +188,29 @@
     "mortgage": "https://www.freddiemac.com/pmms",
     "maintenance": "https://yourhome.fanniemae.com/own/how-build-your-maintenance-and-repair-budget",
     "closing": "https://www.consumerfinance.gov/owning-a-home/prepare/determine-your-down-payment/",
-    "pmi": "https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-insurance-and-how-does-it-work-en-1953/"
+    "pmi": "https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-insurance-and-how-does-it-work-en-1953/",
+    "rentByZip": {
+      "10001": "https://fairmarketrentmap.com/browse/new-york/new-york/10001",
+      "11201": "https://fairmarketrentmap.com/browse/new-york/kings/11201",
+      "78701": "https://fairmarketrentmap.com/browse/texas/travis/78701",
+      "78704": "https://fairmarketrentmap.com/browse/texas/travis/78704",
+      "80202": "https://fairmarketrentmap.com/browse/colorado/denver/80202",
+      "85251": "https://fairmarketrentmap.com/browse/arizona/maricopa/85251",
+      "89101": "https://fairmarketrentmap.com/browse/nevada/clark/89101",
+      "91950": "https://fairmarketrentmap.com/browse/california/san-diego/91950",
+      "92025": "https://fairmarketrentmap.com/browse/california/san-diego/92025",
+      "94103": "https://fairmarketrentmap.com/browse/california/san-francisco/94103",
+      "94107": "https://fairmarketrentmap.com/browse/california/san-francisco/94107",
+      "95112": "https://fairmarketrentmap.com/browse/california/santa-clara/95112",
+      "98101": "https://fairmarketrentmap.com/browse/washington/king/98101",
+      "98109": "https://fairmarketrentmap.com/browse/washington/king/98109",
+      "02116": "https://fairmarketrentmap.com/browse/massachusetts/suffolk/02116"
+    },
+    "caInsurance": "https://www.insurance.ca.gov/01-consumers/105-type/9-compare-prem/",
+    "sdElectricity": "https://www.publicadvocates.cpuc.ca.gov/-/media/cal-advocates-website/files/press-room/reports-and-analyses/261112-public-advocates-office-q3-2026-electric-rates-report.pdf#page=15",
+    "pmiEnd": "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/",
+    "stateRent": "https://ca.statehousingatlas.com/",
+    "statePrice": "https://worldpopulationreview.com/state-rankings/housing-costs-by-state"
   },
   "sale": {
     "source": "Redfin",
@@ -308,6 +330,31 @@
     }
   },
   "rentFY2027": {
+    "02116": 4130,
+    "10001": 4460,
+    "11201": 4460,
+    "19103": 2790,
+    "20001": 3430,
+    "28202": 2680,
+    "30309": 2640,
+    "32801": 2110,
+    "33130": 2780,
+    "33131": 3850,
+    "33139": 3570,
+    "33602": 2880,
+    "37203": 2140,
+    "43215": 2350,
+    "48201": 1340,
+    "60601": 3020,
+    "60611": 3020,
+    "75201": 2710,
+    "77002": 2250,
+    "78701": 2730,
+    "78704": 2050,
+    "80202": 3060,
+    "85004": 1950,
+    "85251": 1980,
+    "89101": 1570,
     "90001": 2330,
     "90002": 2330,
     "90003": 2240,
@@ -960,8 +1007,11 @@
     "93590": 2960,
     "93591": 2220,
     "93599": 2960,
+    "94103": 3930,
+    "94107": 4930,
     "94505": 3480,
     "94571": 1620,
+    "95112": 2900,
     "95201": 2020,
     "95202": 1180,
     "95203": 1520,
@@ -1134,33 +1184,222 @@
     "96155": 1750,
     "96158": 2100,
     "96161": 2410,
-    "10001": 4460,
-    "11201": 4460,
-    "19103": 2790,
-    "20001": 3430,
-    "28202": 2680,
-    "30309": 2640,
-    "32801": 2110,
-    "33130": 2780,
-    "33131": 3850,
-    "33139": 3570,
-    "33602": 2880,
-    "37203": 2140,
-    "43215": 2350,
-    "48201": 1340,
-    "60601": 3020,
-    "60611": 3020,
-    "75201": 2710,
-    "77002": 2250,
-    "78701": 2730,
-    "78704": 2050,
-    "80202": 3060,
-    "85004": 1950,
-    "85251": 1980,
-    "89101": 1570,
-    "02116": 4130
+    "98101": 3490,
+    "98109": 3470
   },
   "rentDefinition": "HUD Small Area FMR, two-bedroom gross rent including ordinary tenant-paid utilities, per month. Compiled from public FY 2027 tables.",
   "hoaDefinition": "Reported monthly dues for fee-paying homes, median USD and sample count. San Diego only. One postal area with two observations excluded.",
-  "checked": "2026-12-26"
+  "checked": "2026-12-26",
+  "taxDefinition": "Tax Foundation, Facts & Figures 2026, PDF page 48. State mean effective property tax rate on owner-occupied housing for 2024, percent. For California the calculator uses a 1% base on acquisition price before local levies.",
+  "expenseDefinition": "Insurance, owner utilities and local assessments are user scenarios. No ZIP averages for these fields. Maintenance uses 1% as a sample annual budget. Replace with actual estimates.",
+  "stateReference": {
+    "AL": [
+      1007,
+      209900
+    ],
+    "AK": [
+      1419,
+      352900
+    ],
+    "AZ": [
+      1543,
+      394500
+    ],
+    "AR": [
+      947,
+      188000
+    ],
+    "CA": [
+      2036,
+      734700
+    ],
+    "CO": [
+      1761,
+      539400
+    ],
+    "CT": [
+      1488,
+      366900
+    ],
+    "DE": [
+      1401,
+      352000
+    ],
+    "DC": [
+      1954,
+      737100
+    ],
+    "FL": [
+      1669,
+      359000
+    ],
+    "GA": [
+      1393,
+      303300
+    ],
+    "HI": [
+      1971,
+      839100
+    ],
+    "ID": [
+      1238,
+      418600
+    ],
+    "IL": [
+      1274,
+      263300
+    ],
+    "IN": [
+      1062,
+      218200
+    ],
+    "IA": [
+      972,
+      208000
+    ],
+    "KS": [
+      1060,
+      217200
+    ],
+    "KY": [
+      967,
+      205600
+    ],
+    "LA": [
+      1064,
+      216500
+    ],
+    "ME": [
+      1139,
+      296600
+    ],
+    "MD": [
+      1705,
+      419900
+    ],
+    "MA": [
+      1762,
+      562100
+    ],
+    "MI": [
+      1129,
+      231600
+    ],
+    "MN": [
+      1280,
+      329300
+    ],
+    "MS": [
+      954,
+      169800
+    ],
+    "MO": [
+      1033,
+      230300
+    ],
+    "MT": [
+      1081,
+      375800
+    ],
+    "NE": [
+      1072,
+      238600
+    ],
+    "NV": [
+      1597,
+      435400
+    ],
+    "NH": [
+      1491,
+      402500
+    ],
+    "NJ": [
+      1720,
+      454400
+    ],
+    "NM": [
+      1067,
+      248100
+    ],
+    "NY": [
+      1621,
+      423800
+    ],
+    "NC": [
+      1228,
+      288900
+    ],
+    "ND": [
+      954,
+      249900
+    ],
+    "OH": [
+      1034,
+      214800
+    ],
+    "OK": [
+      1014,
+      199800
+    ],
+    "OR": [
+      1525,
+      477600
+    ],
+    "PA": [
+      1209,
+      254500
+    ],
+    "RI": [
+      1342,
+      404200
+    ],
+    "SC": [
+      1180,
+      259000
+    ],
+    "SD": [
+      946,
+      257400
+    ],
+    "TN": [
+      1189,
+      286700
+    ],
+    "TX": [
+      1403,
+      283800
+    ],
+    "UT": [
+      1496,
+      489400
+    ],
+    "VT": [
+      1234,
+      316600
+    ],
+    "VA": [
+      1579,
+      383700
+    ],
+    "WA": [
+      1760,
+      564600
+    ],
+    "WV": [
+      872,
+      162600
+    ],
+    "WI": [
+      1087,
+      266500
+    ],
+    "WY": [
+      992,
+      309700
+    ]
+  },
+  "stateColumns": [
+    "Monthly gross rent, all units, 2020–24 ACS median USD",
+    "Owner-occupied home value, 2024 median USD"
+  ]
 }
