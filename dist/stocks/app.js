@@ -1,6 +1,7 @@
 "use strict";
 const $ = (id) => document.getElementById(id),
-  windows = [10, 20, 30, 40, 50];
+  windows = [1, 3, 5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100];
+let endYear = 2025;
 const copy = [...document.querySelectorAll("[data-es]")].map((el) => [
   el,
   el.textContent,
@@ -37,7 +38,7 @@ function inspect() {
   if (!line) return;
   line.setAttribute("x1", x);
   line.setAttribute("x2", x);
-  const year = data.through - n + i;
+  const year = endYear - n + i;
   $("readout").innerHTML =
     "<b>" +
     (i ? year : t("Start", "Inicio")) +
@@ -90,7 +91,7 @@ function plot() {
         "</text>",
     );
   }
-  const count = w < 480 ? 2 : 5;
+  const count = n === 1 ? 1 : w < 480 ? (n % 2 ? 1 : 2) : n === 3 ? 3 : 5;
   for (let j = 0; j <= count; j++)
     parts.push(
       '<text x="' +
@@ -100,7 +101,7 @@ function plot() {
         '" text-anchor="' +
         (!j ? "start" : j === count ? "end" : "middle") +
         '">' +
-        (data.through - n + (j * n) / count) +
+        (endYear - n + (j * n) / count) +
         "</text>",
     );
   for (const s of current) {
@@ -138,7 +139,7 @@ function plot() {
 }
 function panels(selected) {
   const values = selected.map((row) =>
-    performance(row, n, $("amount").valueAsNumber, data.through),
+    performance(row, n, $("amount").valueAsNumber, endYear),
   );
   current = values.filter(Boolean);
   $("chart").hidden = !current.length;
@@ -239,10 +240,34 @@ function panels(selected) {
   } else
     box.append(
       t(
-        "A fair comparison needs two full histories over the same years. Try KO and the S&P 500 for all five periods.",
-        "Para comparar se necesitan dos series completas del mismo periodo. Prueba KO y el S&P 500 en los cinco plazos.",
+        "A fair comparison needs two full histories over the same years. Try a shorter window. Only the index covers 75 and 100 years.",
+        "Para comparar se necesitan dos series completas del mismo periodo. Prueba un plazo menor. Solo el índice abarca 75 y 100 años.",
       ),
     );
+  $("returnsByYear").hidden = !current.length;
+  $("yearTable").innerHTML =
+    "<table><thead><tr><th>" +
+    t("Year", "Año") +
+    "</th>" +
+    current.map((s) => "<th>" + label(s.symbol) + "</th>").join("") +
+    "</tr></thead><tbody>" +
+    Array.from(
+      { length: n },
+      (_, i) =>
+        "<tr><th>" +
+        (endYear - i) +
+        "</th>" +
+        current
+          .map(
+            (s) =>
+              "<td>" +
+              pct((s.growth[n - i] / s.growth[n - i - 1] - 1) * 100) +
+              "</td>",
+          )
+          .join("") +
+        "</tr>",
+    ).join("") +
+    "</tbody></table>";
   plot();
 }
 function render() {
@@ -251,7 +276,22 @@ function render() {
     t("Stock returns", "Rendimiento de acciones") + " | Marco Venegas";
   for (const [el, en] of copy) el.textContent = t(en, el.dataset.es);
   const years = t(" years", " años");
-  $("dates").textContent = 2026 - n + " – 2025";
+  $("dates").textContent =
+    n === 1 ? String(endYear) : endYear + 1 - n + " – " + endYear;
+  const search = $("search");
+  search.placeholder = t(
+    "Search ticker or name",
+    "Buscar por símbolo o nombre",
+  );
+  search.setAttribute("aria-label", search.placeholder);
+  $("windowNote").textContent = t(
+    "Choose a holding period. The last two periods cover only the index. Before 1957 the series tracks its predecessor.",
+    "Elige un plazo. Los dos últimos solo cubren el índice. Antes de 1957 la serie usa su predecesor.",
+  );
+  $("export").title = t(
+    "All available periods and symbols",
+    "Todos los plazos y símbolos disponibles",
+  );
   $("windows").setAttribute(
     "aria-label",
     t("Investment period", "Plazo de inversión"),
@@ -265,8 +305,13 @@ function render() {
     t("Inspect a year", "Consultar un año"),
   );
   buttons.forEach((b, i) => {
+    b.disabled = windows[i] > endYear - 1925;
+    b.style.opacity = b.disabled ? ".35" : "1";
     b.textContent = windows[i] + t("Y", "A");
-    b.setAttribute("aria-label", windows[i] + years);
+    b.setAttribute(
+      "aria-label",
+      windows[i] + (windows[i] === 1 ? t(" year", " año") : years),
+    );
     b.setAttribute("aria-pressed", windows[i] === n);
   });
   if (!data) return;
@@ -290,9 +335,24 @@ function render() {
     "<thead><tr><th scope='col'>" +
     t("Symbol", "Símbolo") +
     "</th>" +
-    windows.map((j) => "<th scope='col'>" + j + years + "</th>").join("") +
+    windows
+      .map(
+        (j) =>
+          "<th scope='col'>" +
+          j +
+          (j === 1 ? t(" year", " año") : years) +
+          "</th>",
+      )
+      .join("") +
     "</tr></thead><tbody>" +
     data.rows
+      .filter((r) =>
+        r
+          .slice(0, 2)
+          .join(" ")
+          .toLowerCase()
+          .includes(search.value.trim().toLowerCase()),
+      )
       .map(
         (r) =>
           '<tr class="' +
@@ -306,7 +366,7 @@ function render() {
           "</small></button></th>" +
           windows
             .map((j) => {
-              const a = performance(r, j, 10000, data.through);
+              const a = performance(r, j, 10000, endYear);
               return (
                 '<td class="' +
                 (j === n ? "active" : "") +
@@ -320,7 +380,20 @@ function render() {
       )
       .join("") +
     "</tbody>";
+  if (!$("grid").querySelector("tbody tr"))
+    $("grid").querySelector("tbody").innerHTML =
+      '<tr><td colspan="14" style="text-align:left">' +
+      t("No matching symbols", "No hay coincidencias") +
+      "</td></tr>";
 }
+$("search").oninput = render;
+$("endyear").onchange = () => {
+  endYear = +$("endyear").value;
+  if (n > endYear - 1925) n = windows.filter((y) => y <= endYear - 1925).at(-1);
+  $("cursor").max = n;
+  $("cursor").value = n;
+  render();
+};
 $("grid").onclick = (e) => {
   const sym = e.target.closest("button")?.dataset.symbol;
   if (!sym) return;
@@ -334,9 +407,9 @@ $("cursor").oninput = inspect;
 $("export").onclick = () => {
   if (!data || !$("amount").validity.valid) return;
   const a = document.createElement("a");
-  a.download = "returns-through-2025.csv";
+  a.download = "returns-through-" + endYear + ".csv";
   a.href = URL.createObjectURL(
-    new Blob([marketCSV(data, $("amount").valueAsNumber)], {
+    new Blob([marketCSV(data, $("amount").valueAsNumber, endYear)], {
       type: "text/csv;charset=utf-8",
     }),
   );
@@ -356,6 +429,7 @@ fetch("/stocks/returns.json")
   .then((r) => r.json())
   .then((d) => {
     data = d;
+    for (let y = d.through; y >= 1926; y--) $("endyear").add(new Option(y, y));
     for (const id of ["first", "second"]) {
       for (const [symbol, name] of data.rows)
         $(id).add(
