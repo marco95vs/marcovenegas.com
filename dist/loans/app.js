@@ -326,7 +326,15 @@ function update() {
           "Both paths finish even. Compare fees, available cash and the flexibility to pay early.",
           "Ambas opciones terminan iguales. Compara comisiones, liquidez y flexibilidad de pago anticipado.",
         )
-      : names[win] +
+      : (m
+          ? win === 0
+            ? m === 1
+              ? t("Paying cash", "Pagar al contado")
+              : t("Paying off the debt", "Liquidar la deuda")
+            : m === 1
+              ? t("Financing the purchase", "Financiar la compra")
+              : t("Investing now", "Invertir hoy")
+          : names[win]) +
           (m
             ? t(" leaves you with ", " te deja ")
             : t(" saves you ", " te ahorra ")) +
