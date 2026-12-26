@@ -1,0 +1,1591 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rent or buy? | Marco Venegas</title>
+    <meta
+      name="description"
+      content="Compare rent with a mortgage, taxes, HOA dues, maintenance and utilities. Try ZIP benchmarks, adjust costs and see how long you plan to stay affects the result."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        font:
+          16px/1.5 Arial,
+          Helvetica,
+          sans-serif;
+        background: #090e1b;
+        color: #f5f7ff;
+        --dim: #acbbd3;
+        --edge: #2a3852;
+        --purple: #b9abff;
+        --mint: #82e2d4;
+        font-variant-numeric: tabular-nums;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        width: min(1180px, 91%);
+        margin: 0 auto;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 4.7vw, 4.3rem);
+        letter-spacing: -0.062em;
+        line-height: 1.09;
+        font-weight: 500;
+      }
+      h2 {
+        font-size: 1.46rem;
+        font-weight: 500;
+        letter-spacing: -0.04em;
+      }
+      p,
+      small {
+        color: var(--dim);
+        text-wrap: pretty;
+      }
+      a,
+      summary {
+        color: var(--ice);
+        text-underline-offset: 3px;
+      }
+      header,
+      .flex,
+      .item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 13px;
+      }
+      header {
+        padding: 40px 0 30px;
+      }
+      header p {
+        margin-top: 12px;
+        font-size: 1.06rem;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      .link {
+        border: 1px solid #40516e;
+        border-radius: 28px;
+        color: #e7f2ff;
+        background: #16213a;
+        padding: 10px 16px;
+        cursor: pointer;
+        font-size: 14px;
+        white-space: nowrap;
+        text-decoration: none;
+      }
+      button:hover,
+      .link:hover {
+        border-color: var(--ice);
+      }
+      :focus-visible {
+        outline: 2px solid var(--ice);
+        outline-offset: 3px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        align-items: start;
+        gap: 24px;
+      }
+      .box {
+        padding: clamp(19px, 2.35vw, 33px);
+        border: 1px solid var(--edge);
+        border-radius: 27px;
+        background: #10192b;
+      }
+      #bill {
+        background:
+          radial-gradient(ellipse at top right, #24274b, transparent 65%),
+          linear-gradient(124deg, #112238, #0f1829);
+      }
+      section + section {
+        margin-top: 19px;
+      }
+      .fields {
+        margin: 18px 0 8px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #dce7fc;
+        justify-content: flex-start;
+      }
+      label span {
+        margin-top: auto;
+      }
+      input,
+      select {
+        border-radius: 12px;
+        padding: 10px 12px;
+        background: #0a1223;
+        color: #fff;
+        width: 100%;
+        height: 46px;
+        border: 1px solid #364865;
+        font-size: 17px;
+        font-variant-numeric: tabular-nums;
+      }
+      input:focus {
+        border-color: var(--ice);
+      }
+      input[aria-invalid="true"] {
+        border-color: #ffac84;
+      }
+      .note {
+        margin-top: 10px;
+        color: var(--dim);
+        font-size: 14px;
+      }
+      .tag {
+        color: var(--mint);
+        letter-spacing: 0.13em;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+      .rule,
+      details {
+        border-top: 1px solid var(--edge);
+        margin-top: 22px;
+        padding-top: 18px;
+      }
+      summary {
+        cursor: pointer;
+        line-height: 1.45;
+        font-weight: 500;
+        padding: 3px 0;
+      }
+      #place {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      #place button {
+        padding: 5px 10px;
+        font-size: 13px;
+      }
+      #area {
+        color: var(--mint);
+        font-size: 15px;
+        margin-right: auto;
+      }
+      #horizon {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-top: 18px;
+        font-size: 16px;
+      }
+      output {
+        color: var(--mint);
+        font-size: 19px;
+      }
+      input[type="range"] {
+        accent-color: #9adfff;
+        padding: 0;
+        margin: 0;
+        height: 36px;
+        cursor: pointer;
+      }
+      #forecast {
+        background: linear-gradient(143deg, #151c33, #10182b);
+      }
+      .headline {
+        font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+        line-height: 1.12;
+        letter-spacing: -0.046em;
+        margin: 12px 0;
+      }
+      .headline b {
+        font-weight: 500;
+        color: var(--mint);
+      }
+      .metric {
+        margin-top: 19px;
+      }
+      .metric strong {
+        font-size: 21px;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+      }
+      .track {
+        background: #29354e;
+        height: 9px;
+        margin-top: 6px;
+        border-radius: 8px;
+      }
+      .track i {
+        height: 100%;
+        display: block;
+        background: var(--ice);
+        border-radius: 8px;
+        transition: width 0.32s;
+      }
+      .buy .track i {
+        background: var(--purple);
+      }
+      .item {
+        font-size: 15px;
+        padding: 5px 0;
+        color: #c5cfe5;
+      }
+      .item b {
+        color: #f1f4ff;
+        font-weight: 500;
+        text-align: right;
+      }
+      .item.total {
+        border-top: 1px solid #34425b;
+        margin-top: 5px;
+        padding-top: 11px;
+        color: white;
+      }
+      .key {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 17px;
+        font-size: 14px;
+        color: #d7e1f7;
+      }
+      .key span:before {
+        content: "";
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--ice);
+        margin-right: 6px;
+      }
+      .key span + span:before {
+        background: var(--purple);
+      }
+      #plot {
+        display: block;
+        width: 100%;
+        height: 158px;
+        margin: 9px auto 0;
+        overflow: visible;
+      }
+      #plot path {
+        stroke-width: 3;
+        fill: none;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
+      }
+      #sources {
+        margin: 30px auto 54px;
+        color: #bac7dd;
+        font-size: 15px;
+      }
+      #sources li {
+        margin: 10px 0;
+      }
+      #sources ul {
+        padding-left: 20px;
+      }
+      #bad {
+        color: #ffbeaa;
+      }
+      #jump {
+        display: none;
+      }
+      #forecast,
+      #inputs,
+      #bill {
+        scroll-margin-top: 18px;
+      }
+      .end {
+        margin-top: 18px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .primary {
+        background: #a0e3ff;
+        color: #0a1022;
+        font-weight: 600;
+        border: 0;
+      }
+      @media (max-width: 875px) {
+        main {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 16px;
+        }
+        body {
+          max-width: 665px;
+        }
+        header {
+          padding: 24px 0 18px;
+          align-items: flex-start;
+          flex-wrap: wrap;
+        }
+        header p {
+          font-size: 15px;
+        }
+        #jump {
+          display: flex;
+          position: sticky;
+          z-index: 2;
+          top: 6px;
+          background: #1d3150;
+          border: 1px solid #51678c;
+          border-radius: 16px;
+          color: white;
+          text-decoration: none;
+          font-size: 14px;
+          padding: 11px 14px;
+          gap: 6px;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 13px;
+          box-shadow: 0 4px 14px #090e1b96;
+        }
+        #jump b {
+          color: var(--ice);
+          font-weight: 500;
+        }
+        #bill,
+        #inputs,
+        #forecast {
+          scroll-margin-top: 82px;
+        }
+        .box {
+          border-radius: 21px;
+        }
+        .fields {
+          gap: 14px 10px;
+        }
+        label {
+          font-size: 14px;
+        }
+        input,
+        select {
+          font-size: 16px;
+          padding: 8px;
+        }
+        .item {
+          font-size: 14px;
+        }
+        h2 {
+          font-size: 1.3rem;
+        }
+      }
+      @media (max-width: 370px) {
+        .box {
+          padding: 15px;
+        }
+        .fields {
+          column-gap: 9px;
+        }
+        label {
+          font-size: 13px;
+        }
+        .flex {
+          gap: 7px;
+        }
+        #jump {
+          font-size: 13px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+      #horizon output {
+        white-space: nowrap;
+      }
+      #inputs input {
+        scroll-margin-top: 110px;
+      }
+      select {
+        appearance: none;
+        padding-right: 29px;
+        min-width: 0;
+        text-overflow: ellipsis;
+        background: #0a1223
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23b4c8ea' stroke-width='1.8'/%3E%3C/svg%3E")
+          right 9px center / 15px 15px no-repeat;
+      }
+      .fields label {
+        min-width: 0;
+      }
+      #compare {
+        background: #192f3a;
+        border-radius: 16px;
+        padding: 16px 18px;
+        margin-top: 21px;
+        color: #c6dce3;
+        font-size: 15px;
+      }
+      #compare strong {
+        display: block;
+        color: var(--mint);
+        font-size: 20px;
+        font-weight: 500;
+        margin-bottom: 4px;
+        letter-spacing: -0.03em;
+      }
+      #compare:empty,
+      #jump:empty,
+      #local:empty {
+        display: none;
+      }
+      #compare,
+      .headline,
+      .item,
+      .metric,
+      #jump {
+        overflow-wrap: anywhere;
+      }
+      #previewCosts {
+        margin: 13px 0 4px;
+      }
+      #previewCosts button {
+        background: none;
+        color: var(--ice);
+        border: 0;
+        padding: 0;
+        margin-left: 6px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      #history table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        white-space: nowrap;
+        text-align: right;
+      }
+      #history th,
+      #history td {
+        border-bottom: 1px solid var(--edge);
+        padding: 9px 6px;
+      }
+      #history th:first-child,
+      #history td:first-child {
+        text-align: left;
+      }
+      #history th {
+        font-weight: 500;
+        color: var(--dim);
+      }
+      #history {
+        overflow: auto;
+      }
+      #explain {
+        font-size: 14px;
+        color: #c2d3ec;
+        margin-top: 12px;
+      }
+      .note a {
+        display: inline-block;
+        line-height: 1.8;
+      }
+      #plot path:nth-of-type(2) {
+        stroke-dasharray: 8 5;
+      }
+      .key span + span::before {
+        height: 3px;
+        width: 16px;
+        border-radius: 0;
+        vertical-align: middle;
+        background: linear-gradient(
+          to right,
+          var(--purple) 38%,
+          transparent 38% 62%,
+          var(--purple) 62%
+        );
+      }
+      #market + .fields {
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      }
+      @media (max-width: 450px) {
+        #history table {
+          font-size: 13px;
+        }
+        #history th,
+        #history td {
+          padding: 8px 3px;
+        }
+        #horizon {
+          font-size: 15px;
+        }
+        #horizon output {
+          font-size: 17px;
+        }
+        #place button {
+          font-size: 14px;
+        }
+        header {
+          position: relative;
+        }
+        header button {
+          position: absolute;
+          right: 0;
+          top: 20px;
+          font-size: 13px;
+          padding: 9px 12px;
+        }
+        header h1 {
+          max-width: calc(100% - 88px);
+          font-size: clamp(1.8rem, 8vw, 2.25rem);
+        }
+        #examples {
+          font-size: 16px;
+          padding-right: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script src="/nav.js"></script>
+    <header>
+      <div>
+        <h1 id="title">Rent or buy?</h1>
+        <p id="intro"></p>
+      </div>
+      <button id="reset">Reset example</button>
+    </header>
+    <noscript
+      >This calculator needs JavaScript. Este cálculo requiere
+      JavaScript.</noscript
+    >
+    <a id="jump" href="#bill"></a>
+    <main>
+      <div id="inputs">
+        <section class="box">
+          <h2 id="market"></h2>
+          <div class="fields">
+            <label
+              ><span id="zipLabel">ZIP code</span
+              ><input
+                required
+                id="zip"
+                inputmode="numeric"
+                maxlength="5"
+                pattern="[0-9]{3}([0-9]{2})?"
+                value="92101"
+                autocomplete="off"
+            /></label>
+            <label
+              ><span id="pick"></span
+              ><select id="examples"></select
+            ></label>
+          </div>
+          <div id="place">
+            <span id="area"></span><button id="restore" type="button"></button>
+          </div>
+          <div id="prices" class="fields"></div>
+          <div class="note" id="provenance"></div>
+          <label for="years" class="rule" id="horizon"
+            ><span id="stay"></span><output for="years" id="length"></output
+          ></label>
+          <input type="range" id="years" value="7" min="1" max="30" step="1" />
+        </section>
+        <section class="box">
+          <h2 id="loan"></h2>
+          <div class="fields" id="financing"></div>
+          <div class="note" id="rates"></div>
+          <details id="costBlock">
+            <summary id="moreCosts"></summary>
+            <p id="hint" class="note"></p>
+            <p id="local" class="note"></p>
+            <div class="fields" id="costs"></div>
+          </details>
+          <details id="futureBlock">
+            <summary id="moreFuture"></summary>
+            <div class="fields" id="future"></div>
+            <p class="note" id="returns"></p>
+          </details>
+          <p class="note" id="warning"></p>
+        </section>
+      </div>
+      <div id="results">
+        <section id="bill" class="box">
+          <div class="tag" id="now"></div>
+          <p id="bad" role="status"></p>
+          <div id="ok">
+            <div
+              aria-live="polite"
+              aria-atomic="true"
+              class="headline"
+              id="monthly"
+            ></div>
+            <div id="bars"></div>
+            <p class="note" id="explain"></p>
+            <p id="previewCosts" class="note">
+              <span id="scenario"></span><button id="editCosts"></button>
+            </p>
+            <div id="upfront" class="rule"></div>
+            <details open>
+              <summary id="costTitle"></summary>
+              <div id="list"></div>
+              <p class="note" id="principal"></p>
+            </details>
+          </div>
+        </section>
+        <section id="forecast" class="box">
+          <div class="tag" id="then"></div>
+          <div class="headline" id="lead"></div>
+          <p id="strategy" class="note"></p>
+          <figure id="graph"></figure>
+          <div class="rule" id="totals"></div>
+          <p id="equity" class="note"></p>
+          <div id="compare"></div>
+          <details>
+            <summary id="tableTitle"></summary>
+            <div id="history" tabindex="0"></div>
+          </details>
+          <details>
+            <summary id="netTitle"></summary>
+            <div id="net"></div>
+          </details>
+          <div id="verdict" class="verdict"></div>
+          <div class="end">
+            <button type="button" class="primary" id="csv"></button
+            ><a class="link" id="back" href="#inputs"></a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <details id="sources">
+      <summary id="refs"></summary>
+      <div id="notes"></div>
+    </details>
+    <script src="/commute/model.js"></script>
+    <script src="/housing/model.js"></script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      let es = new URLSearchParams(location.search).get("lang") === "es",
+        data,
+        index,
+        defaults = {},
+        state,
+        snapshot;
+      const t = (en, sp) => (es ? sp : en);
+      const put = (id, ...v) => ($(id).textContent = t(...v));
+      const money = (n) =>
+        new Intl.NumberFormat(es ? "es-US" : "en-US", {
+          style: "currency",
+          currency: "USD",
+          maximumFractionDigits: 0,
+        }).format(Math.abs(n) < 0.5 ? 0 : n);
+      const link = (url, label) =>
+        '<a href="' +
+        url +
+        '" target="_blank" rel="noopener noreferrer">' +
+        label +
+        "</a>";
+      const fields = {
+        prices: [
+          [
+            "rent",
+            "Rent + utilities / mo",
+            "Renta + servicios al mes",
+            "",
+            0,
+            500000,
+          ],
+          [
+            "price",
+            "Purchase price ($)",
+            "Precio de compra ($)",
+            "",
+            1,
+            100000000,
+          ],
+        ],
+        financing: [
+          ["down", "Down payment (%)", "Enganche (%)", 20, 0, 100],
+          ["rate", "Mortgage (% / yr)", "Tasa fija anual (%)", 7.21, 0, 50],
+          ["tax", "Property tax (% / yr)", "Predial (% anual)", 1, 0, 25],
+          ["hoa", "HOA dues / mo", "Cuota HOA al mes", 0, 0, 50000],
+        ],
+        costs: [
+          [
+            "insurance",
+            "Home insurance / mo",
+            "Seguro de hogar al mes",
+            125,
+            0,
+            50000,
+          ],
+          [
+            "renter",
+            "Renters insurance / mo",
+            "Seguro de inquilino al mes",
+            20,
+            0,
+            50000,
+          ],
+          [
+            "utility",
+            "Owner utilities / mo",
+            "Servicios del dueño al mes",
+            200,
+            0,
+            50000,
+          ],
+          ["extra", "Extra levies / mo", "Cargos locales al mes", 0, 0, 50000],
+          [
+            "upkeep",
+            "Repairs (% of price / yr)",
+            "Reparaciones (% anual)",
+            1,
+            0,
+            25,
+          ],
+          ["pmi", "PMI (% of loan / yr)", "Seguro PMI (% anual)", 0.5, 0, 10],
+        ],
+        future: [
+          ["term", "Loan term (years)", "Plazo del crédito (años)", 30, 1, 40],
+          ["closing", "Closing costs (%)", "Gastos de compra (%)", 3, 0, 30],
+          ["sale", "Selling costs (%)", "Gastos de venta (%)", 5, 0, 30],
+          ["gain", "Home value growth (%)", "Plusvalía (%)", 3, -25, 30],
+          [
+            "rentGrowth",
+            "Rent increase (%)",
+            "Aumento de renta (%)",
+            3,
+            -25,
+            30,
+          ],
+          [
+            "inflation",
+            "Expense growth (%)",
+            "Aumento de gastos (%)",
+            2,
+            -25,
+            30,
+          ],
+          [
+            "roi",
+            "Investment return (%)",
+            "Rendimiento de inversión (%)",
+            4,
+            -50,
+            40,
+          ],
+        ],
+      };
+      const all = Object.values(fields).flat();
+      for (const [group, defs] of Object.entries(fields)) {
+        $(group).innerHTML = defs
+          .map(
+            ([id, en, sp, v, min, max]) =>
+              '<label><span id="label-' +
+              id +
+              '"></span><input required id="' +
+              id +
+              '" type="number" inputmode="' +
+              (id === "term" ? "numeric" : "decimal") +
+              '" value="' +
+              v +
+              '" min="' +
+              min +
+              '" max="' +
+              max +
+              '" step="' +
+              (id === "term" ? 1 : "any") +
+              '"></label>',
+          )
+          .join("");
+      }
+      function translate() {
+        document.documentElement.lang = es ? "es" : "en";
+        put("title", "Rent or buy?", "¿Rentar o comprar?");
+        document.title = $("title").textContent + " | Marco Venegas";
+        put(
+          "intro",
+          "What will you pay each month, and what could you keep if you move?",
+          "¿Cuánto pagarías al mes y con cuánto te quedarías al mudarte?",
+        );
+        put("reset", "Reset", "Reiniciar");
+        put("market", "Your neighborhood", "Tu zona");
+        put("zipLabel", "ZIP · 3 or 5 digits", "ZIP · 3 o 5 dígitos");
+        put("pick", "Try another area", "Explora otra zona");
+        const choices = [
+          "92101",
+          "92109",
+          "92105",
+          "91910",
+          "90012",
+          "85004",
+          "78701",
+          "33131",
+          "60601",
+          "10001",
+          "02116",
+          "94103",
+          "95112",
+          "98101",
+        ];
+        $("examples").innerHTML =
+          '<option value="">' +
+          t("Examples", "Ejemplos") +
+          "</option>" +
+          choices
+            .map(
+              (z, i) =>
+                '<option value="' +
+                z +
+                '">' +
+                [
+                  "San Diego",
+                  "Pacific Beach",
+                  "City Heights",
+                  "Chula Vista",
+                  "Los Angeles",
+                  "Phoenix",
+                  "Austin",
+                  "Miami",
+                  "Chicago",
+                  "New York",
+                  "Boston",
+                  "San Francisco",
+                  "San Jose",
+                  "Seattle",
+                ][i] +
+                " · " +
+                z +
+                "</option>",
+            )
+            .join("");
+        if (data) {
+          const other = document.createElement("optgroup");
+          other.label = t(
+            "More ZIPs with rent and price",
+            "Más zonas con renta y precio",
+          );
+          for (const z of Object.keys(data.sale.prices).sort()) {
+            if (!choices.includes(z) && data.rentFY2027[z]) {
+              other.append(new Option(z + " · " + index.get(z).slice(0, 2), z));
+            }
+          }
+          $("examples").append(other);
+        }
+        put("editCosts", "Edit costs", "Editar gastos");
+        put("tableTitle", "Compare every year", "Comparar año por año");
+        put("restore", "Restore ZIP data", "Restaurar datos");
+        put("stay", "How long will you stay?", "¿Cuántos años vivirás aquí?");
+        put("loan", "The cost of owning", "Costos de compra");
+        put(
+          "moreCosts",
+          "Insurance, utilities & maintenance",
+          "Seguros, servicios y mantenimiento",
+        );
+        put(
+          "moreFuture",
+          "Loan term, growth & sale assumptions",
+          "Plazo, crecimiento y gastos de venta",
+        );
+        put(
+          "hint",
+          "Sample costs in USD. Replace insurance and utilities with your monthly quotes or bills. Exclude utilities and repairs already paid by the HOA. Add local assessments such as Mello-Roos separately.",
+          "Ejemplos en USD. Sustituye los seguros y servicios con tus cotizaciones o recibos mensuales. Excluye servicios y reparaciones cubiertos por la HOA. Agrega cargos locales como Mello-Roos por separado.",
+        );
+        put(
+          "returns",
+          "Growth and return rates are annual. Each side invests any monthly savings. Try 0% return to model keeping cash. Returns can be negative.",
+          "Las tasas de crecimiento y rendimiento son anuales. Cada opción invierte el ahorro mensual. Usa 0% para simular guardar efectivo. Puede haber pérdidas.",
+        );
+        put(
+          "warning",
+          "Other inputs are illustrative. Use actual HOA dues. Enter 0 for a home without an association.",
+          "Los demás datos son ejemplos. Usa la cuota real de la HOA o ingresa 0 si no hay asociación.",
+        );
+        for (const [id, en, sp] of all) put("label-" + id, en, sp);
+        put("now", "First month · USD", "Primer mes · USD");
+        put(
+          "costTitle",
+          "Inside the owner’s payment",
+          "Desglose del pago del propietario",
+        );
+        put("netTitle", "How the sale adds up", "Detalle de la venta");
+        put("back", "Edit inputs", "Editar datos");
+        put("csv", "Download CSV", "Descargar CSV");
+        put(
+          "refs",
+          "Sources, assumptions & coverage",
+          "Fuentes, supuestos y cobertura",
+        );
+        if (!data) return;
+        const s = data.sources;
+        $("notes").innerHTML =
+          "<ul><li>" +
+          link(s.hud, "HUD Small Area FMR") +
+          t(
+            " · FY 2027 two-bedroom gross rent, including ordinary tenant-paid utilities. A program benchmark can differ from asking rent. The sale figure covers all home types. Compare similar listings before deciding.",
+            " · Renta bruta de dos recámaras del año fiscal 2027 con servicios básicos. Puede diferir de las ofertas. La mediana de venta incluye todo tipo de vivienda. Usa anuncios comparables.",
+          ) +
+          "</li><li>" +
+          t(
+            "Coverage checked Dec 26, 2026. 856 rent ZIPs, including 107 with sale prices. HOA medians cover 30 San Diego ZIPs and only homes reporting dues. Each measure uses the exact ZIP first, then the median of at least 3 same-state ZIPs with the same prefix, then a state median. State rent covers all sizes and state home value describes owner-occupied homes. Neither is a current listing.",
+            "Datos revisados el 26 dic 2026. 856 códigos con renta, incluidos 107 con precio de venta. Medianas HOA para 30 zonas de San Diego con cuotas registradas. Cada dato usa primero el ZIP, luego la mediana de al menos 3 ZIP del mismo estado y prefijo y al final la mediana estatal. La renta estatal abarca todos los tamaños y el valor estatal corresponde a viviendas ocupadas por sus dueños. No son anuncios actuales.",
+          ) +
+          " " +
+          link(s.stateRent, t("State rent · ACS", "Renta estatal · ACS")) +
+          " · " +
+          link(s.statePrice, t("Home value", "Valor estatal")) +
+          " · " +
+          link("/housing/data.json", t("Data", "Datos")) +
+          " · " +
+          '<a href="/housing/paired.csv" download>' +
+          t("Matched ZIPs (CSV)", "Datos por zona (CSV)") +
+          "</a>" +
+          " · " +
+          link("/commute/zips.json", "ZIP") +
+          "</li><li>" +
+          link(s.ca, "San Diego County") +
+          " · " +
+          link(s.tax, "Tax Foundation 2024") +
+          t(
+            " · First-year tax uses purchase price. State effective rates are broad estimates. California starts at the 1% base. Verify bonds, exemptions and parcel charges locally. Owner expenses, including tax, and renters insurance grow at the expense rate.",
+            " · El predial inicial usa el precio de compra. Las tasas estatales son aproximadas. California inicia con 1%. Confirma bonos, exenciones y cargos del predio. Los gastos del dueño, incluido el predial, y el seguro del inquilino suben con los gastos.",
+          ) +
+          "</li><li>" +
+          link(s.closing, "CFPB") +
+          " · " +
+          link(s.maintenance, "Fannie Mae") +
+          " · " +
+          link(s.pmi, "PMI") +
+          " · " +
+          link(s.pmiEnd, t("PMI cancellation", "Cancelación del PMI")) +
+          t(
+            " · Maintenance is treated as spending. The simplified PMI estimate uses the original loan until the starting balance for the month is at or below 80% of the purchase price. Actual cancellation rules vary.",
+            " · El mantenimiento se considera gasto. El PMI estimado se basa en el crédito inicial hasta que el saldo al inicio del mes sea igual o inferior al 80% del precio. Las reglas de cancelación varían.",
+          ) +
+          "</li><li>" +
+          t(
+            "Fixed monthly principal and interest. The renter invests upfront cash. Monthly savings are invested at month-end, with the annual return converted to a monthly rate. Selling costs apply to the future sale price. Excludes tax deductions, investment taxes, deposits, moving costs and unplanned events. Illustrations only.",
+            "Pagos fijos de capital e intereses. El inquilino invierte el capital inicial. El ahorro se invierte al cierre de cada mes con la tasa mensual equivalente. Los gastos de venta se aplican al precio futuro. Se excluyen deducciones, impuestos de inversión, depósitos, mudanzas e imprevistos. Ejemplo ilustrativo.",
+          ) +
+          "</li></ul>";
+        render();
+      }
+      function loadZip() {
+        const z = $("zip").value;
+        state = Driving.resolve(z, index)?.slice(0, 2);
+        defaults = housing.lookup(z, state, index, data);
+        for (const k of ["rent", "price", "tax", "hoa"])
+          $(k).value = defaults[k];
+        $("examples").value = "";
+        render();
+      }
+      function sources(z) {
+        const s = data.sources,
+          fees = data.hoaDuesAndCount[z];
+        const custom = (k) =>
+          $(k).value !== "" && $(k).valueAsNumber !== defaults[k]
+            ? t(" (edited)", " (editado)")
+            : "";
+        $("area").textContent = state
+          ? z + " · " + state
+          : t("Enter a valid US ZIP", "Ingresa un código de EE. UU.");
+        $("restore").disabled = !state;
+        function reference(k) {
+          if (!defaults[k])
+            return t(
+              "Missing benchmark. Enter your amount.",
+              "Falta la referencia. Ingresa tu monto.",
+            );
+          const tier = defaults[k + "Tier"];
+          const basis =
+            tier === "State"
+              ? state + t(" statewide · ", " estatal · ")
+              : tier === "Prefix"
+                ? z.slice(0, 3) + "xx · " + defaults[k + "Count"] + " ZIPs · "
+                : "ZIP " + z + " · ";
+          const name =
+            tier === "State"
+              ? k === "rent"
+                ? t(
+                    "All rents incl. utilities, 2020–24",
+                    "Renta con servicios, 2020–24",
+                  )
+                : t("Home value, 2024", "Valor de vivienda, 2024")
+              : k === "rent"
+                ? t("HUD 2-bed rent, FY 2027", "Renta HUD 2 rec., 2027")
+                : t(
+                    "Redfin sales, 3 mo to Nov 2026",
+                    "Ventas Redfin, 3 meses a nov 2026",
+                  );
+          return (
+            link(
+              housing.reference(k, z, defaults, data),
+              basis + name + " · " + money(defaults[k]),
+            ) + custom(k)
+          );
+        }
+        const rent = reference("rent"),
+          sale = reference("price");
+        $("provenance").innerHTML = state
+          ? rent +
+            "<br>" +
+            sale +
+            "<br>" +
+            t(
+              "Rent includes utilities. A regional figure is the median of the listed ZIPs. State values are older estimates. Check similar listings and enter your own amounts.",
+              "La renta incluye servicios. La cifra regional es la mediana de las zonas indicadas. Los datos estatales son anteriores. Compara anuncios similares e ingresa tus montos.",
+            )
+          : "";
+        const tax =
+          state === "CA"
+            ? link(
+                s.ca,
+                t(
+                  "CA base 1% · add local levies separately",
+                  "CA base 1% · agrega cargos locales aparte",
+                ),
+              )
+            : link(
+                s.tax,
+                t(
+                  "2024 state effective rate · ",
+                  "Tasa efectiva estatal de 2024 · ",
+                ) +
+                  defaults.tax +
+                  "%",
+              );
+        const hoa = fees
+          ? link(
+              s.hoa,
+              t("HOA median ", "Mediana HOA ") +
+                money(fees[0]) +
+                " · " +
+                fees[1] +
+                t(" fee-paying homes", " viviendas con cuota"),
+            ) + custom("hoa")
+          : $("hoa").valueAsNumber > 0
+            ? t("HOA · your monthly dues", "HOA · tu cuota mensual")
+            : t(
+                "HOA unknown. Enter actual dues, or 0 if none.",
+                "HOA sin datos. Ingresa la cuota real o 0 si no hay.",
+              );
+        $("local").innerHTML =
+          state === "CA"
+            ? link(
+                s.caInsurance,
+                t(
+                  "Compare CA insurance premiums",
+                  "Comparar primas de California",
+                ),
+              ) +
+              t(
+                " · Divide annual quotes by 12.",
+                " · Divide la prima anual entre 12.",
+              ) +
+              (index.get(z) === "CA29"
+                ? "<br>" +
+                  link(
+                    s.sdElectricity,
+                    t("SDG&E · Sep 2026", "SDG&E · sep 2026"),
+                  ) +
+                  t(
+                    " reported $156 for coastal non-CARE households for electricity alone. Check your other utility bills too.",
+                    " reportó $156 solo de luz para hogares costeros fuera de CARE. Revisa también los otros servicios.",
+                  )
+                : "")
+            : "";
+        $("rates").innerHTML =
+          (state ? tax + custom("tax") + "<br>" + hoa + "<br>" : "") +
+          link(
+            s.mortgage,
+            t(
+              "Freddie Mac · 30 yr · Dec 24, 2026",
+              "Freddie Mac · 30 años · 24 dic 2026",
+            ),
+          ) +
+          " · " +
+          data.mortgage.percent +
+          "%" +
+          ($("rate").valueAsNumber !== data.mortgage.percent
+            ? t(" (edited)", " (editado)")
+            : "") +
+          ($("term").valueAsNumber !== 30
+            ? t(" · Use your term’s quote.", " · Ajusta la tasa al plazo.")
+            : "");
+      }
+      $("editCosts").onclick = () => {
+        $("costBlock").open = true;
+        $("insurance").focus({ preventScroll: true });
+        $("insurance").scrollIntoView({ block: "center" });
+      };
+      const item = (key, n, total = false) =>
+        '<div class="item' +
+        (total ? " total" : "") +
+        '"><span>' +
+        key +
+        "</span><b>" +
+        money(n) +
+        "</b></div>";
+      function plot(r) {
+        const pts = [
+          {
+            year: 0,
+            owner: r.down - (snapshot.a.price * snapshot.a.sale) / 100,
+            rentFund: r.start,
+          },
+          ...r.years,
+        ];
+        const values = pts.flatMap((p) => [p.owner, p.rentFund]),
+          low = Math.min(0, ...values),
+          high = Math.max(...values, 1);
+        const width = Math.max(236, $("graph").clientWidth),
+          right = width - 9,
+          x = (p) => 64 + ((right - 64) * p.year) / r.end.year,
+          y = (n) => 145 - (132 * (n - low)) / (high - low);
+        const line = (key, color) =>
+          '<path stroke="' +
+          color +
+          '" d="M' +
+          pts.map((p) => x(p) + " " + y(p[key])).join(" L") +
+          '"/><circle cx="' +
+          right +
+          '" cy="' +
+          y(r.end[key]) +
+          '" r="4.5" fill="' +
+          color +
+          '"/>';
+        const scale = (n) =>
+          '<text x="57" y="' +
+          (y(n) + 5) +
+          '" fill="#becce3" font-size="13" text-anchor="end">' +
+          new Intl.NumberFormat("en-US", {
+            notation: "compact",
+            maximumFractionDigits: 1,
+          }).format(n) +
+          '</text><line x1="64" x2="' +
+          right +
+          '" y1="' +
+          y(n) +
+          '" y2="' +
+          y(n) +
+          '" stroke="#364766"/>';
+        $("graph").innerHTML =
+          '<div class="key"><span>' +
+          t("Rent + invest", "Renta e inversión") +
+          "</span><span>" +
+          t("Buy + sell", "Compra y venta") +
+          '</span></div><svg id="plot" viewBox="0 0 ' +
+          width +
+          ' 160" preserveAspectRatio="none" aria-hidden="true">' +
+          [high, (low + high) / 2, low].map(scale).join("") +
+          line("rentFund", "#8bdcff") +
+          line("owner", "#b9abff") +
+          '</svg><figcaption class="flex"><small>' +
+          t("Sell today", "Venta hoy") +
+          "</small><small>" +
+          t("Year ", "Año ") +
+          r.end.year +
+          "</small></figcaption>";
+      }
+      function render() {
+        if (!data) return;
+        const z = $("zip").value,
+          a = { years: $("years").valueAsNumber },
+          invalid = [];
+        sources(z);
+        $("length").textContent =
+          a.years + (a.years === 1 ? t(" year", " año") : t(" years", " años"));
+        $("zip").setAttribute("aria-invalid", !state);
+        for (const [id, en, sp, v, min, max] of all) {
+          const el = $(id);
+          a[id] = el.valueAsNumber;
+          el.setAttribute("aria-invalid", !el.validity.valid);
+          if (!el.validity.valid) invalid.push([id, t(en, sp), min, max]);
+        }
+        snapshot = null;
+        const valid = !!state && !invalid.length;
+        $("ok").hidden = $("forecast").hidden = !valid;
+        $("bad").hidden = valid;
+        if (!valid) {
+          const field = invalid[0];
+          const msg = state
+            ? field[1] + " · " + field[2] + " – " + field[3]
+            : t(
+                "Use a listed US ZIP or a 3-digit prefix. For shared prefixes enter all 5 digits.",
+                "Usa un ZIP de EE. UU. o 3 dígitos. Si el prefijo es compartido, ingresa los 5.",
+              );
+          $("bad").textContent =
+            t("Check the highlighted field. ", "Revisa el campo marcado. ") +
+            msg;
+          $("jump").href = state ? "#" + field[0] : "#zip";
+          $("jump").textContent =
+            t("Check ", "Revisa ") + (state ? field[1] : "ZIP");
+          return;
+        }
+        const r = housing(a),
+          f = r.first,
+          e = r.end;
+        snapshot = { a, r, z };
+        const gap = f.own - f.rent,
+          month = gap > 0 ? t("Renting", "Rentar") : t("Buying", "Comprar");
+        $("monthly").innerHTML =
+          Math.abs(gap) < 0.5
+            ? t("Same monthly cost", "Mismo costo mensual")
+            : month +
+              t(" costs ", " cuesta ") +
+              "<b>" +
+              money(Math.abs(gap)) +
+              "</b>" +
+              t(" less", " menos");
+        const metric = (s, n, c) =>
+          '<div class="metric ' +
+          c +
+          '"><div class="flex"><span>' +
+          s +
+          "</span><strong>" +
+          money(n) +
+          '</strong></div><div class="track"><i style="width:' +
+          (100 * n) / Math.max(1, f.own, f.rent) +
+          '%"></i></div></div>';
+        $("bars").innerHTML =
+          metric(
+            t("Rent + utilities + insurance", "Renta, servicios y seguro"),
+            f.rent,
+            "",
+          ) + metric(t("Total to own", "Total al comprar"), f.own, "buy");
+        $("jump").href = "#bill";
+        $("jump").innerHTML =
+          "<span>" +
+          t("Rent ", "Renta ") +
+          money(f.rent) +
+          " · " +
+          t("Buy ", "Compra ") +
+          money(f.own) +
+          "</span><b>" +
+          t("Details", "Detalles") +
+          "</b>";
+        const sample = fields.costs.filter(
+          ([id, , , v]) =>
+            ["insurance", "renter", "utility"].includes(id) && a[id] === v,
+        ).length;
+        $("scenario").textContent = sample
+          ? t(
+              "Includes example insurance or utility costs. These vary by home.",
+              "Incluye ejemplos de seguros o servicios. Varían por vivienda.",
+            )
+          : t(
+              "Includes your insurance and utility costs.",
+              "Incluye tus seguros y servicios.",
+            );
+        $("explain").textContent =
+          (!data.hoaDuesAndCount[z] && a.hoa === 0
+            ? t(
+                "No local HOA estimate. Assumes $0 dues. ",
+                "Sin datos de HOA. Se suponen cuotas de $0. ",
+              )
+            : "") +
+          (state === "CA" && a.tax === 1 && a.extra === 0
+            ? t(
+                "Base tax only. Add bonds and assessments if applicable.",
+                "Solo predial base. Agrega bonos y otros cargos si corresponden.",
+              )
+            : "");
+        $("upfront").innerHTML =
+          item(t("Down payment", "Enganche"), r.down) +
+          item(t("Buyer closing costs", "Gastos de compra"), r.start - r.down) +
+          item(t("Cash needed to buy", "Efectivo para comprar"), r.start, true);
+        const labels = es
+          ? [
+              "Capital e intereses",
+              "Impuesto predial",
+              "Cuota HOA",
+              "Seguro de hogar",
+              "Fondo de reparaciones",
+              "Seguro hipotecario PMI",
+              "Servicios y cargos locales",
+            ]
+          : [
+              "Principal & interest",
+              "Property tax",
+              "HOA dues",
+              "Home insurance",
+              "Maintenance reserve",
+              "Mortgage insurance (PMI)",
+              "Utilities & local levies",
+            ];
+        $("list").innerHTML =
+          f.costs.map((n, i) => item(labels[i], n)).join("") +
+          item(t("Monthly total", "Total mensual"), f.own, true);
+        $("principal").textContent =
+          t(
+            "The first mortgage payment reduces the balance by ",
+            "El primer pago reduce la deuda en ",
+          ) +
+          money(f.paid) +
+          t(" and includes ", " e incluye ") +
+          money(f.interest) +
+          t(" in interest.", " de intereses.");
+        if (!r.principal)
+          $("principal").textContent = t(
+            "Cash purchase. No mortgage payment.",
+            "Compra de contado. Sin pago hipotecario.",
+          );
+        $("then").textContent =
+          t("If you sell in year ", "Si vendes en el año ") + e.year;
+        const leader =
+          e.difference > 0 ? t("Buying", "Comprar") : t("Renting", "Rentar");
+        $("lead").innerHTML =
+          Math.abs(e.difference) < 0.5
+            ? t("Same ending balance", "Mismo saldo final")
+            : leader +
+              t(" leaves you with ", " te deja ") +
+              "<b>" +
+              money(Math.abs(e.difference)) +
+              "</b>" +
+              t(" more", " más");
+        $("strategy").textContent =
+          t("The renter invests ", "El inquilino invierte ") +
+          money(r.start) +
+          t(
+            " upfront. Whoever spends less each month invests the difference at ",
+            " al inicio. Quien gaste menos cada mes invierte la diferencia al ",
+          ) +
+          a.roi +
+          t("% per year.", "% anual.");
+        plot(r);
+        $("totals").innerHTML =
+          item(t("Renter’s investments", "Inversión al rentar"), e.rentFund) +
+          item(
+            t("Sale proceeds + investments", "Venta neta e inversión"),
+            e.owner,
+          );
+        const first = r.years.find((y) => y.difference >= 0.5);
+        $("equity").textContent =
+          (e.equity < 0
+            ? t(
+                "The sale requires extra cash. ",
+                "La venta requiere efectivo adicional. ",
+              )
+            : "") +
+          (first
+            ? t(
+                "Buying first leads at the end of year ",
+                "Comprar lleva la delantera por primera vez al cierre del año ",
+              ) +
+              first.year +
+              "."
+            : t(
+                "Buying never leads at a year-end in this period.",
+                "Comprar no lleva ventaja al cierre de ningún año del período.",
+              ));
+        $("compare").innerHTML =
+          e.breakEvenRent > 0
+            ? "<strong>" +
+              t("Break-even rent · ", "Renta de equilibrio · ") +
+              money(e.breakEvenRent) +
+              t("/mo", "/mes") +
+              "</strong>" +
+              t(
+                "At this starting rent including utilities, the two paths end with the same amount in year ",
+                "Con esta renta inicial con servicios, las dos opciones terminan con el mismo monto en el año ",
+              ) +
+              e.year +
+              t(
+                ". Below it, renting leaves more. Above it, buying does.",
+                ". Por debajo, conviene rentar en este cálculo. Por encima, comprar.",
+              )
+            : t(
+                "At these assumptions, even $0 rent would not leave more than buying.",
+                "Con estos supuestos, ni una renta de $0 dejaría más que comprar.",
+              );
+        $("history").innerHTML =
+          "<table><thead><tr>" +
+          (es
+            ? ["Año", "Rentar", "Comprar", "Diferencia"]
+            : ["Year", "Rent", "Buy", "Buy − rent"]
+          )
+            .map((c) => '<th scope="col">' + c + "</th>")
+            .join("") +
+          "</tr></thead><tbody>" +
+          r.years
+            .map(
+              (p) =>
+                '<tr><th scope="row">' +
+                p.year +
+                "</th><td>" +
+                money(p.rentFund) +
+                "</td><td>" +
+                money(p.owner) +
+                "</td><td>" +
+                money(p.difference) +
+                "</td></tr>",
+            )
+            .join("") +
+          '</tbody></table><p class="note">' +
+          t(
+            "Balances after a sale in each year. A positive difference favors buying.",
+            "Saldos si vendes en cada año. La diferencia es comprar menos rentar. Un valor positivo favorece comprar.",
+          ) +
+          "</p>";
+        const lead = Math.abs(e.difference),
+          buy = e.difference > 0;
+        const decision = $("verdict");
+        decision.innerHTML =
+          "<strong>" +
+          t("How to weigh the trade-off", "Cómo valorar las opciones") +
+          "</strong>";
+        decision.append(
+          (Math.abs(gap) < 0.5
+            ? t(
+                "The initial monthly costs are equal. ",
+                "Los costos iniciales del mes son iguales. ",
+              )
+            : month +
+              t(" frees up ", " libera ") +
+              money(Math.abs(gap)) +
+              t(" in month one. ", " el primer mes. ")) +
+            (lead < 0.5
+              ? t(
+                  "After selling, both paths finish even. Weigh the freedom to move against the stability of owning.",
+                  "Después de vender, las dos opciones quedan igual. Compara la facilidad de mudarte con la estabilidad de tener casa propia. ",
+                )
+              : t("At the end of year ", "Al final del año ") +
+                a.years +
+                t(", ", ", ") +
+                (buy ? t("buying", "comprar") : t("renting", "rentar")) +
+                t(" leaves you with ", " te deja ") +
+                money(lead) +
+                t(
+                  " more after selling and investing the savings. ",
+                  " más tras vender e invertir el ahorro. ",
+                ) +
+                (buy
+                  ? t(
+                      "Buying takes " +
+                        money(r.start) +
+                        " up front. Check that you can still cover repairs and try a shorter stay if you may move.",
+                      "Comprar exige " +
+                        money(r.start) +
+                        " al inicio. Revisa si te queda dinero para reparaciones y prueba un plazo menor si podrías mudarte.",
+                    )
+                  : t(
+                      "Renting keeps " +
+                        money(r.start) +
+                        " available to invest and makes moving easier. Test higher rent increases and a lower investment return.",
+                      "Al rentar puedes invertir " +
+                        money(r.start) +
+                        " desde el inicio y mudarte con mayor facilidad. Prueba mayores aumentos de renta y un rendimiento menor.",
+                    ))),
+        );
+        $("net").innerHTML =
+          item(t("Estimated sale price", "Precio de venta estimado"), e.value) +
+          item(t("Remaining mortgage", "Saldo del crédito"), -e.balance) +
+          item(t("Selling costs", "Gastos de venta"), -e.sale) +
+          item(t("Net sale proceeds", "Venta neta"), e.equity, true) +
+          item(t("Owner’s investments", "Inversión del dueño"), e.buyFund) +
+          item(
+            t("Owner’s final balance", "Saldo final del dueño"),
+            e.owner,
+            true,
+          );
+      }
+      let chartWidth = 0;
+      new ResizeObserver(([entry]) => {
+        const width = entry.contentRect.width;
+        if (width && chartWidth !== width && snapshot) {
+          chartWidth = width;
+          plot(snapshot.r);
+        }
+      }).observe($("graph"));
+      $("csv").onclick = () => {
+        if (!snapshot) return;
+        const { a, r, z } = snapshot;
+        const l = document.createElement("a");
+        l.download = "housing-" + z + ".csv";
+        l.href = URL.createObjectURL(
+          new Blob([housing.csv({ a, r, z, state, defaults, data })], {
+            type: "text/csv;charset=utf-8;",
+          }),
+        );
+        l.click();
+        setTimeout(() => URL.revokeObjectURL(l.href), 30000);
+      };
+      $("jump").onclick = () => {
+        const el = document.querySelector($("jump").hash);
+        if (el.closest("details")) el.closest("details").open = true;
+      };
+      document.querySelectorAll("#languages button").forEach(
+        (btn) =>
+          (btn.onclick = () => {
+            es = btn.lang === "es";
+            history.replaceState(
+              null,
+              "",
+              location.pathname + (es ? "?lang=es" : "") + location.hash,
+            );
+            translate();
+          }),
+      );
+      translate();
+      Promise.all([
+        fetch("/housing/data.json").then((r) => r.json()),
+        fetch("/commute/zips.json").then((r) => r.json()),
+      ])
+        .then(([d, z]) => {
+          index = Driving.unpack(z.ranges);
+          data = d;
+          $("zip").oninput = loadZip;
+          $("restore").onclick = loadZip;
+          $("examples").onchange = () => {
+            if ($("examples").value) {
+              $("zip").value = $("examples").value;
+              loadZip();
+            }
+          };
+          for (const id of ["years", ...all.map((f) => f[0])])
+            $(id).oninput = render;
+          $("reset").onclick = () => {
+            for (const [id, en, sp, v] of all) $(id).value = v;
+            $("zip").value = "92101";
+            $("years").value = 7;
+            $("rate").value = data.mortgage.percent;
+            loadZip();
+          };
+          $("rate").value = d.mortgage.percent;
+          loadZip();
+          translate();
+        })
+        .catch(() => {
+          $("ok").hidden = $("forecast").hidden = true;
+          $("bad").hidden = false;
+          put(
+            "bad",
+            "Could not load local data. Please reload.",
+            "No se pudieron cargar los datos. Vuelve a cargar la página.",
+          );
+        });
+    </script>
+  </body>
+</html>
