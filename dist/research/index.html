@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex,nofollow" />
+
     <title>Credit research | Marco Venegas</title>
     <style>
       :root {
         color-scheme: dark;
-        --bg: #0a0e0c;
-        --fg: #f5f7ef;
-        --sub: #b0bdb7;
-        --line: #344039;
-        --lime: #acfa61;
-        --warm: #ffbd82;
+        --bg: #090e1b;
+        --fg: #f4f7ff;
+        --sub: #b3bfd7;
+        --line: #303a52;
+        --lime: #8bdcff;
+        --warm: #beaaff;
         background: var(--bg);
         color: var(--fg);
         font:
@@ -165,8 +165,8 @@
       select {
         width: 100%;
         padding: 12px;
-        background: #151c17;
-        border: 1px solid #3c493f;
+        background: #10182b;
+        border: 1px solid #303a52;
         border-radius: 10px;
         margin-top: 6px;
         font-size: 17px;
@@ -195,7 +195,7 @@
       figure {
         border: 1px solid var(--line);
         background:
-          radial-gradient(ellipse at 100% 0%, #22311f, transparent 66%), #131a15;
+          radial-gradient(ellipse at 100% 0%, #222a52, transparent 66%), #10182b;
         border-radius: 22px;
         padding: 28px 30px;
       }
@@ -238,7 +238,7 @@
       }
       td i,
       .track {
-        background: #323f37;
+        background: #303a52;
         display: block;
         height: 6px;
         border-radius: 5px;
@@ -253,7 +253,7 @@
         display: block;
         height: 100%;
         border-radius: 5px;
-        background: #86988d;
+        background: #7889b2;
         transition: width 0.3s;
       }
       [data-mark="A"],
@@ -352,7 +352,7 @@
         margin-top: 26px;
       }
       .links > * {
-        border: 1px solid #49574e;
+        border: 1px solid #7889b2;
         border-radius: 30px;
         padding: 13px 23px;
         font-size: 15px;
@@ -364,7 +364,7 @@
         border-color: transparent;
       }
       #xlsx:hover {
-        background: #ceff9a;
+        background: #bdeeff;
       }
       #notice,
       #problem {
@@ -457,38 +457,26 @@
           transition: none !important;
         }
       }
+      select {
+        appearance: none;
+        padding-right: 32px;
+        background: #10182b
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23BCCBEE' stroke-width='2'/%3E%3C/svg%3E")
+          right 12px center / 16px no-repeat;
+      }
+      figure {
+        overflow: auto;
+      }
     </style>
   </head>
   <body>
-    <nav>
-      <a class="brand home" href="/"
-        ><svg
-          width="40"
-          height="32"
-          viewBox="0 0 48 36"
-          fill="none"
-          stroke="#acfa61"
-          stroke-width="4"
-          aria-hidden="true"
-        >
-          <path d="M2 30 10 6l10 21 8-21 10 21 8-21" /></svg
-        >Marco Venegas</a
-      >
-      <a href="#cards" data-es="Tarjetas">Card use</a
-      ><a href="#files" data-es="Excel y datos">Excel &amp; data</a>
-      <div class="pill" id="languages">
-        <button aria-label="English" aria-pressed="true" lang="en">EN</button
-        ><button aria-label="Español" aria-pressed="false" lang="es">ES</button>
-      </div>
-    </nav>
+    <script src="/nav.js"></script>
     <p id="problem" role="alert"></p>
     <main hidden>
       <section id="auto">
         <div class="flex">
-          <span
-            class="kicker"
-            data-es="01 / Crédito automotriz en EE. UU. · T2 2026"
-            >01 / U.S. auto lending · Q2 2026</span
+          <span class="kicker" data-es="Crédito automotriz en EE. UU. · T2 2026"
+            >U.S. auto lending · Q2 2026</span
           >
           <div class="pill" id="vehicle">
             <button aria-pressed="true" data-es="Auto nuevo">New car</button
@@ -573,10 +561,8 @@
       </section>
       <section id="cards">
         <div class="flex">
-          <span
-            class="kicker"
-            data-es="02 / Tarjetas de crédito en EE. UU. · 2025"
-            >02 / U.S. credit cards · 2025</span
+          <span class="kicker" data-es="Tarjetas de crédito en EE. UU. · 2025"
+            >U.S. credit cards · 2025</span
           >
           <div class="pill" id="cohort">
             <button aria-pressed="true" data-es="Edad">Age</button
@@ -632,8 +618,8 @@
         </p>
       </section>
       <section id="files">
-        <span class="kicker" data-es="03 / Datos y metodología"
-          >03 / Data &amp; methods</span
+        <span class="kicker" data-es="Datos y metodología"
+          >Data &amp; methods</span
         >
         <h2 data-es="Comprueba los cálculos">Check the numbers</h2>
         <p
@@ -644,17 +630,17 @@
           periods shown. Your entries stay in your browser.
         </p>
         <div class="links">
-          <button id="xlsx" data-es="Descargar Excel ↓">Download Excel ↓</button
+          <button id="xlsx" data-es="Descargar Excel">Download Excel</button
           ><a
             href="/research/benchmarks.json"
             download="benchmarks.json"
-            data-es="Datos JSON ↓"
-            >Source data ↓</a
+            data-es="Datos JSON"
+            >Source data</a
           ><a
             href="https://github.com/marco95vs/marcovenegas.com"
             rel="noreferrer"
-            data-es="Código y SQL en GitHub ↗"
-            >Code &amp; SQL on GitHub ↗</a
+            data-es="Código y SQL en GitHub"
+            >Code &amp; SQL on GitHub</a
           >
         </div>
         <p role="status" id="notice"></p>
@@ -668,9 +654,9 @@
       </section>
     </main>
     <footer>
-      <a class="home" href="/" data-es="← Portafolio">← Portfolio</a
-      ><a id="tool" href="/loans/" data-es="Comparador de préstamos →"
-        >Loan calculator →</a
+      <a class="home" href="/" data-es="Inicio">Home</a
+      ><a id="tool" href="/loans/" data-es="Comparador de préstamos"
+        >Loan calculator</a
       >
     </footer>
     <script src="/model.js"></script>
@@ -840,7 +826,7 @@
         for (const [node, en] of translations)
           node.textContent = t(en, node.dataset.es);
         for (const link of document.querySelectorAll(".home"))
-          link.href = es ? "/?lang=es#credit" : "/#credit";
+          link.href = es ? "/?lang=es" : "/";
         $("tool").href = es ? "/loans/?lang=es" : "/loans/";
         if (data) {
           renderAuto();
