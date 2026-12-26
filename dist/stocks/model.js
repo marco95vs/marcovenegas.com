@@ -34,7 +34,7 @@ function performance(row, years, principal = 10000, through = 2025) {
     losses: rates.filter((r) => r < 0).length,
   };
 }
-function marketCSV(data, principal, endYear = data.through) {
+function marketCSV(data, principal, endYear = data.through, es = false) {
   const columns = [
     "symbol",
     "name",
@@ -50,7 +50,25 @@ function marketCSV(data, principal, endYear = data.through) {
     "loss_years",
     "source",
   ];
-  const rows = [columns];
+  const rows = [
+    es
+      ? [
+          "símbolo",
+          "nombre",
+          "primer_año",
+          "último_año",
+          "años",
+          "inversión_inicial_usd",
+          "saldo_final_usd",
+          "tasa_compuesta_pct",
+          "media_pct",
+          "peor_rendimiento_pct",
+          "peor_año",
+          "años_con_pérdidas",
+          "fuente",
+        ]
+      : columns,
+  ];
   for (const row of data.rows) {
     for (const years of data.periods) {
       const v = performance(row, years, principal, endYear);
