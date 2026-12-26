@@ -1,8 +1,37 @@
-# Marco Venegas · Business analytics
+# Marco Venegas · Consumer finance analytics
 
-An English and Spanish portfolio with an interactive consumer finance case study. The study asks how much a change in the interest rate costs when the amount borrowed and the loan term stay fixed.
+[Open the website](https://marco-venegas-portfolio.clever-oak-7892.chatgpt.site/) · [Versión en español](https://marco-venegas-portfolio.clever-oak-7892.chatgpt.site/?lang=es) · [Analyst profile](https://marco-venegas-portfolio.clever-oak-7892.chatgpt.site/profile/)
 
-## The decision
+How far can a lower energy rate or a better loan offer move a household budget? This bilingual project turns public data into interactive comparisons. The models can be audited in JavaScript, SQL, Python and Excel. All user calculations run in the browser.
+
+| Try it | Key question | Evidence |
+| --- | --- | --- |
+| [Commute](https://marco-venegas-portfolio.clever-oak-7892.chatgpt.site/commute/) | At what charging price would a hybrid cost less to drive? | [Inputs and sources](dist/commute/data.json), [cost model](dist/commute/model.js), [tests](test.js) |
+| [Loans](https://marco-venegas-portfolio.clever-oak-7892.chatgpt.site/loans/) | How much does the rate change total interest? | [SQL reconciliation](audit.sql), [amortization](dist/model.js), [Excel checks](verify.py) |
+| [Credit](https://marco-venegas-portfolio.clever-oak-7892.chatgpt.site/research/) | How do score bands and survey denominators affect the comparison? | [Source data](dist/research/benchmarks.json), [Excel download](https://marco-venegas-portfolio.clever-oak-7892.chatgpt.site/research/#files) |
+
+## Gas, hybrid or electric for 10,000 miles?
+
+The San Diego example uses 40 miles round trip, five days a week and 50 weeks per year. Keeping miles fixed isolates the effect of energy prices and efficiency. The default models are 2025 crossovers. The comparison uses EPA combined ratings and the following dated price assumptions.
+
+| Model | Efficiency | Driving day | Week | Average month | Year |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Toyota RAV4 LE AWD | 30 MPG | $7.07 | $35.37 | $147.38 | $1,768.53 |
+| Toyota RAV4 Hybrid AWD | 39 MPG | $5.44 | $27.21 | $113.37 | $1,360.41 |
+| Tesla Model Y Long Range AWD | 117 MPGe | $5.25 | $26.27 | $109.45 | $1,313.44 |
+
+The EV saves about **$47 per year** against the hybrid at $0.456/kWh. The crossover is **$0.4723/kWh**. A different charging plan could reverse their ranking. This narrow margin is a reason to check the actual tariff before choosing a vehicle. The example excludes purchase price, depreciation, maintenance, insurance and financing.
+
+### Reproduce or challenge the result
+
+- [AAA](https://gasprices.aaa.com/?state=CA) reported San Diego regular gasoline at $5.3056 per gallon on December 26, 2026. The [California Public Advocates Office](https://www.publicadvocates.cpuc.ca.gov/-/media/cal-advocates-website/files/press-room/reports-and-analyses/261112-public-advocates-office-q3-2026-electric-rates-report.pdf#page=8) reported the SDG&E residential average for Q3 2026. The exact retail rate depends on usage, time and plan.
+- ZIP lookup uses a local US subset of [zipcodes 8.0.0](https://github.com/davglass/zipcodes). The [compressed crosswalk and BSD notice](dist/commute/zips.json) cover 41,689 ZIP entries. Postal city and state determine selected metro matches. This is an approximation of metro coverage, with no claim of precise utility boundaries or pump-level prices. Unmatched ZIPs can use manual prices.
+- Gas defaults are 31 California areas from AAA, 17 other metros from [BLS via FRED](https://fred.stlouisfed.org/release/tables?eid=815829&rid=454) for November 2026 and [state averages](https://gasprices.aaa.com/state-gas-price-averages/) elsewhere. Electricity uses the San Diego utility benchmark or [EIA October 2026 residential state prices](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a). State prices are converted from cents to dollars. The estimates mix reporting periods, so they are a scenario, not a current quote. Source pages can change.
+- For split routes, calculate city miles divided by city MPG plus highway miles divided by highway MPG. For EVs, use MPGe and multiply the result by 33.7. [EPA](https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing) includes Level 2 charging losses. Each car links to its specific fuel economy record.
+- The break-even electricity price equals hybrid fuel cost divided by EV wall kWh for the same trip. A month is annual spending divided by 12. Use **Download CSV** to examine costs, energy volumes, model IDs, assumptions and source links.
+- Tests exercise every ZIP entry and vehicle, city-only and highway-only trips, a zero-cost charge, invalid inputs and break-even equality. Data snapshots are reviewed manually and versioned with the analysis.
+
+## What a higher loan rate costs
 
 A **$50.56 difference per month** can look small next to a $30,000 purchase. Over 60 months the higher rate adds **$3,033.83** in interest. The example keeps the term constant so that stretching the loan cannot disguise a higher cost.
 
