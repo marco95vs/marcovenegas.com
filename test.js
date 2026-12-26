@@ -272,6 +272,14 @@ for(const [zip,{values,source}] of Object.entries(housingData.sizes)){
 }
 const spanishHousing=housing.csv({a:sdHome,r:sd,z:'92101',state:'CA',defaults,data:housingData,es:true});
 assert.match(spanishHousing,/venta_neta/);
+const studio={...sdHome,rent:housingData.sizes['92101'].values[0]};
+for(const es of [true,false]){
+  const exportStudio=housing.csv({a:studio,r:housing(studio),z:'92101',state:'CA',
+    defaults,data:housingData,bedrooms:0,es});
+  assert.ok(exportStudio.includes(es?'"recámaras_estudio_es_cero","0"':'"bedrooms_studio_is_zero","0"'));
+  assert.ok(exportStudio.includes(housingData.sizes['92101'].source));
+  assert.ok(exportStudio.includes(es?'"renta_HUD_elegida_2027","3180"':'"selected_HUD_rent_FY2027","3180"'));
+}
 assert.match(spanishHousing,/primer_mes_compra/);
 assert.match(marketCSV(history,1000,2020,true),/último_año/);
 assert.equal(market(stock('SP500'),100,1,2024),null);
