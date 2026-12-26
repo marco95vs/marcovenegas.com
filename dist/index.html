@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Marco Venegas | Business analytics</title>
+    <title>Financial tools | Marco Venegas</title>
     <meta
       name="description"
-      content="Bilingual business analyst focused on staffing, financial modeling and executive reporting. Explore a working comparison of borrowing and investment decisions."
+      content="Compare driving costs, financing and credit in English or Spanish. Check EPA ratings and local prices, then export your estimates."
     />
-    <meta name="robots" content="noindex,nofollow" />
+
     <style>
       :root {
         color-scheme: dark;
-        --ink: #0a0e0c;
-        --white: #f5f7ef;
-        --lime: #acfa61;
-        --muted: #b0bdb7;
-        --hair: #303731;
+        --ink: #090e1b;
+        --white: #f4f7ff;
+        --lime: #8bdcff;
+        --muted: #b3bfd7;
+        --hair: #303a52;
         font:
           16px/1.55 Arial,
           Helvetica,
@@ -87,7 +87,7 @@
         font-weight: 600;
       }
       .languages {
-        border: 1px solid #37403b;
+        border: 1px solid #303a52;
         border-radius: 35px;
         padding: 3px;
       }
@@ -156,7 +156,7 @@
       }
       .bio {
         font-size: clamp(17px, 1.42vw, 20px);
-        color: #c6cfc9;
+        color: #c3cce1;
         max-width: 455px;
         line-height: 1.55;
         text-wrap: pretty;
@@ -170,7 +170,7 @@
         display: inline-flex;
         gap: 10px;
         background: var(--lime);
-        color: #0b180d;
+        color: #090e1b;
         min-height: 47px;
         border-radius: 30px;
         justify-content: center;
@@ -182,12 +182,12 @@
           transform 0.2s;
       }
       .cta:hover {
-        background: #c6ff90;
+        background: #bdeeff;
         transform: translateY(-2px);
       }
       .textlink {
         font-size: 15px;
-        border-bottom: 1px solid #77837b;
+        border-bottom: 1px solid #7889b2;
         line-height: 1.65;
       }
       section {
@@ -267,16 +267,16 @@
         margin-top: 26px;
       }
       figure {
-        border: 1px solid #344038;
+        border: 1px solid #303a52;
         background:
-          radial-gradient(ellipse at 96% 0%, #263422, transparent 64%), #141a16;
+          radial-gradient(ellipse at 96% 0%, #222a52, transparent 64%), #10182b;
         padding: 30px 32px;
         border-radius: 22px;
         box-shadow: 0 20px 70px #0002;
       }
       figcaption {
         font-size: 15px;
-        color: #e5ece4;
+        color: #f4f7ff;
       }
       output {
         display: block;
@@ -295,10 +295,10 @@
       .bar b {
         font-variant-numeric: tabular-nums;
         font-weight: 500;
-        color: #f4f7f2;
+        color: #f4f7ff;
       }
       .meter {
-        background: #303832;
+        background: #303a52;
         height: 10px;
         border-radius: 6px;
         overflow: hidden;
@@ -306,13 +306,13 @@
       .meter i {
         height: 100%;
         border-radius: inherit;
-        background: #acfa61;
+        background: #8bdcff;
       }
       #other {
-        background: #ffad78;
+        background: #beaaff;
       }
       .control {
-        border-top: 1px solid #364238;
+        border-top: 1px solid #303a52;
         margin-top: 25px;
         padding: 1px 0 0;
       }
@@ -324,7 +324,7 @@
       }
       #pct {
         font-family: monospace;
-        color: #ffb27f;
+        color: #beaaff;
         font-size: 17px;
       }
       .scale {
@@ -486,53 +486,197 @@
         }
       }
     </style>
+    <style>
+      .hero {
+        min-height: 480px;
+        padding: 58px 0;
+      }
+      .hero h1 {
+        letter-spacing: -0.068em;
+        font-size: clamp(65px, 7vw, 96px);
+        line-height: 0.99;
+      }
+      .hero h1 em {
+        color: #b3caff;
+      }
+      .hero .art {
+        left: 43%;
+      }
+      .quick {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin: 0 0 58px;
+      }
+      .quick a {
+        display: flex;
+        gap: 17px;
+        align-items: flex-start;
+        border-radius: 20px;
+        border: 1px solid #2a3955;
+        padding: 25px 22px;
+        background: linear-gradient(125deg, #141f35, #0d1427);
+        transition:
+          transform 0.2s,
+          border-color 0.2s;
+      }
+      .quick a:hover {
+        transform: translateY(-3px);
+        border-color: #8bdcff;
+      }
+      .quick strong {
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.035em;
+      }
+      .quick p {
+        font-size: 15px;
+        line-height: 1.45;
+        margin-top: 4px;
+      }
+      .quick svg {
+        width: 35px;
+        flex: none;
+        fill: none;
+        stroke: #8bdcff;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .quick a:nth-child(2) svg {
+        stroke: #b7abff;
+      }
+      .quick a:last-child svg {
+        stroke: #85e8dc;
+      }
+      @media (max-width: 850px) {
+        .quick {
+          grid-template-columns: 1fr;
+          gap: 10px;
+          margin-bottom: 38px;
+        }
+        .quick a {
+          align-items: center;
+          padding: 15px 17px;
+        }
+        .quick strong {
+          font-size: 18px;
+        }
+        .quick p {
+          margin-top: 1px;
+        }
+        .hero {
+          padding: 35px 0;
+          min-height: auto;
+        }
+        .hero .art {
+          left: auto;
+          top: 0;
+          right: -5%;
+          height: 210px;
+          opacity: 0.56;
+        }
+        .hero h1 {
+          font-size: clamp(46px, 11vw, 79px);
+          margin: 18px 0;
+        }
+        .hero .bio {
+          font-size: 16px;
+        }
+        .hero .actions {
+          gap: 15px;
+        }
+        .hero .actions a {
+          font-size: 14px;
+        }
+        .hero .cta {
+          padding: 10px 14px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .quick a {
+          transition: none;
+        }
+      }
+    </style>
   </head>
   <body id="top">
-    <nav class="wrap">
-      <a href="#top" class="brand"
-        ><svg
-          width="40"
-          height="32"
-          viewBox="0 0 48 36"
-          fill="none"
-          stroke="#acfa61"
-          stroke-width="4"
-          aria-hidden="true"
-        >
-          <path d="M2 30 10 6l10 21 8-21 10 21 8-21" /></svg
-        >Marco Venegas</a
-      >
-      <a href="#study" data-es="Análisis">Case study</a>
-      <a href="#credit" data-es="Crédito">Credit research</a>
-      <a href="#about" data-es="Experiencia">Experience</a>
-      <div class="languages">
-        <button lang="en" aria-label="English" aria-pressed="true">EN</button
-        ><button lang="es" aria-label="Español" aria-pressed="false">ES</button>
-      </div>
-    </nav>
+    <div class="wrap"><script src="/nav.js"></script></div>
     <main class="wrap">
       <div class="hero">
         <div class="art" aria-hidden="true"><canvas></canvas></div>
         <div>
-          <div class="eyebrow" data-es="Analista sénior de programas">
-            Senior program analyst
+          <div class="eyebrow" data-es="Herramientas de finanzas personales">
+            Personal finance tools
           </div>
-          <h1>Marco<br /><em>Venegas</em></h1>
+          <h1>
+            <span data-es="¿Cuánto cuesta">What does it</span><br /><em
+              data-es="en realidad?"
+              >really cost?</em
+            >
+          </h1>
           <p
             class="bio"
-            data-es="Ayudo a equipos del sector salud a planificar su personal. Analizo la demanda, preparo pronósticos y presento resultados en inglés y español."
+            data-es="Compara el costo de manejar, pedir un préstamo o invertir. Ajusta los datos y revisa las fuentes de cada cálculo."
           >
-            I help healthcare teams plan staffing by analyzing demand,
-            forecasting needs and presenting results in English and Spanish.
+            Compare the cost of driving, borrowing and investing. Change the
+            numbers and see where each estimate comes from.
           </p>
           <div class="actions">
-            <a class="cta" href="#study" data-es="Ver el análisis"
-              >Explore the study</a
-            ><a href="#about" class="textlink" data-es="Mi experiencia"
-              >My experience</a
+            <a
+              class="cta"
+              data-dest="/commute/"
+              href="/commute/"
+              data-es="Comparar autos"
+              >Compare car costs</a
+            ><a
+              class="textlink"
+              data-dest="/loans/"
+              href="/loans/"
+              data-es="Comparar préstamos"
+              >Compare loans</a
             >
           </div>
         </div>
+      </div>
+      <div class="quick">
+        <a data-dest="/commute/" href="/commute/"
+          ><svg viewBox="0 0 32 32">
+            <path
+              d="M5 15l3-8h16l3 8M4 15h24v9H4zM7 24v3m18-3v3M8 19h3m10 0h3"
+            />
+          </svg>
+          <div>
+            <strong data-es="Costo del viaje">Commute costs</strong>
+            <p data-es="Gasolina, híbrido o eléctrico por código postal.">
+              Gas, hybrid or electric by ZIP code.
+            </p>
+          </div></a
+        >
+        <a data-dest="/loans/#cash" href="/loans/#cash"
+          ><svg viewBox="0 0 32 32">
+            <rect x="3" y="7" width="26" height="18" rx="4" />
+            <path d="M4 13h24M8 20h5" />
+          </svg>
+          <div>
+            <strong data-es="Contado o crédito">Cash or finance</strong>
+            <p data-es="Compara pagos y saldos finales.">
+              Compare payments and ending balances.
+            </p>
+          </div></a
+        >
+        <a data-dest="/research/" href="/research/"
+          ><svg viewBox="0 0 32 32">
+            <path d="M4 25a14 14 0 1 1 24 0M16 20l7-8M7 18h2M16 9v2M23 18h2" />
+            <circle cx="16" cy="20" r="2" />
+          </svg>
+          <div>
+            <strong data-es="Puntaje de crédito">Credit scores</strong>
+            <p data-es="Explora tasas por rango de puntaje.">
+              See rates across credit score bands.
+            </p>
+          </div></a
+        >
       </div>
       <section class="split" id="study">
         <div class="story">
@@ -615,81 +759,35 @@
         </div>
         <div class="studies">
           <a id="scores" href="/research/"
-            ><small>01</small
+            ><small>APR</small
             ><span
               ><span data-es="Crédito automotriz por puntaje"
                 >Auto loans by credit score</span
               ><small data-es="Experian · Segundo trimestre de 2026"
                 >Experian · Q2 2026</small
               ></span
-            ><i aria-hidden="true">↗</i></a
-          >
+            ><i aria-hidden="true"></i
+          ></a>
           <a id="cards" href="/research/#cards"
-            ><small>02</small
+            ><small>FED</small
             ><span
               ><span data-es="Uso de tarjetas por edad e ingreso"
                 >Card use by age and income</span
               ><small data-es="Reserva Federal · Encuesta SHED 2025"
                 >Federal Reserve · 2025 SHED survey</small
               ></span
-            ><i aria-hidden="true">↗</i></a
-          >
+            ><i aria-hidden="true"></i
+          ></a>
           <a id="files" href="/research/#files"
-            ><small>03</small
+            ><small>XLS</small
             ><span
               ><span data-es="Modelo de Excel y datos"
                 >Excel model and data</span
               ><small data-es="Ocho hojas · SQL · GitHub"
                 >Eight worksheets · SQL · GitHub</small
               ></span
-            ><i aria-hidden="true">↗</i></a
-          >
-        </div>
-      </section>
-      <section class="split" id="about">
-        <div>
-          <div class="eyebrow" data-es="Experiencia">Experience</div>
-          <h2 data-es="Análisis operativo y financiero">
-            Operations &amp; analytics
-          </h2>
-          <p
-            data-es="Formación en negocios internacionales. Trabajo con Excel, Power Query, SQL y Power BI."
-          >
-            My background is in international business. I work with Excel, Power
-            Query, SQL and Power BI.
-          </p>
-        </div>
-        <div>
-          <article>
-            <h3>Aya Healthcare</h3>
-            <p
-              data-es="Analizo tendencias de personal, automatizo informes y preparo revisiones trimestrales para clientes del sector salud."
-            >
-              I analyze workforce trends, automate recurring reports and present
-              quarterly business reviews to healthcare clients.
-            </p>
-          </article>
-          <article>
-            <h3>Hyundai</h3>
-            <p
-              data-es="Preparé informes de cumplimiento y revisé datos operativos para identificar excepciones que requerían seguimiento."
-            >
-              I prepared compliance reports and reviewed operational data for
-              exceptions that needed follow-up.
-            </p>
-          </article>
-          <article>
-            <h3 data-es="Cómo desarrollé este proyecto">
-              Building this project
-            </h3>
-            <p
-              data-es="Con ayuda de IA, desarrollé un modelo bilingüe de amortización. Una consulta en SQL verifica los pagos de forma independiente. Puedes descargar los resultados mensuales en CSV para revisarlos en Excel."
-            >
-              I used AI to help build this bilingual loan model. A separate SQL
-              calculation checks the monthly payments. The calculator exports
-              month-by-month results to CSV for review in Excel.
-            </p>
-          </article>
+            ><i aria-hidden="true"></i
+          ></a>
         </div>
       </section>
     </main>
@@ -770,7 +868,7 @@
         document.documentElement.lang = es ? "es" : "en";
         document.title =
           "Marco Venegas | " +
-          (es ? "Análisis de negocios" : "Business analytics");
+          (es ? "Finanzas personales" : "Personal finance");
         for (const [node, english] of entries)
           node.textContent = es ? node.dataset.es : english;
         for (const b of document.querySelectorAll("button"))
@@ -806,9 +904,9 @@
           phase = motion.matches ? 0 : Math.min((time - start) / 4600, 1);
         const spin = 0.34 * Math.sin((phase * Math.PI) / 2);
         const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1.09);
-        glow.addColorStop(0, "#0a0e0c");
-        glow.addColorStop(0.55, "#172919");
-        glow.addColorStop(1, "#0a0e0c00");
+        glow.addColorStop(0, "#090e1b");
+        glow.addColorStop(0.55, "#222a52");
+        glow.addColorStop(1, "#090e1b00");
         ctx.fillStyle = glow;
         ctx.fillRect(-1.2, -1.2, 2.4, 2.4);
         for (let i = 0; i < 148; i++) {
@@ -828,7 +926,7 @@
           }
           ctx.lineWidth = 0.0027;
           ctx.strokeStyle =
-            i < 74 ? "rgba(167,249,102,.53)" : "rgba(74,194,170,.32)";
+            i < 74 ? "rgba(113,214,255,.56)" : "rgba(172,133,255,.5)";
           ctx.stroke();
         }
         if (!motion.matches && phase < 1) frame = requestAnimationFrame(draw);
