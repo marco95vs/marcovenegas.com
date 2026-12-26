@@ -1,0 +1,74 @@
+"""Build the matched ZIP extract and a reproducible source download.
+
+Only the public files listed below may enter the archive. Run from any path.
+"""
+import csv
+import json
+from pathlib import Path
+from subprocess import check_output
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+ROOT = Path(__file__).resolve().parent
+DIST = ROOT / "dist"
+DATA = DIST / "housing"
+FILES = """README.md audit.sql test.js verify.py release.py analysis.py
+dist/sql/portfolio.sql dist/stocks/index.html dist/stocks/returns.json dist/stocks/model.js dist/stocks/app.js
+dist/index.html dist/model.js dist/nav.js
+dist/commute/index.html dist/commute/app.js dist/commute/model.js
+dist/commute/data.json dist/commute/zips.json
+dist/housing/index.html dist/housing/model.js dist/housing/data.json dist/housing/paired.csv
+dist/loans/index.html dist/loans/app.js dist/loans/style.css
+dist/research/index.html dist/research/benchmarks.json dist/research/Loan_Analysis.xlsx.b64
+dist/profile/index.html""".split()
+
+
+def paired():
+    home = json.loads((DATA / "data.json").read_text(encoding="utf-8"))
+    refs = home["sources"]
+    sale = home["sale"]
+    # Use the same lossless ZIP decoder as the site. Avoid duplicating geo logic.
+    states = json.loads(check_output(["node", "-e", """
+        const index = require('./dist/commute/model.js').unpack(
+          require('./dist/commute/zips.json').ranges);
+        const zips = Object.keys(require('./dist/housing/data.json').sale.prices);
+        console.log(JSON.stringify(Object.fromEntries(
+          zips.map(z => [z, index.get(z).slice(0,2)]))));
+    """], cwd=ROOT))
+    with (DATA / "paired.csv").open("w", encoding="utf-8", newline="") as dest:
+        out = csv.writer(dest, lineterminator="\n")
+        out.writerow(["zip", "state", "checked", "monthly_2br_gross_rent_usd_fy2027",
+                      "median_sale_usd_3mo_to_2026_11", "median_monthly_hoa_usd",
+                      "reporting_homes", "tax_pct", "tax_basis", "rent_source",
+                      "price_source", "hoa_source", "tax_source"])
+        for z, state in sorted(states.items()):
+            fee, count = home["hoaDuesAndCount"].get(z, ("", ""))
+            ca = state == "CA"
+            out.writerow([z, state, home["checked"], home["rentFY2027"][z],
+                          sale["prices"][z], fee, count,
+                          1 if ca else home["taxRates2024"][state],
+                          "CA base excluding assessments" if ca else "2024 state effective",
+                          refs["rentByZip"].get(z, refs["rent"].format(zip=z)),
+                          sale["url"].format(zip=z), refs["hoa"] if count else "",
+                          refs["ca" if ca else "tax"]])
+    print(f"Paired {len(states)} ZIP benchmarks")
+
+
+def archive():
+    path = DIST / "portfolio-source.zip"
+    with ZipFile(path, "w") as bundle:
+        for rel in sorted(FILES):
+            f = ROOT / rel
+            if f.resolve() != f or not f.is_file():
+                raise ValueError(f"Missing or linked file: {rel}")
+            info = ZipInfo(rel)
+            info.external_attr = 0o100644 << 16
+            bundle.writestr(info, f.read_bytes(), compress_type=ZIP_DEFLATED)
+    with ZipFile(path) as check:
+        if check.testzip() or set(check.namelist()) != set(FILES):
+            raise ValueError("Source archive failed verification")
+    print(f"Verified {len(FILES)} public files in {path.name}")
+
+
+if __name__ == "__main__":
+    paired()
+    archive()
