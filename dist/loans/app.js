@@ -273,8 +273,27 @@ function update() {
             : ""),
       )
     : "";
+  const topNote =
+    Math.abs(diff) < 0.005
+      ? t(
+          "Both options end at the same amount.",
+          "Ambas opciones terminan con el mismo monto.",
+        )
+      : m
+        ? t(
+            "The projected balance is higher with this choice — ",
+            "El saldo estimado es mayor con esta opción — ",
+          ) +
+          names[win] +
+          "."
+        : names[win] +
+          t(" reduces your payment by ", " reduce tu pago en ") +
+          money(Math.abs(A - B)) +
+          t(" per month.", " al mes.");
   $("#results").innerHTML =
-    "<div class=hero aria-live=polite><div>" +
+    "<p class=mvTake>" +
+    topNote +
+    "</p><div class=hero aria-live=polite><div>" +
     title +
     "</div><b>" +
     money(Math.abs(diff)) +
@@ -614,4 +633,14 @@ document.addEventListener("pointerdown", (e) => {
   if (!e.target.closest(".tip") && $(".info")) $(".info").onblur();
 });
 window.onresize = update;
+const sharedMode = MV.saved.get("mode");
+if (["0", "1", "2"].includes(sharedMode)) m = +sharedMode;
 language(new URLSearchParams(location.search).get("lang") === "es" ? 1 : 0);
+const loanFields = ["f0", "f1", "f2", "f3"];
+MV.restore(loanFields);
+update();
+MV.share("results", () =>
+  loanFields.every((k) => $("#" + k).validity.valid)
+    ? { mode: m, ...MV.collect(loanFields) }
+    : null,
+);
