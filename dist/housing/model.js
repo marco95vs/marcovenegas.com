@@ -160,19 +160,45 @@ housing.reference = function (k, z, defaults, data) {
     : data.sale.url.replace("{zip}", z);
 };
 // Shared by the browser download and the regression suite.
-housing.csv = function ({ a, r, z, state, defaults, data, es = false }) {
+housing.csv = function ({
+  a,
+  r,
+  z,
+  state,
+  defaults,
+  data,
+  es = false,
+  bedrooms = 2,
+}) {
+  const sizes = data.sizes?.[z];
+  const chosen =
+    sizes &&
+    Number.isInteger(bedrooms) &&
+    bedrooms >= 0 &&
+    bedrooms <= 4 &&
+    sizes.values[bedrooms] === a.rent;
   const rows = [
     ["ZIP", "US " + z],
     ["state", state],
     ["reference_date", data.checked],
-    ["rent_reference", housing.reference("rent", z, defaults, data)],
+    [
+      "rent_reference",
+      chosen ? sizes.source : housing.reference("rent", z, defaults, data),
+    ],
+    [
+      "rent_input",
+      chosen ? "HUD_FY2027" : a.rent === defaults.rent ? "benchmark" : "manual",
+    ],
+    ["bedrooms_studio_is_zero", chosen ? bedrooms : ""],
     ["rent_geography", defaults.rentTier ?? "ZIP"],
     ["rent_zip_count", defaults.rentCount ?? 1],
     [
       defaults.rentTier === "State"
         ? "state_all_unit_gross_rent_ACS_2020_24"
-        : "HUD_2br_gross_rent_FY2027",
-      defaults.rent,
+        : chosen
+          ? "selected_HUD_rent_FY2027"
+          : "HUD_2br_gross_rent_FY2027",
+      chosen ? a.rent : defaults.rent,
     ],
     ["price_reference", housing.reference("price", z, defaults, data)],
     ["price_geography", defaults.priceTier ?? "ZIP"],
@@ -259,6 +285,10 @@ housing.csv = function ({ a, r, z, state, defaults, data, es = false }) {
       state: "estado",
       reference_date: "fecha_de_revisión",
       rent_reference: "fuente_renta",
+      rent_input: "tipo_de_renta",
+      benchmark: "referencia",
+      bedrooms_studio_is_zero: "recámaras_estudio_es_cero",
+      selected_HUD_rent_FY2027: "renta_HUD_elegida_2027",
       rent_geography: "zona_renta",
       rent_zip_count: "número_zip_renta",
       price_reference: "fuente_precio",
