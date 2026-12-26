@@ -9,7 +9,8 @@
     "tou": "https://www.sdge.com/sites/default/files/regulatory/8-1-26%20Schedule%20EV-TOU-5%20Total%20Rates%20Table.pdf",
     "epa": "https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing",
     "car": "https://www.fueleconomy.gov/feg/noframes/",
-    "zip": "https://github.com/davglass/zipcodes"
+    "zip": "https://github.com/davglass/zipcodes",
+    "guide": "https://www.fueleconomy.gov/feg/pdfs/guides/FEG2025.pdf"
   },
   "periods": {
     "gas": "2026-12-26",
@@ -497,7 +498,7 @@
     "city",
     "highway",
     "combined",
-    "EPA id"
+    "EPA vehicle ID or local key for 2025 Fuel Economy Guide"
   ],
   "gas": [
     [
@@ -541,6 +542,118 @@
       30,
       25,
       48874
+    ],
+    [
+      "Honda Civic Sedan 2.0L CVT",
+      32,
+      41,
+      36,
+      "guide-gas-1"
+    ],
+    [
+      "Honda Accord 1.5T",
+      29,
+      37,
+      32,
+      "guide-gas-2"
+    ],
+    [
+      "Hyundai Elantra 2.0L stop/start",
+      32,
+      41,
+      36,
+      "guide-gas-3"
+    ],
+    [
+      "Hyundai Sonata FWD 2.5L",
+      28,
+      38,
+      32,
+      "guide-gas-4"
+    ],
+    [
+      "Nissan Altima FWD",
+      27,
+      38,
+      31,
+      "guide-gas-5"
+    ],
+    [
+      "Nissan Sentra",
+      30,
+      40,
+      34,
+      "guide-gas-6"
+    ],
+    [
+      "Ford Escape FWD 1.5L",
+      27,
+      34,
+      30,
+      "guide-gas-7"
+    ],
+    [
+      "Honda Pilot FWD",
+      19,
+      27,
+      22,
+      "guide-gas-8"
+    ],
+    [
+      "Hyundai Santa Fe FWD",
+      20,
+      29,
+      24,
+      "guide-gas-9"
+    ],
+    [
+      "Kia Sportage FWD",
+      25,
+      32,
+      28,
+      "guide-gas-10"
+    ],
+    [
+      "Kia Telluride FWD",
+      20,
+      26,
+      22,
+      "guide-gas-11"
+    ],
+    [
+      "Nissan Rogue FWD",
+      30,
+      37,
+      33,
+      "guide-gas-12"
+    ],
+    [
+      "Toyota Corolla Cross FWD",
+      31,
+      33,
+      32,
+      "guide-gas-13"
+    ],
+    [
+      "Subaru Crosstrek AWD 2.0L",
+      27,
+      34,
+      29,
+      "guide-gas-14"
+    ],
+    [
+      "Subaru Forester AWD",
+      26,
+      33,
+      29,
+      "guide-gas-15"
+    ],
+    [
+      "Subaru Outback AWD 2.5L",
+      26,
+      32,
+      28,
+      "guide-gas-16"
     ]
   ],
   "hybrid": [
@@ -592,6 +705,104 @@
       34,
       37,
       48873
+    ],
+    [
+      "Honda Civic Hybrid Sedan",
+      50,
+      47,
+      49,
+      "guide-hybrid-1"
+    ],
+    [
+      "Honda Accord Hybrid",
+      51,
+      44,
+      48,
+      "guide-hybrid-2"
+    ],
+    [
+      "Hyundai Elantra Hybrid Blue",
+      51,
+      58,
+      54,
+      "guide-hybrid-3"
+    ],
+    [
+      "Hyundai Sonata Hybrid",
+      44,
+      51,
+      47,
+      "guide-hybrid-4"
+    ],
+    [
+      "Toyota Camry LE FWD",
+      53,
+      50,
+      51,
+      "guide-hybrid-5"
+    ],
+    [
+      "Toyota Camry LE AWD",
+      51,
+      49,
+      50,
+      "guide-hybrid-6"
+    ],
+    [
+      "Toyota Sienna FWD",
+      36,
+      36,
+      36,
+      "guide-hybrid-7"
+    ],
+    [
+      "Ford Escape Hybrid FWD",
+      42,
+      36,
+      39,
+      "guide-hybrid-8"
+    ],
+    [
+      "Hyundai Santa Fe Hybrid FWD",
+      36,
+      35,
+      36,
+      "guide-hybrid-9"
+    ],
+    [
+      "Kia Niro FE",
+      53,
+      54,
+      53,
+      "guide-hybrid-10"
+    ],
+    [
+      "Kia Sportage Hybrid FWD",
+      42,
+      44,
+      43,
+      "guide-hybrid-11"
+    ],
+    [
+      "Subaru Forester Hybrid AWD",
+      35,
+      34,
+      35,
+      "guide-hybrid-12"
+    ],
+    [
+      "Toyota Highlander Hybrid AWD",
+      35,
+      35,
+      35,
+      "guide-hybrid-13"
+    ],
+    [
+      "Toyota Grand Highlander Hybrid AWD 2.5L",
+      36,
+      32,
+      34,
+      "guide-hybrid-14"
     ]
   ],
   "ev": [
@@ -643,6 +854,76 @@
       65,
       72,
       49077
+    ],
+    [
+      "Tesla Model S",
+      132,
+      116,
+      124,
+      "guide-ev-1"
+    ],
+    [
+      "Tesla Model X",
+      103,
+      94,
+      98,
+      "guide-ev-2"
+    ],
+    [
+      "Tesla Model S Plaid 19″",
+      108,
+      99,
+      104,
+      "guide-ev-3"
+    ],
+    [
+      "Hyundai IONIQ 6 RWD 18″",
+      144,
+      120,
+      132,
+      "guide-ev-4"
+    ],
+    [
+      "Chevrolet Equinox EV FWD",
+      117,
+      100,
+      109,
+      "guide-ev-5"
+    ],
+    [
+      "Ford Mustang Mach-E RWD",
+      111,
+      103,
+      107,
+      "guide-ev-6"
+    ],
+    [
+      "Kia EV6 Long Range RWD",
+      128,
+      101,
+      114,
+      "guide-ev-7"
+    ],
+    [
+      "Kia Niro Electric",
+      126,
+      101,
+      113,
+      "guide-ev-8"
+    ],
+    [
+      "Nissan LEAF",
+      123,
+      99,
+      111,
+      "guide-ev-9"
+    ],
+    [
+      "Volkswagen ID.4 Pro",
+      122,
+      104,
+      113,
+      "guide-ev-10"
     ]
   ]
 }
