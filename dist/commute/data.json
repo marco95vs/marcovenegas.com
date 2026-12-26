@@ -1,0 +1,648 @@
+{
+  "sources": {
+    "gas": "https://gasprices.aaa.com/state-gas-price-averages/",
+    "ca": "https://gasprices.aaa.com/?state=CA",
+    "electricity": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+    "metros": "https://fred.stlouisfed.org/release/tables?eid=815829&rid=454",
+    "utility": "https://www.publicadvocates.cpuc.ca.gov/-/media/cal-advocates-website/files/press-room/reports-and-analyses/261112-public-advocates-office-q3-2026-electric-rates-report.pdf#page=8",
+    "sdge": "https://www.sdge.com/sites/default/files/regulatory/8-1-26%20Schedule%20DR%20Total%20Rates%20Table.pdf",
+    "tou": "https://www.sdge.com/sites/default/files/regulatory/8-1-26%20Schedule%20EV-TOU-5%20Total%20Rates%20Table.pdf",
+    "epa": "https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing",
+    "car": "https://www.fueleconomy.gov/feg/noframes/",
+    "zip": "https://github.com/davglass/zipcodes"
+  },
+  "periods": {
+    "gas": "2026-12-26",
+    "ca": "2026-12-26",
+    "electricity": "2026-10",
+    "metros": "2026-11",
+    "utility": "2026-Q3",
+    "sdge": "2026-08-01",
+    "tou": "2026-08-01",
+    "modelYear": 2025
+  },
+  "stateColumns": [
+    "state",
+    "regularUSDperGal",
+    "residentialUSDperKWh"
+  ],
+  "states": {
+    "AL": [
+      "Alabama",
+      3.0252,
+      0.168
+    ],
+    "AK": [
+      "Alaska",
+      3.8315,
+      0.2854
+    ],
+    "AZ": [
+      "Arizona",
+      3.4923,
+      0.1546
+    ],
+    "AR": [
+      "Arkansas",
+      2.8909,
+      0.1384
+    ],
+    "CA": [
+      "California",
+      5.1724,
+      0.3278
+    ],
+    "CO": [
+      "Colorado",
+      3.1226,
+      0.1704
+    ],
+    "CT": [
+      "Connecticut",
+      3.4686,
+      0.2526
+    ],
+    "DE": [
+      "Delaware",
+      3.1386,
+      0.199
+    ],
+    "DC": [
+      "District of Columbia",
+      3.7888,
+      0.2666
+    ],
+    "FL": [
+      "Florida",
+      3.2847,
+      0.1538
+    ],
+    "GA": [
+      "Georgia",
+      2.8308,
+      0.1511
+    ],
+    "HI": [
+      "Hawaii",
+      5.5089,
+      0.4968
+    ],
+    "ID": [
+      "Idaho",
+      3.1335,
+      0.1325
+    ],
+    "IL": [
+      "Illinois",
+      3.5003,
+      0.1995
+    ],
+    "IN": [
+      "Indiana",
+      3.3417,
+      0.1814
+    ],
+    "IA": [
+      "Iowa",
+      2.8014,
+      0.1445
+    ],
+    "KS": [
+      "Kansas",
+      2.9409,
+      0.1545
+    ],
+    "KY": [
+      "Kentucky",
+      2.9883,
+      0.1417
+    ],
+    "LA": [
+      "Louisiana",
+      3.0035,
+      0.135
+    ],
+    "ME": [
+      "Maine",
+      3.3549,
+      0.3044
+    ],
+    "MD": [
+      "Maryland",
+      3.2176,
+      0.222
+    ],
+    "MA": [
+      "Massachusetts",
+      3.3726,
+      0.3094
+    ],
+    "MI": [
+      "Michigan",
+      3.4979,
+      0.2284
+    ],
+    "MN": [
+      "Minnesota",
+      3.0621,
+      0.158
+    ],
+    "MS": [
+      "Mississippi",
+      3.0447,
+      0.1534
+    ],
+    "MO": [
+      "Missouri",
+      2.9212,
+      0.1346
+    ],
+    "MT": [
+      "Montana",
+      3.2789,
+      0.1512
+    ],
+    "NE": [
+      "Nebraska",
+      3.0283,
+      0.1373
+    ],
+    "NV": [
+      "Nevada",
+      4.2309,
+      0.1377
+    ],
+    "NH": [
+      "New Hampshire",
+      3.3255,
+      0.2924
+    ],
+    "NJ": [
+      "New Jersey",
+      3.3926,
+      0.2336
+    ],
+    "NM": [
+      "New Mexico",
+      3.2553,
+      0.1615
+    ],
+    "NY": [
+      "New York",
+      3.5804,
+      0.2859
+    ],
+    "NC": [
+      "North Carolina",
+      3.1555,
+      0.1677
+    ],
+    "ND": [
+      "North Dakota",
+      3.0333,
+      0.1342
+    ],
+    "OH": [
+      "Ohio",
+      2.8249,
+      0.1977
+    ],
+    "OK": [
+      "Oklahoma",
+      2.8506,
+      0.1466
+    ],
+    "OR": [
+      "Oregon",
+      3.7275,
+      0.1637
+    ],
+    "PA": [
+      "Pennsylvania",
+      3.5983,
+      0.2214
+    ],
+    "RI": [
+      "Rhode Island",
+      3.3275,
+      0.3422
+    ],
+    "SC": [
+      "South Carolina",
+      3.0501,
+      0.1695
+    ],
+    "SD": [
+      "South Dakota",
+      3.0277,
+      0.1575
+    ],
+    "TN": [
+      "Tennessee",
+      2.949,
+      0.1321
+    ],
+    "TX": [
+      "Texas",
+      2.9257,
+      0.1617
+    ],
+    "UT": [
+      "Utah",
+      3.0879,
+      0.1278
+    ],
+    "VT": [
+      "Vermont",
+      3.5414,
+      0.2577
+    ],
+    "VA": [
+      "Virginia",
+      3.266,
+      0.1789
+    ],
+    "WA": [
+      "Washington",
+      4.0983,
+      0.1504
+    ],
+    "WV": [
+      "West Virginia",
+      3.212,
+      0.1676
+    ],
+    "WI": [
+      "Wisconsin",
+      2.9584,
+      0.1894
+    ],
+    "WY": [
+      "Wyoming",
+      3.2224,
+      0.1575
+    ]
+  },
+  "metroColumns": [
+    "area",
+    "regularUSDperGal"
+  ],
+  "metros": [
+    [
+      "Atlanta-Sandy Springs-Roswell, GA",
+      3.333
+    ],
+    [
+      "Baltimore-Columbia-Towson, MD",
+      3.715
+    ],
+    [
+      "Boston-Cambridge-Newton, MA-NH",
+      3.943
+    ],
+    [
+      "Chicago-Naperville-Elgin, IL-IN-WI",
+      4.173
+    ],
+    [
+      "Dallas-Fort Worth-Arlington, TX",
+      3.164
+    ],
+    [
+      "Denver-Aurora-Lakewood, CO",
+      3.474
+    ],
+    [
+      "Detroit-Warren-Dearborn, MI",
+      3.856
+    ],
+    [
+      "Houston-The Woodlands-Sugar Land, TX",
+      3.293
+    ],
+    [
+      "Miami-Fort Lauderdale-West Palm Beach, FL",
+      3.71
+    ],
+    [
+      "Minneapolis-St.Paul-Bloomington, MN-WI",
+      3.713
+    ],
+    [
+      "New York-Newark-Jersey City, NY-NJ-PA",
+      4.053
+    ],
+    [
+      "Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",
+      4.053
+    ],
+    [
+      "Phoenix-Mesa-Scottsdale, AZ",
+      4.025
+    ],
+    [
+      "Seattle-Tacoma-Bellevue, WA",
+      4.959
+    ],
+    [
+      "St. Louis, MO-IL",
+      3.612
+    ],
+    [
+      "Tampa-St. Petersburg-Clearwater, FL",
+      3.579
+    ],
+    [
+      "Washington-Arlington-Alexandria, DC-VA-MD-WV",
+      3.887
+    ],
+    [
+      "Bakersfield, CA",
+      5.2947
+    ],
+    [
+      "Chico-Paradise, CA",
+      4.9209
+    ],
+    [
+      "Fresno, CA",
+      5.1031
+    ],
+    [
+      "Los Angeles-Long Beach, CA",
+      5.2758
+    ],
+    [
+      "Merced, CA",
+      4.9912
+    ],
+    [
+      "Modesto, CA",
+      4.8731
+    ],
+    [
+      "Oakland, CA",
+      5.1988
+    ],
+    [
+      "Orange County, CA",
+      5.1627
+    ],
+    [
+      "Redding, CA",
+      4.9199
+    ],
+    [
+      "Riverside, CA",
+      5.0565
+    ],
+    [
+      "Sacramento, CA",
+      5.0728
+    ],
+    [
+      "Salinas, CA",
+      5.2286
+    ],
+    [
+      "San Diego, CA",
+      5.3056
+    ],
+    [
+      "San Francisco, CA",
+      5.3058
+    ],
+    [
+      "San Jose, CA",
+      5.1636
+    ],
+    [
+      "San Luis Obispo-Atascadero-Paso Robles, CA",
+      5.2903
+    ],
+    [
+      "Santa Barbara-Santa Maria-Lompoc, CA",
+      5.149
+    ],
+    [
+      "Santa Cruz-Watsonville, CA",
+      5.1656
+    ],
+    [
+      "Santa Rosa, CA",
+      5.2954
+    ],
+    [
+      "Stockton-Lodi, CA",
+      4.8964
+    ],
+    [
+      "Vallejo-Fairfield, CA",
+      5.0717
+    ],
+    [
+      "Ventura, CA",
+      5.1778
+    ],
+    [
+      "Visalia-Tulare-Porterville, CA",
+      5.0857
+    ],
+    [
+      "Yolo, CA",
+      4.9466
+    ],
+    [
+      "Yuba City, CA",
+      4.7706
+    ],
+    [
+      "El Centro, CA",
+      4.7943
+    ],
+    [
+      "Hanford-Corcoran, CA",
+      4.9721
+    ],
+    [
+      "Madera-Chowchilla, CA",
+      5.0572
+    ],
+    [
+      "Napa, CA",
+      5.3694
+    ],
+    [
+      "San Bernardino, CA",
+      5.1065
+    ],
+    [
+      "San Rafael, CA",
+      5.2786
+    ]
+  ],
+  "utility": {
+    "SDG&E": 0.456,
+    "PG&E": 0.337,
+    "SCE": 0.344
+  },
+  "sdge": {
+    "dr1": 0.41299,
+    "dr2": 0.52,
+    "superSummer": 0.1309,
+    "superWinter": 0.12332
+  },
+  "vehicleColumns": [
+    "model",
+    "city",
+    "highway",
+    "combined",
+    "EPA id"
+  ],
+  "gas": [
+    [
+      "Toyota RAV4 LE AWD",
+      27,
+      34,
+      30,
+      48935
+    ],
+    [
+      "Honda CR-V 1.5L FWD",
+      28,
+      34,
+      30,
+      47949
+    ],
+    [
+      "Hyundai Tucson FWD",
+      25,
+      33,
+      28,
+      47789
+    ],
+    [
+      "Toyota Corolla 2.0L FWD",
+      32,
+      41,
+      35,
+      48493
+    ],
+    [
+      "Ford F-150 5.0L 4WD",
+      16,
+      24,
+      19,
+      48896
+    ],
+    [
+      "Ford Maverick AWD",
+      22,
+      30,
+      25,
+      48874
+    ]
+  ],
+  "hybrid": [
+    [
+      "Toyota RAV4 Hybrid AWD",
+      41,
+      38,
+      39,
+      48937
+    ],
+    [
+      "Honda CR-V Hybrid 2.0L FWD",
+      43,
+      36,
+      40,
+      47950
+    ],
+    [
+      "Hyundai Tucson Hybrid Blue",
+      38,
+      38,
+      38,
+      48272
+    ],
+    [
+      "Toyota Corolla Hybrid FWD (Normal/Eco)",
+      53,
+      46,
+      50,
+      49139
+    ],
+    [
+      "Toyota Prius FWD",
+      57,
+      56,
+      57,
+      48861
+    ],
+    [
+      "Ford F-150 Hybrid 3.5L 4WD",
+      22,
+      24,
+      23,
+      48897
+    ],
+    [
+      "Ford Maverick Hybrid AWD",
+      40,
+      34,
+      37,
+      48873
+    ]
+  ],
+  "ev": [
+    [
+      "Tesla Model Y Long Range AWD",
+      123,
+      111,
+      117,
+      48770
+    ],
+    [
+      "Toyota bZ4X FWD",
+      131,
+      107,
+      119,
+      49126
+    ],
+    [
+      "Honda Prologue FWD",
+      113,
+      94,
+      104,
+      49091
+    ],
+    [
+      "Hyundai IONIQ 5 RWD",
+      129,
+      100,
+      114,
+      48713
+    ],
+    [
+      "Hyundai Kona Electric 17″",
+      129,
+      103,
+      116,
+      48357
+    ],
+    [
+      "Tesla Model 3 Long Range RWD",
+      145,
+      128,
+      137,
+      48765
+    ],
+    [
+      "Ford F-150 Lightning 4WD ER2",
+      79,
+      65,
+      72,
+      49077
+    ]
+  ]
+}
