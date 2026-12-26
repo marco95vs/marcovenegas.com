@@ -11,7 +11,10 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 DATA = DIST / "housing"
-FILES = """README.md audit.sql test.js verify.py release.py analysis.py
+FILES = """previews.py dist/map.json dist/home.js dist/lab/index.html dist/lab/model.js
+dist/resume/index.html dist/commute/years.json dist/housing/rents0.json dist/housing/rents1.json
+dist/sql/decision_cases.sql
+README.md audit.sql test.js verify.py release.py analysis.py
 dist/sql/portfolio.sql dist/stocks/index.html dist/stocks/returns.json dist/stocks/model.js dist/stocks/app.js
 dist/index.html dist/model.js dist/nav.js
 dist/commute/index.html dist/commute/app.js dist/commute/model.js
@@ -26,6 +29,13 @@ def paired():
     home = json.loads((DATA / "data.json").read_text(encoding="utf-8"))
     refs = home["sources"]
     sale = home["sale"]
+    for part in ("rents0.json", "rents1.json"):
+        for url, rows in json.loads((DATA / part).read_text()).items():
+            for sizes, zips in rows:
+                for z in zips.split():
+                    if z not in home["rentFY2027"]:
+                        home["rentFY2027"][z] = sizes[2]
+                        refs["rentByZip"][z] = url
     # Use the same lossless ZIP decoder as the site. Avoid duplicating geo logic.
     states = json.loads(check_output(["node", "-e", """
         const index = require('./dist/commute/model.js').unpack(
@@ -54,9 +64,15 @@ def paired():
 
 
 def archive():
+    cards = ["home","commute","housing","stocks","loans","research","lab","profile","resume"]
+    images = ["dist/previews/" + name + ".png" for name in cards]
+    if not all((ROOT / image).is_file() for image in images):
+        from previews import render
+        render()
+    public_files = FILES + images
     path = DIST / "portfolio-source.zip"
     with ZipFile(path, "w") as bundle:
-        for rel in sorted(FILES):
+        for rel in sorted(public_files):
             f = ROOT / rel
             if f.resolve() != f or not f.is_file():
                 raise ValueError(f"Missing or linked file: {rel}")
@@ -64,9 +80,9 @@ def archive():
             info.external_attr = 0o100644 << 16
             bundle.writestr(info, f.read_bytes(), compress_type=ZIP_DEFLATED)
     with ZipFile(path) as check:
-        if check.testzip() or set(check.namelist()) != set(FILES):
+        if check.testzip() or set(check.namelist()) != set(public_files):
             raise ValueError("Source archive failed verification")
-    print(f"Verified {len(FILES)} public files in {path.name}")
+    print(f"Verified {len(public_files)} public files in {path.name}")
 
 
 if __name__ == "__main__":
