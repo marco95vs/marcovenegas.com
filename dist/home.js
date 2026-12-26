@@ -249,6 +249,21 @@
           if (a.pathname === "/" + k + "/") a.href = go(k);
       });
     get("startHere").href = go("commute");
+    const scale = Math.max(...costs);
+    get("barRows").innerHTML = costs
+      .map(
+        (v, i) =>
+          '<div class="observation"><span>' +
+          names[i] +
+          '</span><span><i style="width:' +
+          (scale ? (100 * v) / scale : 0) +
+          "%;background:" +
+          ["#ffce8f", "#98e9de", "#a6baff"][i] +
+          '"></i></span><b>' +
+          money(v, 2) +
+          "</b></div>",
+      )
+      .join("");
     get("miniStudy").textContent =
       t("At ZIP ", "En el ZIP ") +
       z +
@@ -258,8 +273,8 @@
       ) +
       money(trip.breakEven, 4) +
       t(
-        "/kWh. Compare that with your charging price before paying more for a car. The chart uses the same commute for all three vehicles.",
-        "/kWh. Compara ese valor con tu tarifa de carga antes de pagar más por un auto. La gráfica usa el mismo recorrido para los tres vehículos.",
+        "/kWh. Compare that with your charging price before paying more for a car. The bars compare two RAV4s and a Model Y, all from 2025.",
+        "/kWh. Compara ese valor con tu tarifa de carga antes de pagar más por un auto. Las barras comparan dos RAV4 y un Model Y, todos de 2025.",
       );
     facts = [
       t(
