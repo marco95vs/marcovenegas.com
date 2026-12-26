@@ -53,7 +53,8 @@ for(const zip of index.keys()){
 assert.equal(states.size,51);
 assert.equal(areas.size,d.metros.length);
 assert.equal(lookup('00000'),null);
-assert.equal(lookup('123'),null);
+assert.equal(lookup('123').state,'NY');
+assert.equal(lookup('1234'),null);
 assert.equal(lookup('92101').utility,'SDG&E');
 assert.equal(lookup('02108').state,'MA');
 assert.equal(lookup('10001').state,'NY');
@@ -85,3 +86,153 @@ for(const [i,key] of ['gas','hybrid','ev'].entries()){
 }
 console.log('Verified',index.size,'ZIP mappings,',areas.size,'metro benchmarks, route splits, rates and annualization.');
 console.table(base.rows.map(row=>[row.model,...row.costs.map(amount=>amount.toFixed(2))]));
+
+// Housing. Synthetic checks isolate each cash flow from the market snapshot.
+const housing = require('./dist/housing/model.js');
+const housingData = require('./dist/housing/data.json');
+const neutral = {
+  price:120000, term:10, down:0, rate:0, closing:0, tax:0, upkeep:0, pmi:0,
+  roi:0, years:10, inflation:0, hoa:0, insurance:0, extra:0, utility:0,
+  rent:1000, renter:0, rentGrowth:0, gain:0, sale:0
+};
+const scenario = changes => housing({...neutral,...changes});
+const zeroLoan = scenario({});
+check(zeroLoan.first.own,1000);
+check(zeroLoan.first.rent,1000);
+check(zeroLoan.years[0].balance,108000);
+check(zeroLoan.end.balance,0);
+check(zeroLoan.end.owner,120000);
+check(zeroLoan.end.rentFund,0);
+check(scenario({years:11}).end.buyFund,12000);
+check(scenario({down:100,rent:0}).end.difference,0);
+check(scenario({down:100,rate:7,rent:0,roi:4}).end.rentFund,120000*1.04**10);
+check(scenario({down:100,closing:2,sale:6,rent:0}).end.difference,-9600);
+check(scenario({down:20,pmi:1}).first.costs[5],0);
+check(scenario({pmi:1}).first.costs[5],100);
+// $100 per month until 24 payments bring the balance to 80%.
+check(scenario({pmi:1}).end.rentFund,2400);
+check(scenario({down:0,years:1,gain:-20,sale:5}).end.equity,-16800);
+check(scenario({hoa:50,tax:1,upkeep:1.5,insurance:100,extra:20,utility:90}).first.own,1510);
+check(scenario({years:2,renter:20,hoa:200,inflation:5,rentGrowth:10}).end.rentFund,12*(180+89));
+
+// ZIP source checks include leading zeroes, unpaired benchmarks and low sample size.
+const {sale,rentFY2027,hoaDuesAndCount,taxRates2024,mortgage}=housingData;
+assert.equal(Object.keys(taxRates2024).length,51);
+assert.equal(Object.keys(hoaDuesAndCount).length,30);
+assert.equal(Object.keys(sale.prices).length,107);
+assert.equal(Object.keys(rentFY2027).length,856);
+assert.equal(rentFY2027['02116'],4130);
+assert.equal(hoaDuesAndCount['92171'],undefined);
+assert.equal(lookup('92101').state,'CA');
+for(const state of states)assert.ok(taxRates2024[state]>0);
+for(const [z,price] of Object.entries(sale.prices))assert.ok(price>0 && rentFY2027[z]>0,z);
+for(const [z,rent] of Object.entries(rentFY2027))assert.ok(index.has(z)&&rent>0,z);
+for(const [z,[fee,n]] of Object.entries(hoaDuesAndCount))assert.ok(lookup(z).state==='CA' && n>=3 && fee>0,z);
+
+const defaults={rent:rentFY2027['92101'],price:sale.prices['92101'],tax:1,hoa:hoaDuesAndCount['92101'][0]};
+const sdHome={...neutral,...defaults,term:30,down:20,rate:mortgage.percent,closing:3,upkeep:1,pmi:.5,
+  roi:4,years:7,inflation:2,insurance:125,utility:200,renter:20,rentGrowth:3,gain:3,sale:5};
+const sd=housing(sdHome);
+check(sd.start,159767.66);
+check(sd.first.own,6157.62);
+check(sd.first.rent,4110);
+check(sd.first.paid,436.97);
+check(sd.end.balance,508150.91);
+check(sd.end.equity,303455.03);
+check(sd.end.rentFund,385882.19);
+check(sd.end.difference,-82427.16);
+check(sd.end.breakEvenRent,4873.91);
+for(const roi of [-5,0,4,8])for(const years of [1,7,15,30]){
+  const a={...sdHome,roi,years,term:15};
+  const result=housing(a);
+  const p=result.end.breakEvenRent;
+  check(housing({...a,rent:p}).end.difference,0,1e-5);
+  assert.ok(housing({...a,rent:p+1}).end.difference>0);
+  for(const row of result.years){
+    const months=12*Math.min(row.year,a.term);
+    check(row.balance,result.principal+row.interest-months*result.pi,1e-5);
+    check(row.owner,row.value*(1-a.sale/100)-row.balance+row.buyFund,1e-5);
+  }
+}
+const csv=housing.csv({a:sdHome,r:sd,z:'92101',state:'CA',defaults,data:housingData});
+assert.ok(csv.includes('https://www.redfin.com/zipcode/92101/housing-market'));
+assert.ok(csv.includes('"first_principal","436.97"'));
+assert.ok(csv.endsWith('"385882.19","-82427.16","269611.31","4873.91"'));
+assert.doesNotMatch(csv,/NaN|undefined|Infinity/);
+console.log('Passed housing data, monthly costs, mortgage payoff, PMI, equity, investments, break-even rent and CSV checks.');
+
+// Exercise each ZIP fallback independently and reconcile totals to the SQL view.
+const prefixes=new Set([...index.keys()].map(z=>z.slice(0,3)));
+assert.equal(prefixes.size,911);
+assert.deepEqual([...prefixes].filter(z=>!lookup(z)).sort(),['063','205','739','834']);
+assert.equal(lookup('921').utility,'SDG&E');
+assert.equal(lookup('021').state,'MA');
+assert.equal(lookup('000'),null);
+const ref=z=>housing.lookup(z,lookup(z)?.state,index,housingData);
+const region=ref('921');
+assert.deepEqual([region.rent,region.rentCount,region.price,region.priceCount],[2820,74,944264,32]);
+assert.equal(region.hoa,0);
+assert.equal(ref('919').price,809583.5);
+assert.equal(ref('92101').hoa,899);
+assert.equal(ref('063').rentTier,'missing');
+assert.equal(ref('00000').priceTier,'missing');
+assert.equal(ref('92101').rentTier,'ZIP');
+assert.equal(ref('92101').priceTier,'ZIP');
+const coverage={rent:{},price:{}};
+for(const z of index.keys()){
+  const local=ref(z);
+  for(const k of ['rent','price']){
+    const level=local[k+'Tier'];
+    assert.ok(local[k]>0);
+    if(level==='Prefix')assert.ok(local[k+'Count']>=3);
+    if(level==='State')assert.equal(local[k],housingData.stateReference[lookup(z).state][k==='rent'?0:1]);
+    coverage[k][level]=(coverage[k][level]||0)+1;
+  }
+}
+assert.deepEqual(coverage,{rent:{State:40365,Prefix:468,ZIP:856},price:{State:41381,Prefix:201,ZIP:107}});
+const geoCsv=housing.csv({a:sdHome,r:sd,z:'921',state:'CA',defaults:region,data:housingData});
+assert.ok(geoCsv.includes('"price_zip_count","32"')&&geoCsv.includes('"rent_geography","Prefix"'));
+assert.ok(!geoCsv.includes('zipcode/921/'));
+const stateOnly=ref('123');
+assert.equal(stateOnly.priceTier,'State');
+assert.equal(housing.reference('price','123',stateOnly,housingData),housingData.sources.statePrice);
+assert.deepEqual([d.gas.length,d.hybrid.length,d.ev.length],[22,21,17]);
+assert.equal(new Set([...d.gas,...d.hybrid,...d.ev].map(c=>c[4])).size,60);
+for(const [i,kind] of ['gas','hybrid','ev'].entries())for(const v of d[kind]){
+  const fleet=cars.slice();fleet[i]=v;
+  const costs=estimate({cars:fleet,split:true}).rows[i].costs;
+  const daily=(15/v[1]+25/v[2])*(i===2?33.7*trip.power:trip.gas);
+  [1,5,250/12,250].forEach((factor,j)=>check(costs[j],daily*factor));
+}
+console.log('Checked 907 usable prefixes, 4 shared prefixes, all housing fallbacks and 60 vehicles.');
+
+const {performance:market,marketCSV}=require('./dist/stocks/model.js');
+const history=require('./dist/stocks/returns.json');
+const stock=name=>history.rows.find(r=>r[0]===name);
+assert.equal(new Set(history.rows.map(r=>r[0])).size,27);
+assert.equal(history.through,2025);
+assert.equal(market(stock('MSFT'),40),null);
+assert.equal(market(stock('AAPL'),50),null);
+assert.equal(market(stock('V'),20),null);
+assert.equal(market(stock('AAPL'),10).losses,2);
+assert.equal(market(stock('AAPL'),10).cagr.toFixed(2),'27.62');
+assert.equal(market(stock('SP500'),20).worstYear,2008);
+assert.deepEqual([10,20,30,40,50].map(y=>market(stock('SP500'),y).cagr.toFixed(2)),['14.82','11.00','10.35','11.47','12.04']);
+const toy=market(['TEST','Example',2024,[50,-50]],2,100);
+check(toy.mean,0);check(toy.value,75);check(toy.cagr,100*(Math.sqrt(.75)-1));
+assert.throws(()=>market(stock('KO'),10,0));
+for(const row of history.rows){
+  assert.ok(row[4].startsWith('https://'));
+  assert.equal(row[2]+row[3].length,2026);
+  for(const y of [10,20,30,40,50]){
+    const s=market(row,y,2500);
+    if(!s){assert.ok(row[3].length<y);continue;}
+    assert.equal(s.growth.length,y+1);
+    check(s.cagr,100*Math.expm1(row[3].slice(-y).reduce((a,r)=>a+Math.log1p(r/100),0)/y));
+    check(s.value/2500,market(row,y,1).value,1e-6);
+  }
+}
+const stockExport=marketCSV(history,10000);
+assert.equal(stockExport.split('\r\n').length,90);
+assert.doesNotMatch(stockExport,/Infinity|undefined|NaN/);
+console.log('Verified 89 complete market comparisons, missing periods, compounding and CSV.');
