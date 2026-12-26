@@ -17,7 +17,7 @@ let es = 0,
 data[0][3] = rateInput;
 const $ = (s) => document.querySelector(s),
   t = (a, b) => (es ? b : a),
-  colors = ["#acfa61", "#ffa263"],
+  colors = ["#8bdcff", "#beaaff"],
   dot = (i) => '<i class=dot style="--c:' + colors[i] + '"></i>',
   money = (v, k = 2) =>
     new Intl.NumberFormat(es ? "es-US" : "en-US", {
