@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Stock returns | Marco Venegas</title>
+    <meta
+      name="description"
+      content="Compare historical compound returns and growth of a single investment across 10, 20, 30, 40 or 50 complete calendar years."
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        color-scheme: dark;
+        background: #090e1b;
+      }
+      body {
+        width: min(1152px, 92%);
+        margin: auto;
+        color: #f1f5ff;
+        font:
+          16px/1.55 Arial,
+          Helvetica,
+          sans-serif;
+        --fade: #aebdd4;
+        --mint: #89e9d5;
+      }
+      main {
+        padding: 54px 0 18px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(44px, 6vw, 78px);
+        line-height: 1.04;
+        font-weight: 500;
+        letter-spacing: -0.064em;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: clamp(24px, 3vw, 34px);
+        font-weight: 500;
+        letter-spacing: -0.04em;
+        line-height: 1.18;
+      }
+      a {
+        color: var(--ice);
+        text-underline-offset: 4px;
+      }
+      .eyebrow {
+        color: var(--mint);
+        letter-spacing: 0.12em;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+      }
+      p,
+      .muted,
+      footer {
+        color: var(--fade);
+      }
+      .intro {
+        max-width: 740px;
+        margin: 16px 0 29px;
+        font-size: 18px;
+      }
+      .panel {
+        padding: clamp(16px, 3vw, 34px);
+        border: 1px solid #2b3851;
+        border-radius: 26px;
+        background:
+          radial-gradient(95% 100% at 0 0, #172741 0%, transparent 73%), #101729;
+      }
+      .flex {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .periods {
+        display: flex;
+        gap: 5px;
+        padding: 4px;
+        background: #080f1f;
+        border-radius: 32px;
+        border: 1px solid #334560;
+      }
+      button,
+      select,
+      input {
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      button {
+        background: none;
+        border: none;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 2px solid var(--ice);
+        outline-offset: 3px;
+      }
+      .periods button {
+        min-height: 40px;
+        padding: 0 18px;
+        border-radius: 25px;
+        font-size: 15px;
+        color: #cbd8ec;
+      }
+      .periods button[aria-pressed="true"],
+      #export {
+        background: #beeaff;
+        color: #0a1526;
+        font-weight: 600;
+      }
+      button:hover {
+        filter: brightness(1.15);
+      }
+      .picks {
+        display: grid;
+        grid-template-columns: 1fr 1fr 0.65fr;
+        gap: 14px;
+        margin-top: 26px;
+      }
+      label {
+        font-size: 14px;
+        color: #c0cfe8;
+        min-width: 0;
+      }
+      select,
+      input[type="number"] {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #3d4b69;
+        border-radius: 13px;
+        background: #0b1323;
+        color: white;
+        font-size: 16px;
+        margin-top: 6px;
+        min-height: 49px;
+        text-overflow: ellipsis;
+      }
+      input[type="number"] {
+        cursor: text;
+      }
+      input:invalid {
+        border-color: #ffa892;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin: 27px 0 0;
+      }
+      .card {
+        border-top: 2px solid var(--ice);
+        min-width: 0;
+        padding-top: 14px;
+        --accent: var(--ice);
+      }
+      .card + .card {
+        border-color: var(--iris);
+        --accent: var(--iris);
+      }
+      .card a {
+        font-size: 16px;
+        color: var(--accent);
+        font-weight: bold;
+      }
+      .big {
+        display: block;
+        font-size: clamp(32px, 5vw, 56px);
+        line-height: 1.15;
+        letter-spacing: -0.045em;
+        margin: 7px 0;
+        color: var(--accent);
+      }
+      .card p {
+        font-size: 15px;
+      }
+      .card b {
+        color: white;
+        font-weight: 500;
+      }
+      .num {
+        font-variant-numeric: tabular-nums;
+      }
+      .end {
+        font-size: clamp(19px, 2.7vw, 29px);
+        letter-spacing: -0.03em;
+        overflow-wrap: anywhere;
+        margin: 1px 0 9px;
+      }
+      .chart {
+        margin: 28px 0 10px;
+        padding-top: 22px;
+        border-top: 1px solid var(--rule);
+      }
+      #graph {
+        display: block;
+        width: 100%;
+        height: 260px;
+        margin-top: 10px;
+        overflow: visible;
+      }
+      #cursor {
+        width: 100%;
+        margin: 0;
+        accent-color: #91deff;
+        min-height: 30px;
+      }
+      #readout {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 15px;
+        margin-top: 6px;
+      }
+      #readout span:first-of-type {
+        color: var(--ice);
+      }
+      #readout span + span {
+        color: var(--iris);
+      }
+      #issue {
+        color: #ffcea6;
+        margin-top: 14px;
+      }
+      #matrix {
+        margin: 56px 0 30px;
+      }
+      #matrix p {
+        max-width: 740px;
+        margin: 14px 0;
+      }
+      #export {
+        padding: 12px 19px;
+        border-radius: 99px;
+        font-size: 15px;
+      }
+      .scroll {
+        overflow: auto;
+        border: 1px solid #303d58;
+        border-radius: 18px;
+        max-height: 550px;
+      }
+      table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 15px;
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        text-align: right;
+        padding: 12px;
+        border-bottom: 1px solid #253149;
+        white-space: nowrap;
+      }
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #18243c;
+        color: #d4def4;
+      }
+      tr > *:first-child {
+        text-align: left;
+        position: sticky;
+        left: 0;
+        background: #0f182b;
+        z-index: 1;
+      }
+      thead tr > *:first-child {
+        background: #18243c;
+        z-index: 3;
+      }
+      th button {
+        font-weight: 600;
+        color: var(--ice);
+        text-align: left;
+        padding: 0;
+        min-height: 38px;
+        line-height: 1.25;
+      }
+      th button small {
+        display: block;
+        color: #b7c2d7;
+        font-weight: 400;
+      }
+      td.active {
+        background: #112943;
+        color: #aff1ff;
+      }
+      tr.selected td {
+        box-shadow: inset 0 -1px #7ba5cc;
+      }
+      tbody tr:hover td {
+        background: #17243e;
+      }
+      .details {
+        margin: 28px 0;
+        border-top: 1px solid #30415d;
+        padding-top: 18px;
+      }
+      .details p {
+        margin: 10px 0;
+        max-width: 900px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 18px;
+      }
+      footer {
+        padding: 26px 0 54px;
+        border-top: 1px solid #2c3951;
+        font-size: 14px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 750px) {
+        main {
+          padding-top: 34px;
+        }
+        .picks {
+          grid-template-columns: 1fr 1fr;
+        }
+        .picks label:last-child {
+          grid-column: 1/-1;
+        }
+        .periods {
+          width: 100%;
+          gap: 1px;
+        }
+        .periods button {
+          flex: 1;
+          padding: 0 4px;
+          font-size: 14px;
+        }
+        .split {
+          gap: 12px;
+        }
+        .card p {
+          font-size: 14px;
+        }
+        .card a {
+          font-size: 15px;
+        }
+        .intro {
+          font-size: 16px;
+        }
+        #graph {
+          height: 205px;
+        }
+        .card .end {
+          font-size: 18px;
+        }
+        .panel {
+          border-radius: 20px;
+        }
+        th button small {
+          display: none;
+        }
+        td,
+        th {
+          padding: 8px;
+          font-size: 14px;
+        }
+        #matrix {
+          margin-top: 36px;
+        }
+        select {
+          padding-left: 6px;
+        }
+        .big {
+          font-size: clamp(25px, 7.8vw, 37px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script src="/nav.js"></script>
+    <main>
+      <div
+        class="eyebrow"
+        data-es="Mercados de EE. UU. · Hasta diciembre de 2025"
+      >
+        US markets · Through December 2025
+      </div>
+      <h1 data-es="¿Cuánto habría crecido tu inversión?">
+        How much would your investment have grown?
+      </h1>
+      <p
+        class="intro"
+        data-es="Compara dos inversiones en las mismas fechas. Los resultados incluyen dividendos reinvertidos y muestran cuánto varió el rendimiento cada año."
+      >
+        Compare two investments over the same dates. See how reinvested
+        dividends and year-to-year changes shaped the final balance.
+      </p>
+      <section class="panel" id="compare">
+        <div class="flex">
+          <h2 id="dates">2016 – 2025</h2>
+          <div id="windows" class="periods" role="group"></div>
+        </div>
+        <div class="picks">
+          <label
+            ><span data-es="Primera inversión">First investment</span
+            ><select id="first"></select
+          ></label>
+          <label
+            ><span data-es="Comparar con">Compare with</span
+            ><select id="second"></select
+          ></label>
+          <label
+            ><span data-es="Monto inicial (USD)">Starting amount (USD)</span
+            ><input
+              id="amount"
+              type="number"
+              inputmode="decimal"
+              min="1"
+              max="10000000"
+              step="any"
+              value="10000"
+              required
+          /></label>
+        </div>
+        <p id="issue" role="status">Loading…</p>
+        <div id="results" hidden>
+          <div id="summaries" class="split num" aria-live="polite"></div>
+          <div class="chart" id="chart">
+            <div class="flex">
+              <b data-es="Saldo al cierre de cada año">Year-end balance</b
+              ><span class="muted" data-es="Desliza para comparar"
+                >Slide to compare</span
+              >
+            </div>
+            <svg id="graph" role="img"></svg>
+            <input type="range" id="cursor" min="0" max="10" value="10" />
+            <div id="readout" class="num"></div>
+          </div>
+          <div id="conclusion" class="verdict"></div>
+        </div>
+      </section>
+      <section id="matrix">
+        <div class="flex">
+          <h2 data-es="Rendimiento anual compuesto">Compound annual returns</h2>
+          <button id="export" disabled data-es="Descargar CSV">
+            Download CSV
+          </button>
+        </div>
+        <p
+          data-es="Selecciona un símbolo para usarlo como primera inversión. Un guion indica que falta historial completo para ese plazo. En pantallas pequeñas, desliza la tabla para ver más años."
+        >
+          Select a symbol to use it as the first investment. A dash means the
+          full period is unavailable. On small screens, scroll the table
+          sideways for more years.
+        </p>
+        <div class="scroll" tabindex="0" role="region" id="region">
+          <table id="grid"></table>
+        </div>
+      </section>
+      <details class="details" open>
+        <summary data-es="Dos formas de medir el promedio">
+          Two ways to read the average
+        </summary>
+        <p
+          data-es="La tasa de crecimiento anual compuesto (CAGR) es el rendimiento constante que convertiría el monto inicial en el saldo final. Multiplicamos los factores anuales, extraemos la raíz según el número de años y restamos uno."
+        >
+          The compound annual growth rate (CAGR) is the steady rate that would
+          turn the starting amount into the ending balance. Multiply the annual
+          growth factors, take the root for the number of years and subtract
+          one.
+        </p>
+        <p
+          data-es="La media aritmética da el mismo peso a cada año. Si ganas 50% y luego pierdes 50%, el promedio es 0%, pero $100 terminan en $75. La tasa compuesta es −13.40% al año."
+        >
+          The arithmetic mean gives each year equal weight. A 50% gain followed
+          by a 50% loss averages 0%, yet $100 ends at $75. That compounds to
+          −13.40% per year.
+        </p>
+      </details>
+      <section class="details">
+        <h2 data-es="Fuentes y límites">Sources and limitations</h2>
+        <p
+          data-es="Slickcharts proporciona el rendimiento total del índice S&amp;P 500. Total Real Returns proporciona los rendimientos nominales de las acciones y fondos (ETF). Pulsa el símbolo de cada resultado para consultar su serie. El índice es una referencia sin costos de inversión directa."
+        >
+          Slickcharts provides total returns for the S&amp;P 500 index. Total
+          Real Returns provides nominal returns for stocks and exchange-traded
+          funds (ETFs). Open a result’s symbol for its series. The index is a
+          benchmark and cannot be bought directly.
+        </p>
+        <p
+          data-es="Se usan años naturales completos hasta 2025 y porcentajes publicados redondeados. Una inversión inicial en dólares, sin aportaciones posteriores ni ajustes adicionales por impuestos, inflación o comisiones. Seleccionar empresas que siguen cotizando introduce sesgo de supervivencia. El pasado no garantiza resultados futuros."
+        >
+          Full calendar years through 2025 use rounded published percentages.
+          One initial USD investment, no later deposits or additional
+          adjustments for taxes, inflation or trading fees. Selecting companies
+          still trading today introduces survivorship bias. Historical results
+          cannot predict future returns.
+        </p>
+        <p>
+          <a href="/stocks/returns.json" data-es="Datos y fuentes por símbolo"
+            >Data and sources by ticker</a
+          >
+          ·
+          <a
+            href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/sql/portfolio.sql"
+            data-es="Cálculos en SQL"
+            >SQL calculations</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer
+      data-es="Marco Venegas · Solo para fines educativos · Los cálculos se realizan en tu navegador."
+    >
+      Marco Venegas · For education only · Calculations stay in your browser.
+    </footer>
+    <script src="/stocks/model.js"></script>
+    <script src="/stocks/app.js"></script>
+  </body>
+</html>
