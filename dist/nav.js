@@ -1,4 +1,4 @@
-// All tools have the same five destinations. Each page owns its language controls.
+// All tools have the same seven destinations. Each page owns its language controls.
 (() => {
   const page = location.pathname.split("/")[1].split(".")[0];
   const style = document.createElement("style");
@@ -16,11 +16,15 @@
  #mvbar .mvlang button{font:600 13px/1 Arial;color:#afbdd3;border:0;border-radius:22px;height:32px;background:transparent;padding:0 11px;cursor:pointer}
  #mvbar .mvlang button[aria-pressed=true],#mvbar .mvlang .on{background:#dfebff;color:#091122}
  #mvbar :focus-visible{outline:2px solid #8bdcff;outline-offset:3px}
- @media(max-width:840px){#mvbar{display:grid;grid-template-columns:1fr auto;gap:5px;padding:12px 0 0}
+  .verdict{padding:20px 22px;margin:24px 0 16px;line-height:1.55;color:#d7e5f5;background:linear-gradient(110deg,#12293c,#151d37);border:1px solid #304b67;border-radius:17px;font-size:16px;overflow-wrap:anywhere}
+ .verdict strong{display:block;color:#94e6dc;font-size:17px;margin-bottom:6px;line-height:1.3}
+ @media(max-width:1010px){#mvbar{display:grid;grid-template-columns:1fr auto;gap:5px;padding:12px 0 0}
  #mvbar .mvpaths{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:5px}
  #mvbar .mvpaths a{font-size:14px;min-height:43px}
  #mvbar .mvbrand{font-size:17px}#mvbar .mvlang button{height:33px}}
- @media(max-width:375px){#mvbar .mvpaths a{font-size:13px}}
+ @media(max-width:540px){#mvbar .mvpaths{display:grid;grid-template-columns:repeat(4,1fr);gap:0}#mvbar .mvpaths a{justify-content:center}#mvbar .mvpaths a:nth-child(5){grid-column:2}#mvbar .mvpaths a[aria-current]{background:#17273e;border-radius:10px}#mvbar .mvpaths a[aria-current]::after{display:none}}
+ @media(max-width:400px){#mvbar .mvpaths a{font-size:13px}}
+ @media(max-width:354px){#mvbar .mvpaths{gap:3px}#mvbar .mvpaths a{font-size:12px;letter-spacing:-.02em}}
  `;
   document.head.append(style);
   const nav = document.createElement("nav");
@@ -33,8 +37,10 @@
   const routes = [
     ["", "Home", "Inicio"],
     ["commute", "Car costs", "Autos"],
+    ["housing", "Housing", "Hogar"],
     ["loans", "Loans", "Préstamos"],
     ["research", "Credit", "Crédito"],
+    ["stocks", "Stocks", "Bolsa"],
     ["profile", "Profile", "Perfil"],
   ];
   for (const [key] of routes) {
@@ -42,9 +48,25 @@
     if (key === page) a.setAttribute("aria-current", "page");
     nav.querySelector(".mvpaths").append(a);
   }
+  nav.querySelectorAll("button").forEach((b) =>
+    b.addEventListener(
+      "click",
+      () => {
+        nav.dataset.languageChanged = "yes";
+      },
+      true,
+    ),
+  );
   const sync = () => {
     const es = document.documentElement.lang === "es",
       lang = es ? "?lang=es" : "";
+    // Preserve the selected language on reload, including deep links to tools.
+    if (nav.dataset.languageChanged === "yes") {
+      const url = new URL(location.href);
+      if (es) url.searchParams.set("lang", "es");
+      else url.searchParams.delete("lang");
+      if (url.href !== location.href) history.replaceState(null, "", url);
+    }
     nav.setAttribute("aria-label", es ? "Principal" : "Main");
     nav.querySelector("#home").href = "/" + lang;
     nav.querySelectorAll(".mvpaths a").forEach((a, i) => {
