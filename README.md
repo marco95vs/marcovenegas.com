@@ -1,14 +1,81 @@
 # Marco Venegas · Consumer finance analytics
 
-[Open the website](https://marco-venegas-portfolio.clever-oak-7892.chatgpt.site/) · [Versión en español](https://marco-venegas-portfolio.clever-oak-7892.chatgpt.site/?lang=es) · [Analyst profile](https://marco-venegas-portfolio.clever-oak-7892.chatgpt.site/profile/)
+[Open the website](https://marcovenegas.com/) · [Versión en español](https://marcovenegas.com/?lang=es) · [Analyst profile](https://marcovenegas.com/profile/)
 
 How far can a lower energy rate or a better loan offer move a household budget? This bilingual project turns public data into interactive comparisons. The models can be audited in JavaScript, SQL, Python and Excel. All user calculations run in the browser.
 
 | Try it | Key question | Evidence |
 | --- | --- | --- |
-| [Commute](https://marco-venegas-portfolio.clever-oak-7892.chatgpt.site/commute/) | At what charging price would a hybrid cost less to drive? | [Inputs and sources](dist/commute/data.json), [cost model](dist/commute/model.js), [tests](test.js) |
-| [Loans](https://marco-venegas-portfolio.clever-oak-7892.chatgpt.site/loans/) | How much does the rate change total interest? | [SQL reconciliation](audit.sql), [amortization](dist/model.js), [Excel checks](verify.py) |
-| [Credit](https://marco-venegas-portfolio.clever-oak-7892.chatgpt.site/research/) | How do score bands and survey denominators affect the comparison? | [Source data](dist/research/benchmarks.json), [Excel download](https://marco-venegas-portfolio.clever-oak-7892.chatgpt.site/research/#files) |
+| [Commute](https://marcovenegas.com/commute/) | At what charging price would a hybrid cost less to drive? | [Inputs and sources](dist/commute/data.json), [cost model](dist/commute/model.js), [tests](test.js) |
+| [Rent or buy](https://marcovenegas.com/housing/) | What monthly rent makes buying and renting break even? | [ZIP evidence](dist/housing/paired.csv), [cash flows](dist/housing/model.js), [tests](test.js) |
+| [Loans](https://marcovenegas.com/loans/) | How much does the rate change total interest? | [SQL reconciliation](audit.sql), [amortization](dist/model.js), [Excel checks](verify.py) |
+| [Credit](https://marcovenegas.com/research/) | How do score bands and survey denominators affect the comparison? | [Source data](dist/research/benchmarks.json), [Excel download](https://marcovenegas.com/research/#files) |
+| [Stocks](https://marcovenegas.com/stocks/) | How did a lump sum grow over 10–50 calendar years? | [Returns](dist/stocks/returns.json), [compounding](dist/stocks/model.js), [SQL](dist/sql/portfolio.sql) |
+
+## SQL portfolio
+
+[Read the queries](dist/sql/portfolio.sql) · [Inspect the Python loader](analysis.py) · [See the loan audit](audit.sql)
+
+Run `python3 analysis.py` with Python 3, SQLite 3.25+ and Node.js 18+. The loader uses the standard library and the site's ZIP decoder to create an in-memory database. The examples run offline using the same public observations the calculators use. Each view answers a separate business question.
+
+| Question | Technique | Finding in this snapshot |
+| --- | --- | --- |
+| Can we estimate housing costs outside the observed ZIPs? | Partition by state, prefix and metric. Use row numbers to select the middle observation or average the middle pair. Left joins count uncovered ZIPs. | For prefix 921, 74 two-bedroom rent benchmarks give a median of $2,820. Separately, 32 sales medians yield $944,264. |
+| When does an EV lose its energy cost advantage? | Compute gallons and kWh, cross join to three pricing scenarios and rank with DENSE_RANK. | For 15 city and 25 highway miles over 250 days, the Model Y costs $24.12 less than the hybrid per year at the SD utility average. Above $0.4642/kWh the hybrid wins. |
+| Which securities have comparable histories? | Restrict dates, check completeness with HAVING and compound using EXP and AVG of log growth. Join to the index to express the gap in percentage points. | Apple returned 27.62% annualized for 2016–25 vs. 14.82% for the S&P 500. Two of Apple's ten years were negative. |
+
+Try changing the street/highway mix in the `trip` CTE or querying `area_benchmarks` for another prefix. To explore all the views interactively, run `python3 -i analysis.py` then `db = build()` and `db.execute("SELECT * FROM housing_coverage").fetchall()`.
+
+## Historical returns
+
+[Compare investments](https://marcovenegas.com/stocks/) · [Comparar inversiones](https://marcovenegas.com/stocks/?lang=es)
+
+The page compares 24 stocks, two ETFs and the S&P 500 across 10, 20, 30, 40 and 50 complete years ending December 2025. Each [row](dist/stocks/returns.json) includes a source URL, first year and ordered nominal calendar-year returns with reinvested dividends. [Slickcharts](https://www.slickcharts.com/sp500/returns) supplies index total returns and [Total Real Returns](https://totalrealreturns.com/n/SPY) supplies stock and ETF data. The index is a reference. Rounded annual observations can produce small differences from daily data. No extra deposits, trading fees, personal taxes or inflation adjustments. Current company selection introduces survivorship bias.
+
+Compound growth multiplies all annual factors, takes the nth root and subtracts one. Arithmetic returns sum the percentages and divide by n. A gain of 50% followed by a loss of 50% averages zero but reduces $100 to $75. The chart uses year-end observations and cannot measure intrayear drawdowns. The CSV includes the 89 complete symbol-period pairs, source links, ending values, averages, worst year and number of negative years. Incomplete years and shorter histories are excluded.
+
+## Rent or buy for seven years?
+
+[Run the comparison](https://marcovenegas.com/housing/) · [Versión en español](https://marcovenegas.com/housing/?lang=es) · [Download the paired ZIP data](https://marcovenegas.com/housing/paired.csv)
+
+**Question.** What rent would leave the same ending balance as buying, making the payments and selling after seven years? ZIP 92101 is a worked example. The housing types differ across sources, so replace both inputs with comparable properties before interpreting a result.
+
+| Measure in USD | Rent | Buy |
+| --- | ---: | ---: |
+| Starting cash allocated | 159,767.66 invested | 159,767.66 down and closing |
+| Monthly outlay in month one | 4,110.00 | 6,157.62 |
+| Balance at year seven | 385,882.19 invested | 303,455.03 after sale |
+
+Under these assumptions renting ends ahead by **$82,427.16**. The difference closes at **$4,873.91 per month** in starting rent including utilities, before renters insurance. Try changing the expected return to zero or shortening the stay. This is a sensitivity analysis. It does not predict investment or real estate performance.
+
+### ZIP resolution and fallback quality
+
+The site recognizes 41,689 five-digit entries and 907 unambiguous three-digit prefixes. Prefixes 063, 205, 739 and 834 span state boundaries in this crosswalk, so they need five digits. A prefix gets a metro energy rate only if every ZIP in that group maps to the same metro. Otherwise it uses the state rate.
+
+For housing, each input uses an exact observation where possible, then an equally weighted median of at least three observations from the same state and prefix. This gives a regional rent proxy to another 468 ZIPs and a regional price proxy to 201. The remaining 40,365 rent and 41,381 price defaults use older state medians. [State Housing Atlas](https://ca.statehousingatlas.com/) provides 2020–24 ACS gross rent across unit sizes. [World Population Review](https://worldpopulationreview.com/state-rankings/housing-costs-by-state) lists 2024 home values. Owner-occupied home value and sale price measure different populations. These broad estimates are starting points. Check a comparable listing or enter a quote. The export records each tier and the ZIP sample size. HOA dues are never inferred from neighboring addresses.
+
+### Source and assumption register
+
+The [data file](dist/housing/data.json) includes dated observations, definitions, and source URLs. The [CSV](dist/housing/paired.csv) joins by five-character ZIP. Import it into Power Query with ZIP set to text to preserve leading zeros. The extract contains 107 matched ZIPs out of 856 with rental data. This is a convenience sample with extensive San Diego coverage. It cannot represent the national market. Blank HOA fields mean no benchmark.
+
+| Input | Example | Coverage and interpretation |
+| --- | ---: | --- |
+| Gross rent | $4,090/mo | [HUD FY 2027](https://www.huduser.gov/portal/datasets/fmr/smallarea/index.html) two-bedroom Small Area Fair Market Rent, including ordinary tenant-paid utilities. [ZIP reference](https://section8rentlimits.com/zip/92101/). This is a program benchmark, distinct from current listings. |
+| Purchase price | $694,642 | [Redfin 92101](https://www.redfin.com/zipcode/92101/housing-market), median sale across all home types, three months through November 2026. |
+| HOA | $899/mo | [HOA Fees](https://www.hoa-fees.com/hoa-fees/san-diego-ca), 361 reporting homes in 92101. Snapshot December 26, 2026. Median among fee-paying properties in 30 San Diego ZIPs. Missing amounts start at a flagged $0. |
+| Property tax | 1% | [California base](https://www.sdttc.com/content/ttc/en/tax-collection/secured-property-taxes.html) on purchase price, before additional levies. Outside California the proxy is the [2024 mean state effective rate](https://taxfoundation.org/wp-content/uploads/2026/05/TaxFoundation_FactsFigures26-5-28.pdf#page=48) for owner-occupied homes. Replace with parcel-specific amounts. |
+| Financing | 20% down, 7.21% | [Freddie Mac PMMS](https://www.freddiemac.com/pmms) national 30-year fixed average on December 24, 2026. Down payment and term are editable examples. |
+| Insurance and services | $125 owner, $20 renter, $200 owner utilities | Monthly examples only. Replace with actual bills. See [California insurance survey](https://www.insurance.ca.gov/01-consumers/105-type/9-compare-prem/) and [SDG&E electricity context, p. 15](https://www.publicadvocates.cpuc.ca.gov/-/media/cal-advocates-website/files/press-room/reports-and-analyses/261112-public-advocates-office-q3-2026-electric-rates-report.pdf#page=15). Exclude any expenses covered by dues. |
+| Other costs | 3% to buy, 5% to sell, 1% repairs per year, 0.5% PMI | Editable scenarios. [CFPB closing costs](https://www.consumerfinance.gov/owning-a-home/prepare/determine-your-down-payment/), [Fannie Mae maintenance](https://yourhome.fanniemae.com/own/how-build-your-maintenance-and-repair-budget), [PMI cancellation](https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/). Seller expenses, PMI and growth figures are hypothetical. |
+
+### Method
+
+1. Both paths receive the same starting cash and monthly budget. Renters invest the buyer's down payment and closing costs at the start. Whoever spends less invests the difference at month-end. The example uses an effective annual return of 4%, converted to a monthly factor using the twelfth root.
+2. The [model](dist/housing/model.js) applies fixed mortgage payments with a nominal annual rate divided by 12. Initial property tax and maintenance use the purchase price. Operating expenses and renters insurance rise 2% per year. Gross rent and home value each grow 3% per year. Repairs are treated as spent. The PMI scenario assumes successful cancellation when opening principal reaches 80% of the purchase price. Actual eligibility varies.
+3. At each year-end, subtract remaining debt and selling expenses from the assumed sale price and add the owner's investments. Compare that sum to the renter's invested balance. Principal reduces the outstanding debt once. Both investments are valued before tax. Deposits, moving expenses, deductions, refinancing, liquidity constraints and unexpected repairs are outside the model.
+4. To solve for break-even rent, accumulate one extra dollar of starting rent, increased once a year with gross rent, at the same monthly investment factor. Subtract the signed owner advantage divided by this accumulated weight from the entered gross rent. The result holds even when the cheaper path changes. The CSV floors negative rent thresholds at zero. The [tests](test.js) rerun the model at the computed threshold and check equality across multiple holding periods and returns.
+
+
 
 ## Gas, hybrid or electric for 10,000 miles?
 
@@ -27,7 +94,7 @@ The EV saves about **$47 per year** against the hybrid at $0.456/kWh. The crosso
 - [AAA](https://gasprices.aaa.com/?state=CA) reported San Diego regular gasoline at $5.3056 per gallon on December 26, 2026. The [California Public Advocates Office](https://www.publicadvocates.cpuc.ca.gov/-/media/cal-advocates-website/files/press-room/reports-and-analyses/261112-public-advocates-office-q3-2026-electric-rates-report.pdf#page=8) reported the SDG&E residential average for Q3 2026. The exact retail rate depends on usage, time and plan.
 - ZIP lookup uses a local US subset of [zipcodes 8.0.0](https://github.com/davglass/zipcodes). The [compressed crosswalk and BSD notice](dist/commute/zips.json) cover 41,689 ZIP entries. Postal city and state determine selected metro matches. This is an approximation of metro coverage, with no claim of precise utility boundaries or pump-level prices. Unmatched ZIPs can use manual prices.
 - Gas defaults are 31 California areas from AAA, 17 other metros from [BLS via FRED](https://fred.stlouisfed.org/release/tables?eid=815829&rid=454) for November 2026 and [state averages](https://gasprices.aaa.com/state-gas-price-averages/) elsewhere. Electricity uses the San Diego utility benchmark or [EIA October 2026 residential state prices](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a). State prices are converted from cents to dollars. The estimates mix reporting periods, so they are a scenario, not a current quote. Source pages can change.
-- For split routes, calculate city miles divided by city MPG plus highway miles divided by highway MPG. For EVs, use MPGe and multiply the result by 33.7. [EPA](https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing) includes Level 2 charging losses. Each car links to its specific fuel economy record.
+- For split routes, calculate city miles divided by city MPG plus highway miles divided by highway MPG. For EVs, use MPGe and multiply the result by 33.7. [EPA](https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing) includes Level 2 charging losses. The 60 model-year 2025 choices comprise 22 gasoline cars, 21 hybrids and 17 EVs. Each links to an EPA vehicle record or the [2025 Fuel Economy Guide](https://www.fueleconomy.gov/feg/pdfs/guides/FEG2025.pdf) by model and trim. Guide keys are local identifiers. Five years of nominal energy savings give a simple upper bound for an extra purchase cost if prices and driving stay fixed.
 - The break-even electricity price equals hybrid fuel cost divided by EV wall kWh for the same trip. A month is annual spending divided by 12. Use **Download CSV** to examine costs, energy volumes, model IDs, assumptions and source links.
 - Tests exercise every ZIP entry and vehicle, city-only and highway-only trips, a zero-cost charge, invalid inputs and break-even equality. Data snapshots are reviewed manually and versioned with the analysis.
 
@@ -82,6 +149,8 @@ Run the following commands from the repository root with Node.js 18+, SQLite 3.2
 ```sh
 node test.js
 python3 verify.py
+python3 analysis.py
+python3 release.py
 sqlite3 -header -column :memory: < audit.sql
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
@@ -92,11 +161,17 @@ For an Excel cross-check, use `=-PMT(7.54%/12,60,30000)` for the monthly payment
 
 [verify.py](verify.py) reads the stored Excel results, runs the SQL query in memory and calls the same JavaScript model as the website. It checks every rate band and survey row against the dated data. It does not recalculate edited spreadsheets or fetch new observations. The SQL and workbook supply independent calculation methods. The web research page uses the same input data to keep the examples comparable.
 
+The [source archive](https://marcovenegas.com/portfolio-source.zip) includes the site, data, SQL, tests and release script. Run `python3 release.py` to regenerate the paired CSV and the archive after making changes. Serve from the root of `dist/`. The archive excludes its own output, repository metadata and hosting configuration.
+
 ## En español
+
+En [Bolsa](https://marcovenegas.com/stocks/?lang=es) puedes comparar el crecimiento de una inversión y la media anual de 27 series. Los [casos de SQL](dist/sql/portfolio.sql) muestran el cálculo de medianas por zona, los cambios de costo según la tarifa eléctrica y el rendimiento compuesto.
+
+En [Rentar o comprar](https://marcovenegas.com/housing/?lang=es), compara el gasto mensual y lo que te quedaría al vender. En el ejemplo de siete años para el código 92101, el punto de equilibrio es una renta inicial de **$4,873.91** con servicios, antes del seguro de inquilino. El cálculo combina una renta de dos recámaras con una mediana de venta de todo tipo de vivienda. Sustituye ambos datos por opciones comparables y agrega las cuotas, seguros y cargos reales. [Costos de traslado](https://marcovenegas.com/commute/?lang=es) permite separar ciudad y carretera y comparar los gastos de energía de tres vehículos.
 
 El análisis compara dos tasas para un préstamo de $30,000 a 60 meses. Pasar de 7.54% a 11% aumenta el costo total en **$3,033.83**. La primera tasa es una referencia histórica de agosto de 2026 y la segunda es un supuesto. Para comparar el pago de contado con el crédito, el modelo conserva el mismo presupuesto mensual y distingue el costo de compra del saldo final de la inversión. Los rendimientos son hipotéticos.
 
-En la [sección de crédito](http://127.0.0.1:8080/research/?lang=es) puedes comparar cinco rangos de puntaje y revisar cómo cambia el porcentaje de personas con saldo pendiente según la población analizada. Para revisar los cálculos en Excel, descarga el libro, edita las celdas amarillas en Inputs y revisa las nueve comprobaciones de Audit.
+En la [sección de crédito](https://marcovenegas.com/research/?lang=es) puedes comparar cinco rangos de puntaje y revisar cómo cambia el porcentaje de personas con saldo pendiente según la población analizada. Para revisar los cálculos en Excel, descarga el libro, edita las celdas amarillas en Inputs y revisa las nueve comprobaciones de Audit.
 
 ## Project notes
 
@@ -106,4 +181,4 @@ AI assisted with implementation, translation and test generation. The SQL calcul
 
 ## Release checks
 
-Run `node test.js && python3 verify.py` before release. Serve only `dist/` from the site root. Check the portfolio, calculator and research pages in both languages, test the CSV and Excel downloads and confirm the evidence links. For a dataset revision, update source dates, scenario defaults, the Excel file, SQL reference, explanatory copy and regression expectations in the same change. Inspect any difference before publishing.
+Run `node test.js && python3 verify.py && python3 analysis.py && python3 release.py` before release. Serve only `dist/` from the site root. Check the portfolio, calculator and research pages in both languages, test the CSV and Excel downloads and confirm the evidence links. For a dataset revision, update source dates, scenario defaults, the Excel file, SQL reference, explanatory copy and regression expectations in the same change. Inspect any difference before publishing.
