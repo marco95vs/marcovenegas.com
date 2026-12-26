@@ -129,9 +129,23 @@ function buildModels() {
       '"></div>';
     $("models").append(card);
     const pick = $("car" + i);
-    for (const [name, c, h, m, id] of data[key])
-      pick.add(new Option("2025 " + name, id));
-    pick.add(new Option("", "custom"));
+    const year = document.createElement("select");
+    year.id = "yr" + i;
+    const tag = document.createElement("label");
+    tag.style.display = "block";
+    tag.style.marginBottom = "10px";
+    tag.innerHTML = '<span id="yt' + i + '"></span>';
+    tag.append(year);
+    card.prepend(tag);
+    for (const n of [2026, 2025, 2024, 2023, 2022, 2021, 2020])
+      year.add(new Option(n, n));
+    year.value = "2025";
+    year.onchange = () => {
+      fillModels(i);
+      updateModels();
+      calculate();
+    };
+    fillModels(i);
     pick.onchange = () => {
       updateModels();
       calculate();
@@ -163,21 +177,33 @@ function buildModels() {
     }
   }
 }
+function catalog(i) {
+  const year = $("yr" + i).value;
+  return (year === "2025" ? data : data.years[year])[categories[i]];
+}
+function fillModels(i) {
+  const pick = $("car" + i);
+  pick.replaceChildren();
+  for (const [name, c, h, m, id] of catalog(i)) pick.add(new Option(name, id));
+  pick.add(new Option("", "custom"));
+}
 function getCars() {
   return categories.map((key, i) => {
     const n = $("car" + i).selectedIndex;
-    return (
-      data[key][n] || [
-        t("Custom ", "Personalizado · ") + kinds()[i],
-        number("city" + i),
-        number("hwy" + i),
-        number("comb" + i),
-        null,
-      ]
-    );
+    const chosen = catalog(i)[n];
+    if (chosen)
+      return [$("yr" + i).value + " " + chosen[0], ...chosen.slice(1)];
+    return [
+      t("Custom ", "Personalizado · ") + kinds()[i],
+      number("city" + i),
+      number("hwy" + i),
+      number("comb" + i),
+      null,
+    ];
   });
 }
 function vehicleSource(id) {
+  if (String(id).startsWith("epa-")) return data.years[id.split("-")[1]].source;
   return typeof id === "string"
     ? data.sources.guide
     : data.sources.car + id + ".shtml";
@@ -187,6 +213,8 @@ function updateModels() {
     const box = $("custom" + i),
       unit = i === 2 ? "MPGe" : "MPG";
     $("type" + i).textContent = kinds()[i];
+    $("yt" + i).textContent =
+      kinds()[i] + t(" · Model year", " · Año del modelo");
     $("car" + i).lastElementChild.textContent = t(
       "Other model · enter ratings",
       "Otro modelo · ingresar rendimiento",
@@ -205,7 +233,9 @@ function updateModels() {
     $("spec" + i).innerHTML = id
       ? link(
           vehicleSource(id),
-          typeof id === "string" ? "EPA · 2025 PDF" : "EPA",
+          typeof id === "string"
+            ? "EPA · " + $("yr" + i).value + " PDF"
+            : "EPA",
         ) +
         " · " +
         c +
@@ -295,6 +325,21 @@ function calculate() {
     tied = annual.filter((v) => money(v) === money(min)).length > 1;
   const best = tied ? t("Tie", "Empate") : names[winner],
     savings = annual[0] - min;
+  MV.take(
+    "winner",
+    tied
+      ? t(
+          "Two or more vehicles share the lowest cost.",
+          "Dos o más autos comparten el menor costo.",
+        )
+      : rows[winner].model +
+          t(
+            " has the lowest energy bill at ",
+            " tiene el menor gasto de energía con ",
+          ) +
+          money(min / 12) +
+          t(" per month.", " al mes."),
+  );
   $("winner").textContent =
     best + t(" · Lowest annual cost", " · Menor costo anual");
   $("yearCost").textContent = money(min);
@@ -417,7 +462,7 @@ function download() {
     ],
     ...r.rows.map((v, i) => [
       kinds()[i],
-      (v.id ? "2025 " : "") + v.model,
+      v.model,
       ...v.costs.map((n) => n.toFixed(2)),
       v.annualUnits.toFixed(3),
       v.unit,
@@ -425,8 +470,8 @@ function download() {
       v.id ? vehicleSource(v.id) : t("Manual", "Manual"),
     ]),
     [],
-    ["ZIP", $("zip").value],
-    ["Area", $("area").textContent],
+    ["ZIP", "US " + $("zip").value],
+    [t("Area", "Zona"), $("area").textContent],
     [t("Miles per day", "Millas diarias"), r.distance],
     [t("City", "Ciudad"), split ? c.city : ""],
     [t("Highway", "Carretera"), split ? c.highway : ""],
@@ -508,14 +553,15 @@ function translate() {
   calculate();
 }
 async function start() {
-  const [raw, geo] = await Promise.all(
-    ["data", "zips"].map(async (n) => {
+  const [raw, geo, years] = await Promise.all(
+    ["data", "zips", "years"].map(async (n) => {
       const r = await fetch("/commute/" + n + ".json");
       if (!r.ok) throw Error("Reference data unavailable");
       return r.json();
     }),
   );
   data = raw;
+  data.years = years;
   index = Driving.unpack(geo.ranges);
   document.querySelector(".contours").innerHTML = Array.from(
     { length: 29 },
@@ -575,14 +621,58 @@ async function start() {
     document
       .querySelectorAll("input")
       .forEach((n) => (n.value = n.defaultValue));
-    categories.forEach((_, i) => ($("car" + i).selectedIndex = 0));
+    categories.forEach((_, i) => {
+      $("yr" + i).value = "2025";
+      fillModels(i);
+    });
     setLocation();
     setRoute(false);
   };
   $("loading").hidden = true;
   document.querySelector("main").hidden = false;
+  const routeKeys = [
+    "zip",
+    "miles",
+    "city",
+    "highway",
+    "days",
+    "weeks",
+    "yr0",
+    "yr1",
+    "yr2",
+  ];
+  const models = categories.flatMap((_, i) => [
+    "car" + i,
+    "city" + i,
+    "hwy" + i,
+    "comb" + i,
+  ]);
+  MV.restore(routeKeys);
+  categories.forEach((_, i) => fillModels(i));
+  MV.restore(models);
   setLocation();
+  split = MV.saved.get("mixed") === "1";
+  setRoute(split);
+  if (MV.saved.has("plan")) {
+    MV.restore(["plan"]);
+    $("plan").onchange();
+  }
+  for (const k of ["gasprice", "power"])
+    if (MV.saved.has(k)) {
+      MV.restore([k]);
+      $(k).dispatchEvent(new Event("input", { bubbles: true }));
+    }
   translate();
+  MV.share("results", () =>
+    last
+      ? {
+          ...MV.collect([...routeKeys, ...models, "plan"]),
+          mixed: split ? 1 : 0,
+          ...(ownGas ? { gasprice: $("gasprice").value } : {}),
+          ...(ownPower ? { power: $("power").value } : {}),
+        }
+      : null,
+  );
   const watcher = new IntersectionObserver(
     ([item]) => {
       $("preview").classList.toggle("away", item.isIntersecting);
