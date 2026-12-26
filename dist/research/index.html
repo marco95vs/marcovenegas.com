@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Credit research | Marco Venegas</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a0e0c;
+        --fg: #f5f7ef;
+        --sub: #b0bdb7;
+        --line: #344039;
+        --lime: #acfa61;
+        --warm: #ffbd82;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          16px/1.5 Arial,
+          Helvetica,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 1150px;
+        width: 90%;
+        margin: auto;
+      }
+      nav,
+      .brand,
+      .flex,
+      .pill,
+      .key,
+      .links,
+      footer {
+        display: flex;
+        align-items: center;
+      }
+      nav,
+      footer {
+        gap: 30px;
+        min-height: 78px;
+      }
+      nav {
+        border-bottom: 1px solid var(--line);
+        font-size: 15px;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
+      }
+      nav a,
+      .links a,
+      footer a {
+        text-decoration: none;
+      }
+      a:hover,
+      footer a:hover {
+        color: var(--lime);
+      }
+      .brand {
+        gap: 10px;
+        letter-spacing: -0.035em;
+        font-weight: 600;
+        font-size: 19px;
+        margin-right: auto;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button {
+        background: none;
+        border: 0;
+        border-radius: 32px;
+      }
+      :focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 4px;
+      }
+      .pill {
+        border: 1px solid var(--line);
+        padding: 3px;
+        border-radius: 34px;
+        width: fit-content;
+        gap: 2px;
+      }
+      .pill button {
+        font-size: 14px;
+        color: var(--sub);
+        padding: 7px 16px;
+        font-weight: 600;
+      }
+      nav .pill button {
+        padding: 4px 10px;
+      }
+      .pill button[aria-pressed="true"] {
+        color: var(--bg);
+        background: var(--fg);
+      }
+      section {
+        padding: 54px 0 62px;
+        border-bottom: 1px solid var(--line);
+      }
+      .flex {
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .kicker {
+        font-size: 12px;
+        color: var(--lime);
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2,
+      p,
+      h3,
+      figure {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-weight: 500;
+        font-size: clamp(36px, 4.7vw, 65px);
+        letter-spacing: -0.055em;
+        line-height: 1.06;
+        margin: 15px 0;
+      }
+      h2 {
+        font-size: clamp(35px, 4vw, 52px);
+      }
+      p {
+        color: var(--sub);
+        text-wrap: pretty;
+        max-width: 800px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(295px, 0.82fr) minmax(0, 1.38fr);
+        gap: 5%;
+        margin: 32px 0 20px;
+      }
+      .inputs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 14px;
+        align-content: start;
+      }
+      label {
+        color: var(--sub);
+        font-size: 14px;
+        min-width: 0;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 12px;
+        background: #151c17;
+        border: 1px solid #3c493f;
+        border-radius: 10px;
+        margin-top: 6px;
+        font-size: 17px;
+        color: var(--fg);
+      }
+      input {
+        cursor: text;
+      }
+      input:invalid {
+        border-color: var(--warm);
+      }
+      .result {
+        grid-column: 1/-1;
+        border-top: 1px solid var(--line);
+        margin-top: 5px;
+        padding-top: 23px;
+      }
+      #total {
+        display: block;
+        font-size: clamp(38px, 4.4vw, 57px);
+        line-height: 1.14;
+        color: var(--lime);
+        letter-spacing: -0.05em;
+        margin: 5px 0 10px;
+      }
+      figure {
+        border: 1px solid var(--line);
+        background:
+          radial-gradient(ellipse at 100% 0%, #22311f, transparent 66%), #131a15;
+        border-radius: 22px;
+        padding: 28px 30px;
+      }
+      figcaption,
+      h3 {
+        font-size: 19px;
+        letter-spacing: -0.025em;
+        font-weight: 500;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+      }
+      caption {
+        text-align: left;
+        font-size: 18px;
+        letter-spacing: -0.02em;
+        margin-bottom: 18px;
+      }
+      td,
+      th {
+        padding: 15px 0;
+        border-bottom: 1px solid var(--line);
+        font-weight: 400;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      td:first-child {
+        width: 30%;
+      }
+      th {
+        font-size: 13px;
+        color: var(--sub);
+      }
+      td span {
+        display: inline-block;
+      }
+      td i,
+      .track {
+        background: #323f37;
+        display: block;
+        height: 6px;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      td i {
+        margin-top: 6px;
+        width: 86%;
+      }
+      i b,
+      .track b {
+        display: block;
+        height: 100%;
+        border-radius: 5px;
+        background: #86988d;
+        transition: width 0.3s;
+      }
+      [data-mark="A"],
+      .warm {
+        color: var(--warm);
+      }
+      [data-mark="B"],
+      .green {
+        color: var(--lime);
+      }
+      [data-mark="A"] b,
+      .orange b {
+        background: var(--warm);
+      }
+      [data-mark="B"] b,
+      .green b {
+        background: var(--lime);
+      }
+      [data-mark="AB"] {
+        color: var(--fg);
+      }
+      [data-mark="AB"] b {
+        background: linear-gradient(to right, var(--warm), var(--lime));
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .info {
+        margin-top: 20px;
+        color: var(--sub);
+        font-size: 14px;
+        max-width: 910px;
+      }
+      #cards .grid {
+        grid-template-columns: 1.1fr 1fr;
+        gap: 6%;
+        align-items: center;
+      }
+      .key {
+        font-size: 14px;
+        gap: 20px;
+        margin: 15px 0;
+        flex-wrap: wrap;
+      }
+      .key span:before {
+        content: "";
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: currentColor;
+        margin-right: 7px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: minmax(95px, 1fr) 2.8fr 40px;
+        align-items: center;
+        gap: 5px 10px;
+        font-size: 14px;
+        margin-top: 19px;
+      }
+      .pair strong {
+        grid-row: span 2;
+        font-weight: 400;
+      }
+      .track {
+        height: 9px;
+      }
+      .pair span {
+        text-align: right;
+      }
+      #insight {
+        margin-top: 20px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 22px 0 28px;
+        color: var(--sub);
+        font-size: 14px;
+      }
+      .metrics strong {
+        font-size: clamp(32px, 3.7vw, 48px);
+        line-height: 1.3;
+        font-weight: 400;
+        letter-spacing: -0.05em;
+        display: block;
+      }
+      .metrics > div:first-child strong {
+        color: var(--fg);
+      }
+      .links {
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 26px;
+      }
+      .links > * {
+        border: 1px solid #49574e;
+        border-radius: 30px;
+        padding: 13px 23px;
+        font-size: 15px;
+      }
+      #xlsx {
+        background: var(--lime);
+        color: var(--bg);
+        font-weight: 600;
+        border-color: transparent;
+      }
+      #xlsx:hover {
+        background: #ceff9a;
+      }
+      #notice,
+      #problem {
+        color: var(--warm);
+      }
+      footer {
+        font-size: 14px;
+        color: var(--sub);
+        justify-content: space-between;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 920px) {
+        .grid,
+        #cards .grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .inputs {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        .result {
+          padding-top: 17px;
+        }
+        .grid {
+          margin-top: 22px;
+        }
+      }
+      @media (max-width: 720px) {
+        nav > a:not(.brand) {
+          display: none;
+        }
+        nav {
+          gap: 10px;
+          min-height: 68px;
+        }
+        .brand {
+          font-size: 17px;
+          gap: 6px;
+        }
+        .brand svg {
+          width: 30px;
+        }
+        section {
+          padding: 36px 0;
+        }
+        .inputs {
+          grid-template-columns: 1fr 1fr;
+          gap: 13px;
+        }
+        figure {
+          padding: 21px 16px;
+        }
+        td,
+        th {
+          font-size: clamp(11px, 3.1vw, 15px);
+          padding: 14px 2px;
+        }
+        td:first-child {
+          width: auto;
+        }
+        .pair {
+          font-size: 13px;
+          grid-template-columns: 98px auto 33px;
+          gap: 3px 7px;
+        }
+        .key {
+          gap: 10px;
+          font-size: 13px;
+        }
+        .metrics {
+          font-size: 13px;
+        }
+        .links > * {
+          padding: 11px 16px;
+        }
+        footer {
+          gap: 10px;
+        }
+        .pill button {
+          padding: 7px 11px;
+        }
+        .flex {
+          gap: 10px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a class="brand home" href="/"
+        ><svg
+          width="40"
+          height="32"
+          viewBox="0 0 48 36"
+          fill="none"
+          stroke="#acfa61"
+          stroke-width="4"
+          aria-hidden="true"
+        >
+          <path d="M2 30 10 6l10 21 8-21 10 21 8-21" /></svg
+        >Marco Venegas</a
+      >
+      <a href="#cards" data-es="Tarjetas">Card use</a
+      ><a href="#files" data-es="Excel y datos">Excel &amp; data</a>
+      <div class="pill" id="languages">
+        <button aria-label="English" aria-pressed="true" lang="en">EN</button
+        ><button aria-label="Español" aria-pressed="false" lang="es">ES</button>
+      </div>
+    </nav>
+    <p id="problem" role="alert"></p>
+    <main hidden>
+      <section id="auto">
+        <div class="flex">
+          <span
+            class="kicker"
+            data-es="01 / Crédito automotriz en EE. UU. · T2 2026"
+            >01 / U.S. auto lending · Q2 2026</span
+          >
+          <div class="pill" id="vehicle">
+            <button aria-pressed="true" data-es="Auto nuevo">New car</button
+            ><button aria-pressed="false" data-es="Auto usado">Used car</button>
+          </div>
+        </div>
+        <h1 data-es="¿Cómo varían las tasas según el puntaje?">
+          How do rates vary by credit score?
+        </h1>
+        <p
+          data-es="Compara las tasas promedio de dos rangos de puntaje con el mismo monto y plazo. No necesitas dar tu puntaje."
+        >
+          Compare the average rates for two score bands on the same loan amount
+          and term. No personal score needed.
+        </p>
+        <div class="grid">
+          <div class="inputs">
+            <label
+              ><span data-es="Monto en USD">Loan amount (USD)</span
+              ><input
+                id="amount"
+                type="number"
+                min="1"
+                max="10000000"
+                step=".01"
+                inputmode="decimal"
+                required
+            /></label>
+            <label
+              ><span data-es="Plazo en meses">Term in months</span
+              ><input
+                id="months"
+                type="number"
+                min="1"
+                max="360"
+                step="1"
+                inputmode="numeric"
+                required
+            /></label>
+            <label class="warm"
+              ><span data-es="Rango A">Score band A</span
+              ><select id="first"></select
+            ></label>
+            <label class="green"
+              ><span data-es="Rango B">Score band B</span
+              ><select id="second"></select
+            ></label>
+            <div class="result" role="status">
+              <span data-es="Diferencia en intereses totales"
+                >Total interest difference</span
+              ><output id="total"></output>
+              <p id="effect"></p>
+            </div>
+          </div>
+          <figure>
+            <table>
+              <caption data-es="Costo por rango de VantageScore 4.0">
+                Cost by VantageScore 4.0 band
+              </caption>
+              <thead>
+                <tr>
+                  <th data-es="Puntaje">Score</th>
+                  <th>APR</th>
+                  <th data-es="Pago al mes">Monthly</th>
+                  <th data-es="Interés total">Total interest</th>
+                </tr>
+              </thead>
+              <tbody id="loans"></tbody>
+            </table>
+          </figure>
+        </div>
+        <p class="info">
+          <a id="tiersSource">Experian</a>
+          <span
+            data-es="· Segundo trimestre de 2026. Las barras comparan tasas anuales promedio. Se usan como tasas nominales fijas con pagos mensuales, sin impuestos ni cargos adicionales. Las ofertas varían según el plazo, el prestamista y el perfil. Cambiar de rango no garantiza otra tasa."
+            >· Q2 2026. Bars compare average APRs. The model treats APR as a
+            fixed nominal rate with monthly payments and excludes taxes and
+            separate fees. Terms, lenders and borrowers vary. Moving between
+            bands does not guarantee a new rate.</span
+          >
+        </p>
+      </section>
+      <section id="cards">
+        <div class="flex">
+          <span
+            class="kicker"
+            data-es="02 / Tarjetas de crédito en EE. UU. · 2025"
+            >02 / U.S. credit cards · 2025</span
+          >
+          <div class="pill" id="cohort">
+            <button aria-pressed="true" data-es="Edad">Age</button
+            ><button aria-pressed="false" data-es="Ingreso familiar">
+              Family income
+            </button>
+          </div>
+        </div>
+        <h2 data-es="¿Quién dejó saldo pendiente?">Who carried a balance?</h2>
+        <div class="grid">
+          <figure>
+            <figcaption id="group"></figcaption>
+            <div class="key">
+              <span class="green" data-es="Titulares">Cardholders</span
+              ><span class="warm" data-es="Todos los adultos">All adults</span>
+            </div>
+            <div id="pairs"></div>
+          </figure>
+          <div>
+            <h3 data-es="Panorama nacional">U.S. snapshot</h3>
+            <div class="metrics">
+              <div>
+                <strong id="own"></strong
+                ><span data-es="de los adultos tenían tarjeta"
+                  >of adults had a card</span
+                >
+              </div>
+              <div>
+                <strong id="owners" class="green"></strong
+                ><span data-es="de los titulares dejaron saldo"
+                  >of cardholders carried a balance</span
+                >
+              </div>
+              <div>
+                <strong id="adults" class="warm"></strong
+                ><span data-es="de los adultos dejaron saldo"
+                  >of adults carried a balance</span
+                >
+              </div>
+            </div>
+            <p id="insight" aria-live="polite"></p>
+          </div>
+        </div>
+        <p class="info">
+          <a id="cardsSource" data-es="Reserva Federal · SHED 2025, cuadro 40"
+            >Federal Reserve · 2025 SHED, Table 40</a
+          ><span
+            data-es=". El saldo se trasladó de un mes al siguiente al menos una vez en el último año. Los porcentajes redondeados describen el uso de tarjetas. No miden puntajes ni morosidad."
+            >. A balance was carried from month to month at least once in the
+            past year. These rounded survey shares describe card use. They do
+            not measure credit scores or delinquency.</span
+          >
+        </p>
+      </section>
+      <section id="files">
+        <span class="kicker" data-es="03 / Datos y metodología"
+          >03 / Data &amp; methods</span
+        >
+        <h2 data-es="Comprueba los cálculos">Check the numbers</h2>
+        <p
+          data-es="El libro de Excel incluye ocho hojas en inglés. Edita las celdas amarillas en Inputs y revisa las nueve pruebas en Audit. Los datos corresponden a los periodos indicados. Los valores que ingreses se quedan en tu navegador."
+        >
+          The eight-sheet workbook opens with a summary. Change the yellow cells
+          on Inputs, then check the nine tests on Audit. The data reflect the
+          periods shown. Your entries stay in your browser.
+        </p>
+        <div class="links">
+          <button id="xlsx" data-es="Descargar Excel ↓">Download Excel ↓</button
+          ><a
+            href="/research/benchmarks.json"
+            download="benchmarks.json"
+            data-es="Datos JSON ↓"
+            >Source data ↓</a
+          ><a
+            href="https://github.com/marco95vs/marcovenegas.com"
+            rel="noreferrer"
+            data-es="Código y SQL en GitHub ↗"
+            >Code &amp; SQL on GitHub ↗</a
+          >
+        </div>
+        <p role="status" id="notice"></p>
+        <p
+          class="info"
+          data-es="La descarga contiene los ejemplos originales. Uso educativo. Las tasas no son ofertas de crédito."
+        >
+          The download contains the original examples. For educational use.
+          Rates are illustrative.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a class="home" href="/" data-es="← Portafolio">← Portfolio</a
+      ><a id="tool" href="/loans/" data-es="Comparador de préstamos →"
+        >Loan calculator →</a
+      >
+    </footer>
+    <script src="/model.js"></script>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const translations = [...document.querySelectorAll("[data-es]")].map(
+        (n) => [n, n.textContent],
+      );
+      const dollars = new Intl.NumberFormat("en-US", {
+        currency: "USD",
+        style: "currency",
+      });
+      const money = (n) => dollars.format(Math.abs(n));
+      let es = new URLSearchParams(location.search).get("lang") === "es",
+        used = false,
+        income = false,
+        data;
+      const t = (en, sp) => (es ? sp : en);
+      const band = (r) => r.min + "–" + r.max;
+      function renderAuto() {
+        const p = $("amount").valueAsNumber,
+          n = $("months").valueAsNumber;
+        const valid = $("amount").validity.valid && $("months").validity.valid;
+        const a = $("first").selectedIndex,
+          b = $("second").selectedIndex;
+        const tiers = data.auto.tiers;
+        const rates = tiers.map((r) => (used ? r.usedPct : r.newPct));
+        const payments = rates.map((rate) => (valid ? payment(p, n, rate) : 0));
+        const rows = $("loans").rows;
+        tiers.forEach((r, i) => {
+          const row = rows[i];
+          row.dataset.mark = (i === a ? "A" : "") + (i === b ? "B" : "");
+          row.cells[0].querySelector("span").textContent =
+            band(r) + " " + row.dataset.mark;
+          row.cells[0].querySelector("b").style.width =
+            (100 * rates[i]) / Math.max(...rates) + "%";
+          row.cells[1].textContent = rates[i].toFixed(2) + "%";
+          row.cells[2].textContent = valid ? money(payments[i]) : "—";
+          row.cells[3].textContent = valid ? money(payments[i] * n - p) : "—";
+        });
+        if (!valid) {
+          $("total").textContent = "—";
+          $("effect").textContent = t(
+            "Enter $1 to $10,000,000 and 1 to 360 whole months.",
+            "Ingresa entre $1 y $10,000,000 y un plazo de 1 a 360 meses enteros.",
+          );
+          return;
+        }
+        const delta = payments[a] - payments[b],
+          high = delta > 0 ? "A" : "B",
+          low = delta > 0 ? "B" : "A";
+        $("total").textContent = money(delta * n);
+        $("effect").textContent =
+          delta === 0
+            ? t(
+                "Both bands have the same rate. Choose another band to compare.",
+                "Ambos rangos tienen la misma tasa. Selecciona otro para comparar.",
+              )
+            : t(
+                "Band " +
+                  high +
+                  " costs " +
+                  money(delta) +
+                  " more per month than " +
+                  low +
+                  " over " +
+                  n +
+                  " months.",
+                "El rango " +
+                  high +
+                  " cuesta " +
+                  money(delta) +
+                  " más al mes que el " +
+                  low +
+                  " durante " +
+                  n +
+                  " meses.",
+              );
+      }
+      function renderCards() {
+        const c = data.cards,
+          rows = income ? c.income : c.age;
+        $("group").textContent = income
+          ? t("Annual family income (USD)", "Ingreso familiar anual (USD)")
+          : t("Age in years", "Edad en años");
+        ["own", "owners", "adults"].forEach(
+          (id, i) => ($(id).textContent = c.overall[i + 1] + "%"),
+        );
+        $("pairs").replaceChildren();
+        for (const [name, owned, holders, all] of rows) {
+          const pair = document.createElement("div");
+          pair.className = "pair";
+          const label = document.createElement("strong");
+          label.textContent = name;
+          pair.append(label);
+          [holders, all].forEach((value, i) => {
+            const track = document.createElement("div"),
+              bar = document.createElement("b"),
+              number = document.createElement("span");
+            track.className = "track " + (i ? "orange" : "green");
+            bar.style.width = value + "%";
+            track.append(bar);
+            number.textContent = value + "%";
+            number.setAttribute(
+              "aria-label",
+              value +
+                "% " +
+                (i
+                  ? t("of adults", "de los adultos")
+                  : t("of cardholders", "de los titulares")),
+            );
+            pair.append(track, number);
+          });
+          $("pairs").append(pair);
+        }
+        const [name, owned, holders, all] = rows.reduce((x, y) =>
+          x[2] - x[3] > y[2] - y[3] ? x : y,
+        );
+        const group = income
+          ? t(
+              "families earning " + name.replace("< ", "less than "),
+              "familias con ingresos de " + name.replace("< ", "menos de "),
+            )
+          : t("adults aged " + name, "adultos de " + name + " años");
+        $("insight").textContent = t(
+          "The largest gap is " +
+            (holders - all) +
+            " percentage points. Among adults in " +
+            (income ? group : "the " + name + " age group") +
+            ", " +
+            owned +
+            "% had a card. A balance was carried by " +
+            holders +
+            "% of cardholders and " +
+            all +
+            "% of all adults in that group.",
+          "La mayor diferencia es de " +
+            (holders - all) +
+            " puntos porcentuales. Entre " +
+            (income ? "adultos de " + group : group) +
+            ", el " +
+            owned +
+            "% tenía tarjeta. El " +
+            holders +
+            "% de los titulares y el " +
+            all +
+            "% de todos los adultos del grupo dejaron saldo pendiente.",
+        );
+      }
+      function toggle(id, selected, refresh) {
+        const buttons = [...$(id).querySelectorAll("button")];
+        buttons.forEach((button, i) => {
+          button.setAttribute("aria-pressed", i === Number(selected));
+          button.onclick = () => {
+            buttons.forEach((b) =>
+              b.setAttribute("aria-pressed", b === button),
+            );
+            refresh(i === 1);
+          };
+        });
+      }
+      function translate() {
+        document.documentElement.lang = t("en", "es");
+        document.title =
+          t("Credit research", "Análisis de crédito") + " | Marco Venegas";
+        for (const [node, en] of translations)
+          node.textContent = t(en, node.dataset.es);
+        for (const link of document.querySelectorAll(".home"))
+          link.href = es ? "/?lang=es#credit" : "/#credit";
+        $("tool").href = es ? "/loans/?lang=es" : "/loans/";
+        if (data) {
+          renderAuto();
+          renderCards();
+        }
+      }
+      async function downloadWorkbook() {
+        const link = document.createElement("a");
+        $("xlsx").disabled = true;
+        $("notice").textContent = "";
+        try {
+          const response = await fetch("/research/Loan_Analysis.xlsx.b64");
+          if (!response.ok) throw Error();
+          const binary = atob((await response.text()).replace(/\s/g, ""));
+          if (!binary.startsWith("PK")) throw Error();
+          const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+          const blob = new Blob([bytes], {
+            type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          });
+          link.href = URL.createObjectURL(blob);
+          link.download = "Loan_Analysis.xlsx";
+          document.body.append(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+        } catch {
+          $("notice").textContent = t(
+            "Download failed. Check your connection and retry.",
+            "Error de descarga. Revisa tu conexión e inténtalo de nuevo.",
+          );
+        } finally {
+          $("xlsx").disabled = false;
+        }
+      }
+      async function start() {
+        toggle("languages", es, (value) => {
+          es = value;
+          translate();
+        });
+        translate();
+        const response = await fetch("/research/benchmarks.json");
+        if (!response.ok) throw Error();
+        data = await response.json();
+        $("amount").value = data.examples.principal;
+        $("months").value = data.bank.months;
+        $("tiersSource").href = data.sources.tiers;
+        $("cardsSource").href = data.sources.cards;
+        for (const r of data.auto.tiers) {
+          for (const id of ["first", "second"]) $(id).add(new Option(band(r)));
+          const row = $("loans").insertRow();
+          row.insertCell().innerHTML = "<span></span><i><b></b></i>";
+          for (let i = 0; i < 3; i++) row.insertCell();
+        }
+        $("first").selectedIndex = 2;
+        $("second").selectedIndex = 3;
+        for (const id of ["first", "second", "months", "amount"])
+          $(id).oninput = renderAuto;
+        toggle("vehicle", used, (value) => {
+          used = value;
+          renderAuto();
+        });
+        toggle("cohort", income, (value) => {
+          income = value;
+          renderCards();
+        });
+        $("xlsx").onclick = downloadWorkbook;
+        document.querySelector("main").hidden = false;
+        translate();
+        if (["#cards", "#files"].includes(location.hash))
+          $(location.hash.slice(1)).scrollIntoView();
+      }
+      start().catch(() => {
+        $("problem").textContent = t(
+          "The data could not load. Reload to retry.",
+          "No se pudieron cargar los datos. Vuelve a intentarlo.",
+        );
+      });
+    </script>
+  </body>
+</html>
