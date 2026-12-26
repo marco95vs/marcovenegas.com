@@ -6,8 +6,30 @@
     <title>Compare commuting costs | Marco Venegas</title>
     <meta
       name="description"
-      content="Compare gasoline, hybrid and electric commuting costs by ZIP code, car model and route. Estimate daily, weekly, monthly and annual spending."
+      content="Gas, hybrid or electric on your route?. Explore in English or Spanish with Marco Venegas."
     />
+    <meta
+      property="og:title"
+      content="Compare commuting costs | Marco Venegas"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Gas, hybrid or electric on your route?. English and Spanish."
+    />
+    <meta property="og:url" content="https://marcovenegas.com/commute/" />
+    <meta
+      property="og:image"
+      content="https://marcovenegas.com/previews/commute.png"
+    />
+    <meta property="og:image:alt" content="Marco Venegas · The daily drive" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23a8d5ff'/%3E%3Ctext x='20' y='30' font-family='Arial' font-weight='bold' font-size='27' text-anchor='middle' fill='%230b1223'%3ED%3C/text%3E%3C/svg%3E"
+    />
+
     <style>
       :root {
         color-scheme: dark;
@@ -703,9 +725,10 @@
             <h2 data-es="Elige tres autos">Choose three cars</h2>
             <p
               class="small help"
-              data-es="Modelos 2025 de la EPA. También puedes ingresar tu propio rendimiento."
+              data-es="Modelos 2020–2026 de la EPA. Elige el año de cada vehículo. También puedes ingresar tu propio rendimiento."
             >
-              2025 EPA ratings. You can also enter your own efficiency.
+              2020–2026 EPA ratings. Choose each vehicle’s year. You can also
+              enter your own efficiency.
             </p>
             <div id="models"></div>
           </section>
@@ -821,6 +844,62 @@
           >
         </p>
       </details>
+      <section class="caseNotes">
+        <div lang="en">
+          <details>
+            <summary>Behind the analysis</summary>
+            <p>
+              <b>What surprised me</b> · For a 40-mile route split into 15
+              street miles and 25 highway miles over 250 days, the 2025 Model Y
+              saves just $24 a year over the RAV4 Hybrid at the San Diego
+              utility average. At $0.60/kWh the hybrid wins.
+            </p>
+            <p>
+              <b>What I got wrong</b> · Restoring a split route could reset its
+              mileage. The page now restores the travel mode first and adds the
+              fuel used on each leg separately.
+            </p>
+          </details>
+          <small
+            >Data updated Dec 26, 2026 ·
+            <a href="https://github.com/marco95vs/marcovenegas.com#readme"
+              >Sources and assumptions</a
+            >
+            ·
+            <a
+              href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/sql/portfolio.sql"
+              >portfolio.sql</a
+            ></small
+          >
+        </div>
+        <div lang="es">
+          <details>
+            <summary>Detrás del análisis</summary>
+            <p>
+              <b>Lo que me sorprendió</b> · Al recorrer 15 millas en ciudad y 25
+              en carretera durante 250 días, el Model Y 2025 ahorra solo $24 al
+              año frente al RAV4 híbrido con la tarifa media local de San Diego.
+              A $0.60 por kWh gana el híbrido.
+            </p>
+            <p>
+              <b>Lo que corregí</b> · Al recuperar una ruta se podían reiniciar
+              las distancias. Ahora la página recupera primero el modo de viaje
+              y suma el consumo de cada tramo.
+            </p>
+          </details>
+          <small
+            >Datos actualizados el 26 dic 2026 ·
+            <a href="https://github.com/marco95vs/marcovenegas.com#readme"
+              >Fuentes y supuestos</a
+            >
+            ·
+            <a
+              href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/sql/portfolio.sql"
+              >portfolio.sql</a
+            ></small
+          >
+        </div>
+      </section>
       <footer>
         <span data-es="Los cálculos se realizan en tu navegador."
           >Calculations stay in your browser.</span
