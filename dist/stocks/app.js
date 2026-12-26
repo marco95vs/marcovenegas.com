@@ -195,6 +195,24 @@ function panels(selected) {
     })
     .join("");
   const box = $("conclusion");
+  const gap = current.length === 2 ? current[0].cagr - current[1].cagr : 0;
+  MV.take(
+    "summaries",
+    current.length === 2
+      ? Math.abs(gap) < 0.005
+        ? t(
+            "Both annualized returns round to the same rate.",
+            "Los rendimientos compuestos son equivalentes.",
+          )
+        : label(current[gap > 0 ? 0 : 1].symbol) +
+          t(" led by ", " superó a la otra opción por ") +
+          Math.abs(gap).toFixed(2) +
+          t(" percentage points a year.", " puntos porcentuales al año.")
+      : t(
+          "At least one selection lacks a full history for these dates.",
+          "Falta el historial completo de al menos una opción para estas fechas.",
+        ),
+  );
   box.innerHTML =
     "<strong>" +
     t("How to read this comparison", "Cómo interpretar la comparación") +
@@ -409,7 +427,7 @@ $("export").onclick = () => {
   const a = document.createElement("a");
   a.download = "returns-through-" + endYear + ".csv";
   a.href = URL.createObjectURL(
-    new Blob([marketCSV(data, $("amount").valueAsNumber, endYear)], {
+    new Blob([marketCSV(data, $("amount").valueAsNumber, endYear, es)], {
       type: "text/csv;charset=utf-8",
     }),
   );
@@ -439,7 +457,14 @@ fetch("/stocks/returns.json")
       $(id).onchange = render;
     }
     $("amount").oninput = render;
-    render();
+    MV.restore(["amount", "endyear", "first", "second"]);
+    if (windows.includes(+MV.saved.get("n"))) n = +MV.saved.get("n");
+    $("endyear").onchange();
+    MV.share("compare", () =>
+      !$("results").hidden
+        ? { ...MV.collect(["amount", "endyear", "first", "second"]), n }
+        : null,
+    );
   })
   .catch(() => {
     $("issue").hidden = false;
