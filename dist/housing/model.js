@@ -12,8 +12,7 @@ function housing(a) {
           ? principal / months
           : (principal * rate) / -Math.expm1(-months * Math.log1p(rate));
   const start = down + (a.price * a.closing) / 100;
-  const initialTax = (a.price * a.tax) / 1200,
-    maintenance = (a.price * a.upkeep) / 1200;
+  const initialTax = (a.price * a.tax) / 1200;
   const pmi = (principal * a.pmi) / 1200;
   let balance = principal,
     buyFund = 0,
@@ -35,7 +34,6 @@ function housing(a) {
       initialTax * carry,
       a.hoa * carry,
       a.insurance * carry,
-      maintenance * carry,
       insurancePMI,
       (a.extra + a.utility) * carry,
     ];
@@ -71,6 +69,22 @@ function housing(a) {
   }
   return { down, start, principal, pi, first, years, end: years.at(-1) };
 }
+// Repeat a historical annualized total return as a constant hypothetical rate.
+// Monthly cash flows use the same budget and the same rate on either side.
+housing.indexCase = function (a, series) {
+  const returns = series.slice(-a.years);
+  if (
+    returns.length !== a.years ||
+    returns.some((v) => !Number.isFinite(v) || v <= -100)
+  )
+    throw Error("Incomplete market history");
+  const rate =
+    100 *
+    Math.expm1(
+      returns.reduce((sum, v) => sum + Math.log1p(v / 100), 0) / returns.length,
+    );
+  return { rate, end: housing({ ...a, roi: rate }).end };
+};
 // Match each measure independently. Prefix estimates weight each observed ZIP once.
 // Do not infer association dues from nearby addresses.
 // Join complete bedroom schedules to the matching five-digit postal codes.
@@ -227,7 +241,7 @@ housing.csv = function ({
     ],
     [
       "annual_percent_fields",
-      "rate / tax / upkeep / pmi / roi / inflation / rentGrowth / gain",
+      "rate / tax / pmi / roi / inflation / rentGrowth / gain",
     ],
     ["one_time_percent_fields", "down / closing / sale"],
     ["term_and_years", "years"],
@@ -242,7 +256,6 @@ housing.csv = function ({
         "tax",
         "hoa",
         "home_insurance",
-        "maintenance",
         "PMI",
         "utilities_plus_assessments",
       ][i] + "_month_1",
@@ -325,7 +338,6 @@ housing.csv = function ({
       rate: "tasa",
       tax: "predial",
       insurance: "seguro",
-      upkeep: "mantenimiento",
       utility: "servicios",
       extra: "cargos",
       renter: "seguro_inquilino",
@@ -348,7 +360,6 @@ housing.csv = function ({
       tax_month_1: "predial_mes_1",
       hoa_month_1: "hoa_mes_1",
       home_insurance_month_1: "seguro_hogar_mes_1",
-      maintenance_month_1: "mantenimiento_mes_1",
       PMI_month_1: "seguro_hipotecario_mes_1",
       utilities_plus_assessments_month_1: "servicios_y_cargos_mes_1",
       monthly_fields: "mensuales",
