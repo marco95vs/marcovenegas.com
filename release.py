@@ -13,7 +13,10 @@ DIST = ROOT / "dist"
 DATA = DIST / "housing"
 FILES = """previews.py dist/map.json dist/home.js dist/lab/index.html dist/lab/model.js
 dist/resume/index.html dist/commute/years.json dist/housing/rents0.json dist/housing/rents1.json
-dist/sql/decision_cases.sql
+dist/sql/decision_cases.sql dist/sql/examples.sql dist/sql/examples.json
+dist/metrics.js dist/insights.css dist/insights.js dist/details.js
+dist/housing/case.js dist/housing/history.js dist/stocks/cpi.js
+dist/pay/index.html dist/pay/wages.json dist/pay/app.js
 README.md audit.sql test.js verify.py release.py analysis.py
 dist/sql/portfolio.sql dist/stocks/index.html dist/stocks/returns.json dist/stocks/model.js dist/stocks/app.js
 dist/index.html dist/model.js dist/nav.js
@@ -64,7 +67,7 @@ def paired():
 
 
 def archive():
-    cards = ["home","commute","housing","stocks","loans","research","lab","profile","resume"]
+    cards = ["home","commute","housing","stocks","loans","research","lab","profile","resume","pay"]
     images = ["dist/previews/" + name + ".png" for name in cards]
     if not all((ROOT / image).is_file() for image in images):
         from previews import render
@@ -86,5 +89,7 @@ def archive():
 
 
 if __name__ == "__main__":
+    from analysis import build, examples
+    (DIST/"sql/examples.json").write_text(json.dumps(examples(build()),ensure_ascii=False,indent=2)+"\n")
     paired()
     archive()
