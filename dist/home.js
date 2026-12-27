@@ -95,6 +95,7 @@
     const z = active,
       place = Driving.prices(z, index, energy),
       h = housing.lookup(z, place.state, index, home);
+
     const title = pins.find((p) => p[0] === z);
     get("placePicker").options[0].textContent = t(
       "Choose a city",
@@ -119,6 +120,7 @@
     const costs = trip.rows.map((r) => r.costs[2]),
       low = Math.min(...costs),
       best = costs.indexOf(low);
+    Pay.choose(z, h.rent + low);
     const names = [
       t("Gas", "Gasolina"),
       t("Hybrid", "Híbrido"),
@@ -323,6 +325,10 @@
     active = z;
     get("areaCode").value = z;
     render();
+    if (focus && !get("age").validity.valid) {
+      get("age").focus();
+      return;
+    }
     if (focus) {
       get("digest").focus({ preventScroll: true });
       get("digest").scrollIntoView({ block: "start" });
@@ -375,7 +381,11 @@
       });
       render();
       if (MV.saved.has("zip")) choose(MV.saved.get("zip"), false);
-      MV.share("digest", () => ({ zip: active, rate: get("rate").value }));
+      MV.share("digest", () => ({
+        zip: active,
+        job: get("job").value,
+        rate: get("rate").value,
+      }));
     })
     .catch(() => {
       get("locationError").textContent = t(
