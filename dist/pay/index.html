@@ -65,6 +65,9 @@
       .payRow .mvFields {
         grid-template-columns: 1fr;
       }
+      #payResult[hidden] + .sharing {
+        display: none;
+      }
       .payRow button {
         margin-top: 10px;
       }
@@ -91,7 +94,7 @@
     <script src="/insights.js"></script>
     <main>
       <header>
-        <span class="mvEyebrow">BLS · OEWS / 05.2025</span>
+        <span class="mvEyebrow">BLS · 05/2025</span>
         <h1 id="payTitle">How does your pay compare?</h1>
         <p id="payIntro"></p>
       </header>
@@ -108,10 +111,7 @@
                 maxlength="5"
                 autocomplete="off"
             /></label>
-            <label
-              ><span id="jobTitle">Profession</span
-              ><select id="job"></select
-            ></label>
+            <div id="jobPicker" class="jobPicker"></div>
             <label
               ><span id="salaryTitle"></span
               ><input
@@ -120,16 +120,7 @@
                 step="any"
                 min="0"
                 max="10000000"
-                value="100000"
-            /></label>
-            <label
-              ><span id="ageTitle"></span
-              ><input
-                type="number"
-                id="age"
-                min="16"
-                max="100"
-                placeholder="16–100"
+                placeholder="100,000"
                 autocomplete="off"
             /></label>
             <label
@@ -145,6 +136,8 @@
       </div>
     </main>
     <script src="/commute/model.js"></script>
+    <script src="/pay/taxes.js"></script>
+    <script src="/pay/takehome.js"></script>
     <script src="/pay/app.js"></script>
   </body>
 </html>
