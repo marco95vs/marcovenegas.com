@@ -1,0 +1,66 @@
+{
+  "home": {
+    "query": "SELECT count(DISTINCT zip) AS matched_zips\nFROM housing_observation\nWHERE metric='sale'\n  AND zip IN (SELECT zip FROM unit_rent WHERE bedrooms=2);",
+    "title": [
+      "Sale ZIPs with two-bedroom schedules",
+      "ZIP de venta con tablas de dos recámaras"
+    ],
+    "output": "130"
+  },
+  "pay": {
+    "query": "WITH market AS (\n SELECT region, median,\n        max(CASE WHEN region='US' THEN median END)\n          OVER (PARTITION BY soc) AS national\n FROM wage\n WHERE soc='13-1111'\n)\nSELECT median, median - national AS gap\nFROM market\nWHERE region='San Diego-Chula Vista-Carlsbad, CA';",
+    "title": [
+      "San Diego analyst median and gap vs US",
+      "Mediana de analistas en San Diego y diferencia nacional"
+    ],
+    "output": "$101,190 / −$670"
+  },
+  "housing": {
+    "query": "WITH RECURSIVE paths(yr,house,fund) AS (\n SELECT 0, usd, 0.20*usd FROM housing_observation\n WHERE zip='92101' AND metric='sale'\n UNION ALL\n SELECT yr+1, house*1.03, fund*1.04\n FROM paths WHERE yr<30\n)\nSELECT round(house), round(fund) FROM paths WHERE yr=30;",
+    "title": [
+      "92101 · Home at 3% and down payment at 4% after 30 years",
+      "92101 · Casa al 3% y enganche al 4% a 30 años"
+    ],
+    "output": "$1,686,078 / $450,600"
+  },
+  "commute": {
+    "query": "WITH miles AS (\n SELECT category, combined,\n        CASE WHEN category='ev' THEN 33.7*kwh ELSE gallon END AS price\n FROM fleet CROSS JOIN energy\n WHERE yr=2025 AND scenario='SD utility average'\n AND model IN ('Toyota RAV4 LE AWD','Toyota RAV4 Hybrid AWD')\n)\nSELECT round(max(10000*price/combined)-min(10000*price/combined),2)\nFROM miles HAVING count(*)=2;",
+    "title": [
+      "2025 RAV4 hybrid savings over 10,000 miles",
+      "Ahorro del RAV4 híbrido 2025 en 10,000 millas"
+    ],
+    "output": "$408.12"
+  },
+  "loans": {
+    "query": "WITH RECURSIVE payments(month,balance,fees) AS (\n VALUES(0,30000.0,0.0)\n UNION ALL\n SELECT month+1, max(0,balance*(1+.0754/12)-700),\n        fees+balance*.0754/12\n FROM payments WHERE balance>0 AND month<60\n)\nSELECT max(month), round(max(fees),2) FROM payments;",
+    "title": [
+      "Months and interest at $700 per month",
+      "Meses e interés con pagos de $700"
+    ],
+    "output": "51 / $5,061.53"
+  },
+  "research": {
+    "query": "WITH cost AS (\n SELECT floor_score, 30000*(new_apr/1200) /\n        (1-exp(-60*ln(1+new_apr/1200))) AS pmt\n FROM credit_band\n)\nSELECT round(60*(max(pmt)-min(pmt)),2) FROM cost;",
+    "title": [
+      "New auto interest spread across score bands",
+      "Diferencia de intereses por puntaje, auto nuevo"
+    ],
+    "output": "$10,393.95"
+  },
+  "stocks": {
+    "query": "SELECT round(min(drawdown_pct),2)\nFROM year_end_drawdown WHERE symbol='SP500';",
+    "title": [
+      "S&P 500 worst year-end drop, 1926–2025",
+      "Peor caída al cierre del S&P 500, 1926–2025"
+    ],
+    "output": "-64.22%"
+  },
+  "lab": {
+    "query": "WITH budget(raise_amount,tax,more_rent,travel)\n AS (VALUES(5000,.30,200,50))\nSELECT round(raise_amount*(1-tax)/12-more_rent-travel,2)\nFROM budget;",
+    "title": [
+      "Monthly gain after a move",
+      "Ganancia mensual después de la mudanza"
+    ],
+    "output": "$41.67"
+  }
+}
