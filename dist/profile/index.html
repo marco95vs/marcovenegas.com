@@ -27,7 +27,6 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2392daf5'/%3E%3Ctext x='20' y='30' font-family='Arial' font-weight='bold' font-size='27' text-anchor='middle' fill='%230b1223'%3EP%3C/text%3E%3C/svg%3E"
     />
 
-
     <style>
       :root {
         color-scheme: dark;
@@ -507,7 +506,12 @@
     </style>
   </head>
   <body id="top">
-    <div class="wrap"><script src="/nav.js"></script></div>
+    <div class="wrap">
+      <link rel="stylesheet" href="/insights.css" />
+      <script src="/nav.js"></script>
+      <script src="/metrics.js"></script>
+      <script src="/insights.js"></script>
+    </div>
     <main class="wrap">
       <div class="hero">
         <div class="art" aria-hidden="true"><canvas></canvas></div>
@@ -515,7 +519,9 @@
           <div class="eyebrow" data-es="Analista sénior de programas">
             Senior program analyst
           </div>
-          <h1>Marco<br /><em>Venegas</em></h1>
+          <h1 style="font-style: italic">
+            Marco<br /><em style="font-style: italic">Venegas</em>
+          </h1>
           <p
             class="bio"
             data-es="Busco un puesto sénior de análisis de negocios o inteligencia empresarial en fintech."
@@ -547,10 +553,10 @@
           <div class="actions">
             <a
               class="cta"
-              data-dest="/commute/"
-              href="/commute/"
-              data-es="Empieza aquí · Autos"
-              >Start here · Car costs</a
+              data-dest="/housing/"
+              href="/housing/"
+              data-es="Empieza aquí · Vivienda"
+              >Start here · Rent or buy</a
             ><a
               class="textlink"
               href="https://github.com/marco95vs/marcovenegas.com"
@@ -576,6 +582,16 @@
         <div>
           <article>
             <h3>Aya Healthcare</h3>
+            <b data-es="Analista sénior de programas · Desde 2022"
+              >Senior Program Analyst · Since 2022</b
+            >
+            <p
+              data-es="Combino reportes de clientes con encuestas de satisfacción. Automatizo la preparación de datos con Power Query y VBA y explico los pronósticos de demanda en presentaciones ejecutivas."
+            >
+              I bring client reporting and satisfaction surveys together,
+              automate data preparation with Power Query and VBA, and explain
+              demand forecasts in executive presentations.
+            </p>
             <p
               data-es="Analizo tendencias de personal, automatizo informes y preparo revisiones trimestrales para clientes del sector salud."
             >
@@ -585,11 +601,25 @@
           </article>
           <article>
             <h3>Hyundai</h3>
+            <b data-es="Especialista en cumplimiento y análisis · 2019–2022"
+              >Compliance &amp; Analytics Specialist · 2019–2022</b
+            >
             <p
               data-es="Preparé informes de cumplimiento y revisé datos operativos para identificar excepciones que requerían seguimiento."
             >
               I prepared compliance reports and reviewed operational data for
               exceptions that needed follow-up.
+            </p>
+          </article>
+          <article>
+            <h3 data-es="Logística y operaciones">
+              Logistics &amp; operations
+            </h3>
+            <p
+              data-es="Mi experiencia en transporte de carga y almacenes me ayuda a interpretar datos de inventarios y procesos operativos."
+            >
+              Earlier work in freight forwarding and warehouse operations helps
+              me connect inventory reports with day-to-day workflows.
             </p>
           </article>
           <article>
