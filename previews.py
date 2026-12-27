@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 cards = {
-    "home": ("Your ZIP in numbers", "Housing, transport and money decisions", "#72e3d0"),
+    "home": ("Your pay and your ZIP", "Compare pay, rent and the cost of your drive", "#72e3d0"),
     "commute": ("The daily drive", "Gas, hybrid or electric on your route?", "#a8d5ff"),
     "housing": ("Rent or buy?", "Compare two paths on one budget", "#b6abff"),
     "stocks": ("A century of returns", "Compare complete years side by side", "#79e3c0"),
@@ -13,6 +13,7 @@ cards = {
     "profile": ("Marco Venegas", "Business intelligence and operations analytics", "#92daf5"),
     "pay": ("Pay by profession", "Your occupation, your market, the national median", "#98e2d5"),
     "resume": ("Experience", "Marco Venegas  /  Bilingual business analyst", "#c4c1ff"),
+    "sql": ("Explore the SQL", "From public records to a result you can check", "#9ec9ff"),
 }
 
 
