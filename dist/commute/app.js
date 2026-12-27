@@ -137,11 +137,25 @@ function buildModels() {
     tag.innerHTML = '<span id="yt' + i + '"></span>';
     tag.append(year);
     card.prepend(tag);
+    const makeTag = document.createElement("label");
+    makeTag.style.cssText = "display:block;margin-bottom:10px";
+    makeTag.innerHTML =
+      '<span id="makeTitle' +
+      i +
+      '"></span><select id="make' +
+      i +
+      '"></select>';
+    tag.after(makeTag);
+    $("make" + i).onchange = () => {
+      fillModels(i, null, $("make" + i).value);
+      updateModels();
+      calculate();
+    };
     for (const n of [2026, 2025, 2024, 2023, 2022, 2021, 2020])
       year.add(new Option(n, n));
     year.value = "2025";
     year.onchange = () => {
-      fillModels(i);
+      fillModels(i, null, $("make" + i).value);
       updateModels();
       calculate();
     };
@@ -181,16 +195,35 @@ function catalog(i) {
   const year = $("yr" + i).value;
   return (year === "2025" ? data : data.years[year])[categories[i]];
 }
-function fillModels(i) {
-  const pick = $("car" + i);
+function fillModels(i, saved = null, preferred = null) {
+  const pick = $("car" + i),
+    make = $("make" + i),
+    cars = catalog(i);
+  const brand = (r) => r[0].split(" ")[0];
+  const brands = [...new Set(cars.map(brand))].sort((a, b) =>
+    a.localeCompare(b, "en"),
+  );
+  const match = cars.find((r) => String(r[4]) === saved);
+  make.replaceChildren(...brands.map((b) => new Option(b, b)));
+  make.value = match
+    ? brand(match)
+    : brands.includes(preferred)
+      ? preferred
+      : brand(cars[0]);
+  const choices = cars.filter((r) => brand(r) === make.value);
   pick.replaceChildren();
-  for (const [name, c, h, m, id] of catalog(i)) pick.add(new Option(name, id));
+  for (const [name, c, h, m, id] of [...choices].sort((a, b) =>
+    a[0].localeCompare(b[0], "en", { numeric: true }),
+  ))
+    pick.add(new Option(name.slice(make.value.length + 1), id));
   pick.add(new Option("", "custom"));
+  pick.value = saved === "custom" ? "custom" : String((match || choices[0])[4]);
 }
 function getCars() {
   return categories.map((key, i) => {
-    const n = $("car" + i).selectedIndex;
-    const chosen = catalog(i)[n];
+    const chosen = catalog(i).find(
+      (row) => String(row[4]) === $("car" + i).value,
+    );
     if (chosen)
       return [$("yr" + i).value + " " + chosen[0], ...chosen.slice(1)];
     return [
@@ -212,7 +245,8 @@ function updateModels() {
   getCars().forEach(([name, c, h, m, id], i) => {
     const box = $("custom" + i),
       unit = i === 2 ? "MPGe" : "MPG";
-    $("type" + i).textContent = kinds()[i];
+    $("makeTitle" + i).textContent = t("Make", "Marca");
+    $("type" + i).textContent = t("Model", "Modelo");
     $("yt" + i).textContent =
       kinds()[i] + t(" · Model year", " · Año del modelo");
     $("car" + i).lastElementChild.textContent = t(
@@ -306,6 +340,7 @@ function calculate() {
     $("message").textContent =
       e[error.message] || t("Check entries", "Revisa los datos");
     $("message").hidden = false;
+    $("driveCase").hidden = true;
     $("answer").hidden = true;
     $("insight").textContent = "";
     $("verdict").hidden = true;
@@ -317,6 +352,9 @@ function calculate() {
   $("answer").hidden = false;
   $("export").disabled = false;
   const { rows, breakEven, mileage } = result;
+  $("driveCase").hidden = false;
+  Insights.dollars(["hybridPremium", "evPremium"]);
+  More.drive(rows, place, data, kinds(), calculate);
   const annual = rows.map((r) => r.costs[3]),
     min = Math.min(...annual),
     max = Math.max(...annual);
@@ -648,7 +686,9 @@ async function start() {
     "comb" + i,
   ]);
   MV.restore(routeKeys);
-  categories.forEach((_, i) => fillModels(i));
+  categories.forEach((_, i) =>
+    fillModels(i, MV.saved.get("car" + i), MV.saved.get("make" + i)),
+  );
   MV.restore(models);
   setLocation();
   split = MV.saved.get("mixed") === "1";
@@ -666,7 +706,16 @@ async function start() {
   MV.share("results", () =>
     last
       ? {
-          ...MV.collect([...routeKeys, ...models, "plan"]),
+          ...MV.collect([
+            ...routeKeys,
+            ...models,
+            "plan",
+            "make0",
+            "make1",
+            "make2",
+            "hybridPremium",
+            "evPremium",
+          ]),
           mixed: split ? 1 : 0,
           ...(ownGas ? { gasprice: $("gasprice").value } : {}),
           ...(ownPower ? { power: $("power").value } : {}),
