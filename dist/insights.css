@@ -1,0 +1,256 @@
+.mvBox,
+.mvBox *,
+.mvFields,
+.mvFields * {
+  box-sizing: border-box;
+}
+.mvBox {
+  color: #e9f2ff;
+  font:
+    16px/1.5 system-ui,
+    Arial,
+    sans-serif;
+  border: 1px solid #324460;
+  background: linear-gradient(125deg, #101f36, #10172b);
+  border-radius: 21px;
+  padding: clamp(16px, 2vw, 28px);
+  margin: 22px auto;
+  width: min(100%, 1140px);
+  min-width: 0;
+  grid-column: 1/-1;
+  overflow-wrap: anywhere;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.mvBox h2,
+.mvBox h3,
+.mvBox h4 {
+  font:
+    600 clamp(22px, 2vw, 29px)/1.2 system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.035em;
+  margin: 6px 0 14px;
+  color: #f0f5ff;
+}
+.mvBox h3 {
+  font-size: 19px;
+  margin-top: 21px;
+}
+.mvBox p,
+.mvBox small,
+.mvBox li {
+  font:
+    15px/1.55 system-ui,
+    Arial,
+    sans-serif;
+  margin: 10px 0;
+  color: #c0cfe6;
+  max-width: 88ch;
+}
+.mvBox small {
+  display: block;
+  font-size: 13px;
+}
+.mvBox a,
+.mvBox summary {
+  color: #a5e3ff;
+  text-underline-offset: 3px;
+}
+.mvBox summary {
+  font-size: 16px;
+  cursor: pointer;
+}
+.mvBox strong,
+.mvBox b {
+  color: #90e7d5;
+  font-weight: 600;
+}
+.mvBox .mvResult {
+  font-size: 18px;
+  color: #e4f5ff;
+}
+.mvEyebrow {
+  color: #a4dbff;
+  text-transform: uppercase;
+  font:
+    650 12px/1.5 system-ui,
+    Arial;
+  letter-spacing: 0.105em;
+}
+.mvFields,
+.mvTiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  align-items: end;
+  gap: 12px;
+  margin: 14px 0;
+}
+.mvTiles {
+  align-items: stretch;
+}
+.mvFields label {
+  display: block;
+  font:
+    500 14px/1.45 system-ui,
+    Arial;
+  color: #c2d6ef;
+  min-width: 0;
+}
+.mvFields :is(select, input) {
+  display: block;
+  background: #0b1427;
+  border: 1px solid #516987;
+  border-radius: 12px;
+  color: #fff;
+  font:
+    500 16px/1.3 system-ui,
+    Arial;
+  padding: 11px 12px;
+  min-height: 47px;
+  margin-top: 6px;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+.mvFields input:invalid,
+input.mvCurrency[aria-invalid="true"] {
+  border-color: #ffb59c !important;
+  outline: 1px solid #ffb59c;
+}
+.mvTiles > div {
+  border: 1px solid #2a415e;
+  background: #0b1528;
+  padding: 13px 16px;
+  border-radius: 14px;
+  color: #c0d4ea;
+  font-size: 14px;
+}
+.mvTiles > div > b {
+  display: block;
+  font-size: clamp(20px, 2vw, 26px);
+  margin-top: 6px;
+  letter-spacing: -0.03em;
+}
+.mvScroll {
+  overflow: auto;
+  max-width: 100%;
+  border-radius: 12px;
+}
+.mvBox table {
+  border-collapse: collapse;
+  table-layout: auto;
+  font:
+    15px/1.5 system-ui,
+    Arial;
+  margin: 0;
+  min-width: 100%;
+  width: 100%;
+  text-align: right;
+}
+.mvBox table :is(th, td) {
+  font: inherit;
+  padding: 12px 10px;
+  background: transparent;
+  white-space: nowrap;
+  color: #e4ecfb;
+  text-align: right;
+  border: 0;
+  border-bottom: 1px solid #2b4261;
+  position: static;
+}
+.mvBox table th {
+  color: #c8d9f5;
+  background: #1c2b47;
+  font-weight: 600;
+}
+.mvBox th:first-child,
+.mvBox td:first-child {
+  text-align: left;
+}
+.mvBox .mvCode {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 32%);
+  gap: 16px;
+  align-items: center;
+}
+.mvBox pre {
+  white-space: pre-wrap;
+  font: 14px/1.55 monospace;
+  padding: 17px;
+  border-radius: 12px;
+  background: #081121;
+  color: #a6e9df;
+  overflow: auto;
+}
+.mvBox .warn {
+  color: #ffc3aa;
+}
+.mvBox [hidden],
+.mvFields [hidden] {
+  display: none !important;
+}
+.mvLink {
+  display: inline-block;
+  color: #bce6ff;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.mvBand {
+  height: 9px;
+  background: linear-gradient(
+    90deg,
+    #46618c 0 25%,
+    #79dbe8 25% 75%,
+    #46618c 75%
+  );
+  border-radius: 9px;
+  margin: 18px 8px;
+  position: relative;
+}
+.mvBand span {
+  display: block;
+  position: absolute;
+  top: -6px;
+  width: 4px;
+  height: 21px;
+  background: #fff;
+  border-radius: 4px;
+}
+.mvContact {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+@media (max-width: 700px) {
+  .mvBox .mvCode {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .mvBox table :is(th, td) {
+    padding: 9px 7px;
+    font-size: 14px;
+  }
+  .mvBox {
+    margin: 15px auto;
+  }
+  .mvBox .mvResult {
+    font-size: 16px;
+  }
+}
+@media print {
+  .mvBox,
+  .mvBox * {
+    background: white !important;
+    color: black !important;
+  }
+  #mvbar,
+  .sharing,
+  .mvchip,
+  .exZIP {
+    display: none !important;
+  }
+}
