@@ -302,3 +302,76 @@ check(choices.purchase(400000,0,0,2000,1000).delta,36000);
 check(choices.purchase(400000,4,4,1000,1000).delta,0);
 assert.ok(choices.purchase(400000,-3,4,2000,1800).delta<0);
 console.log('Passed fleet, map, five rent sizes, Spanish CSV, all 91 index decades and four budget scenarios.');
+
+// Bilingual case-study release. Public examples are inputs, never visitor records.
+{
+ const M=require('./dist/metrics.js');
+ const prices=require('./dist/housing/history.js');
+ const wages=require('./dist/pay/wages.json');
+ const cpi=require('./dist/stocks/cpi.js');
+ const results=require('./dist/sql/examples.json');
+ assert.equal(Object.keys(prices.states).length,51);
+ assert.equal(Object.keys(prices.prefix).length,109);
+ for (const [prefix,[v,st]] of Object.entries(prices.prefix)){
+   assert.match(prefix,/^\d{3}$/);
+   assert.ok(v>-100 && prices.states[st]);
+   assert.equal(M.history(prefix,st,prices).label,prefix+'xx');
+ }
+ check(M.history('92101','CA',prices).annual,7.064275);
+ assert.equal(M.history('92101','NY',prices).label,'NY');
+ assert.equal(M.history('00000','XX',prices).label,'US');
+ const comp=M.compareHouse(housing,sdHome,1500,0);
+ assert.equal(comp.first,18);
+ assert.equal(comp.months,93);
+ check(comp.deposit,450600.03);
+ check(comp.end.value,1686078.46);
+ check(comp.end.equity,1601774.53);
+ check(comp.end.owner,1718216.21);
+ check(comp.end.rentFund,1209819.89);
+ check(comp.gap('years',7),-82427.16);
+ check(comp.gap('years',30),508396.32);
+ assert.ok(comp.gap('gain',2)<comp.gap('gain',3));
+ assert.ok(comp.gap('rate',6.21)>comp.gap('rate',7.21));
+ assert.equal(M.compareHouse(housing,sdHome,0,0).months,null);
+ assert.equal(M.compareHouse(housing,sdHome,0,200000).months,0);
+ assert.equal(M.compareHouse(housing,{...neutral,rent:1,upkeep:5},1,0).first,null);
+ assert.equal(M.compareHouse(housing,{...neutral,rent:0},1,0).first,1);
+ const extra=M.quicker(30000,60,7.54,700-payment(30000,60,7.54),payment(30000,60,7.54));
+ assert.equal(extra.saved,9);check(extra.interest,5061.53);
+ assert.equal(M.quicker(12000,12,0,500,1000).months,8);
+ assert.equal(M.quicker(12000,12,0,20000,1000).months,1);
+ assert.equal(M.quicker(30000,60,7.54,0,payment(30000,60,7.54)).saved,0);
+ assert.equal(M.payback(2000,400),5);
+ assert.equal(M.payback(3000,-100),null);
+ assert.equal(M.payback(0,0),0);
+ assert.equal(Object.keys(cpi).length,101);
+ const r=M.risk(market(stock('SP500'),10),cpi);
+ check(r.real,11.26285);check(r.drop,-18.11);
+ assert.deepEqual([r.peak,r.trough,r.recovery],[2021,2022,1]);
+ const path=returns=>M.risk(market(['T','T',2026-returns.length,returns],returns.length),cpi);
+ assert.equal(path([-50,25]).recovery,null);
+ assert.equal(path([-50,0,100]).recovery,2);
+ assert.equal(path([25,25]).drop,0);
+ check(path([25,-20,-25]).drop,-40);
+ for(const row of history.rows)for(const n of history.periods){
+   const a=market(row,n);
+   if(a)assert.ok(Number.isFinite(M.risk(a,cpi).real));
+ }
+ assert.equal(Object.keys(wages.jobs).length,15);
+ const sanDiego=lookup('92101');
+ const rn=M.wages(wages.jobs['29-1141'],sanDiego);
+ assert.deepEqual([rn.values[2],rn.state[2],rn.us[2]],[139520,140270,97550]);
+ const analyst=M.wages(wages.jobs['13-1111'],sanDiego);
+ assert.equal(analyst.values[2],101190);
+ assert.equal(M.wages(wages.jobs['13-1111'],{state:'CA',region:'unknown',name:'California'}).values[2],101460);
+ assert.equal(M.wages(wages.jobs['13-1111'],{state:'XX',region:'unknown'}).values[2],101860);
+ for(const job of Object.values(wages.jobs))for(const row of [job.us,...Object.values(job.states),...Object.values(job.areas).flat().map(r=>r.slice(1))]){
+   assert.equal(row.length,5);
+   assert.ok(row.every((x,i)=>x>0&&(!i||x>=row[i-1])));
+ }
+ assert.equal(results.housing.output,'$1,686,078 / $450,600');
+ assert.equal(results.pay.output,'$101,190 / −$670');
+ assert.equal(results.loans.output,'51 / $5,061.53');
+ assert.equal(results.lab.output,'$41.67');
+ console.log('Passed housing sensitivity, historical growth, salary fallback, repayment, energy payback, inflation and drawdown tests.');
+}
