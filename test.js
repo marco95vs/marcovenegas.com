@@ -91,7 +91,7 @@ console.table(base.rows.map(row=>[row.model,...row.costs.map(amount=>amount.toFi
 const housing = require('./dist/housing/model.js');
 const housingData = housing.extend(require('./dist/housing/data.json'),[require('./dist/housing/rents0.json'),require('./dist/housing/rents1.json')]);
 const neutral = {
-  price:120000, term:10, down:0, rate:0, closing:0, tax:0, upkeep:0, pmi:0,
+  price:120000, term:10, down:0, rate:0, closing:0, tax:0,  pmi:0,
   roi:0, years:10, inflation:0, hoa:0, insurance:0, extra:0, utility:0,
   rent:1000, renter:0, rentGrowth:0, gain:0, sale:0
 };
@@ -107,12 +107,12 @@ check(scenario({years:11}).end.buyFund,12000);
 check(scenario({down:100,rent:0}).end.difference,0);
 check(scenario({down:100,rate:7,rent:0,roi:4}).end.rentFund,120000*1.04**10);
 check(scenario({down:100,closing:2,sale:6,rent:0}).end.difference,-9600);
-check(scenario({down:20,pmi:1}).first.costs[5],0);
-check(scenario({pmi:1}).first.costs[5],100);
+check(scenario({down:20,pmi:1}).first.costs[4],0);
+check(scenario({pmi:1}).first.costs[4],100);
 // $100 per month until 24 payments bring the balance to 80%.
 check(scenario({pmi:1}).end.rentFund,2400);
 check(scenario({down:0,years:1,gain:-20,sale:5}).end.equity,-16800);
-check(scenario({hoa:50,tax:1,upkeep:1.5,insurance:100,extra:20,utility:90}).first.own,1510);
+check(scenario({hoa:50,tax:1,insurance:100,extra:20,utility:90}).first.own,1360);
 check(scenario({years:2,renter:20,hoa:200,inflation:5,rentGrowth:10}).end.rentFund,12*(180+89));
 
 // ZIP source checks include leading zeroes, unpaired benchmarks and low sample size.
@@ -130,18 +130,18 @@ for(const [z,rent] of Object.entries(rentFY2027))assert.ok(index.has(z)&&rent>0,
 for(const [z,[fee,n]] of Object.entries(hoaDuesAndCount))assert.ok(lookup(z).state==='CA' && n>=3 && fee>0,z);
 
 const defaults={rent:rentFY2027['92101'],price:sale.prices['92101'],tax:1,hoa:hoaDuesAndCount['92101'][0]};
-const sdHome={...neutral,...defaults,term:30,down:20,rate:mortgage.percent,closing:3,upkeep:1,pmi:.5,
+const sdHome={...neutral,...defaults,term:30,down:20,rate:mortgage.percent,closing:3,pmi:.5,
   roi:4,years:7,inflation:2,insurance:125,utility:200,renter:20,rentGrowth:3,gain:3,sale:5};
 const sd=housing(sdHome);
 check(sd.start,159767.66);
-check(sd.first.own,6157.62);
+check(sd.first.own,5578.75);
 check(sd.first.rent,4110);
 check(sd.first.paid,436.97);
 check(sd.end.balance,508150.91);
 check(sd.end.equity,303455.03);
-check(sd.end.rentFund,385882.19);
-check(sd.end.difference,-82427.16);
-check(sd.end.breakEvenRent,4873.91);
+check(sd.end.rentFund,326736.70);
+check(sd.end.difference,-23281.67);
+check(sd.end.breakEvenRent,4311.42);
 for(const roi of [-5,0,4,8])for(const years of [1,7,15,30]){
   const a={...sdHome,roi,years,term:15};
   const result=housing(a);
@@ -157,7 +157,7 @@ for(const roi of [-5,0,4,8])for(const years of [1,7,15,30]){
 const csv=housing.csv({a:sdHome,r:sd,z:'92101',state:'CA',defaults,data:housingData});
 assert.ok(csv.includes('https://www.redfin.com/zipcode/92101/housing-market'));
 assert.ok(csv.includes('"first_principal","436.97"'));
-assert.ok(csv.endsWith('"385882.19","-82427.16","269611.31","4873.91"'));
+assert.ok(csv.endsWith('"326736.70","-23281.67","269611.31","4311.42"'));
 assert.doesNotMatch(csv,/NaN|undefined|Infinity/);
 console.log('Passed housing data, monthly costs, mortgage payoff, PMI, equity, investments, break-even rent and CSV checks.');
 
@@ -321,20 +321,20 @@ console.log('Passed fleet, map, five rent sizes, Spanish CSV, all 91 index decad
  assert.equal(M.history('92101','NY',prices).label,'NY');
  assert.equal(M.history('00000','XX',prices).label,'US');
  const comp=M.compareHouse(housing,sdHome,1500,0);
- assert.equal(comp.first,18);
+ assert.equal(comp.first,10);
  assert.equal(comp.months,93);
  check(comp.deposit,450600.03);
  check(comp.end.value,1686078.46);
  check(comp.end.equity,1601774.53);
- check(comp.end.owner,1718216.21);
- check(comp.end.rentFund,1209819.89);
- check(comp.gap('years',7),-82427.16);
- check(comp.gap('years',30),508396.32);
+ check(comp.end.owner,1903896.75);
+ check(comp.end.rentFund,889070.28);
+ check(comp.gap('years',7),-23281.67);
+ check(comp.gap('years',30),1014826.46);
  assert.ok(comp.gap('gain',2)<comp.gap('gain',3));
  assert.ok(comp.gap('rate',6.21)>comp.gap('rate',7.21));
  assert.equal(M.compareHouse(housing,sdHome,0,0).months,null);
  assert.equal(M.compareHouse(housing,sdHome,0,200000).months,0);
- assert.equal(M.compareHouse(housing,{...neutral,rent:1,upkeep:5},1,0).first,null);
+ assert.equal(M.compareHouse(housing,{...neutral,rent:1,hoa:50},1,0).first,null);
  assert.equal(M.compareHouse(housing,{...neutral,rent:0},1,0).first,1);
  const extra=M.quicker(30000,60,7.54,700-payment(30000,60,7.54),payment(30000,60,7.54));
  assert.equal(extra.saved,9);check(extra.interest,5061.53);
@@ -357,7 +357,25 @@ console.log('Passed fleet, map, five rent sizes, Spanish CSV, all 91 index decad
    const a=market(row,n);
    if(a)assert.ok(Number.isFinite(M.risk(a,cpi).real));
  }
- assert.equal(Object.keys(wages.jobs).length,15);
+ assert.equal(Object.keys(wages.jobs).length,132);
+ const finder=require('./dist/pay/search.js');
+ for(const [term,code] of Object.entries({
+   'RN':'29-1141', nurse:'29-1141', 'ENFERMERÍA':'29-1141', enfermera:'29-1141',
+   'business analyst':'13-1111', '15-1252':'15-1252', 'heavy truck driver':'53-3032',
+   'software developer':'15-1252', electricista:'47-2111', 'doctor':'29-1215'
+ })) assert.equal(finder.rank(wages.jobs,term,true)[0]?.code,code,term);
+ assert.deepEqual(finder.rank(wages.jobs,"truck driver").map(r=>r.code).sort(),["53-3032","53-3033"]);
+ assert.ok(finder.rank(wages.jobs,"maestra").length>=3);
+ assert.ok(finder.rank(wages.jobs,"analista de datos").length>=2);
+ assert.equal(finder.rank(wages.jobs,"xxyyzz").length,0);
+ assert.equal(finder.rank(wages.jobs,"",true).length,132);
+ for(const [code,job] of Object.entries(wages.jobs)){
+   assert.ok(job.us&&job.states.CA&&job.names.length===2&&job.sourceTitle,code);
+   for(const name of job.names)assert.ok(finder.rank(wages.jobs,name).some(r=>r.code===code),name);
+ }
+ for(const age of [0,15,25.2,101,NaN])assert.equal(finder.ageBand(wages.age,age),null);
+ for(const [age,range,weekly] of [[16,"16–19",682],[19,"16–19",682],[20,"20–24",802],[34,"25–34",1173],[65,"65+",1165]])assert.deepEqual(finder.ageBand(wages.age,age),{range,weekly});
+ console.log("Checked bilingual occupation search, 132 jobs, age bands and missing matches");
  const sanDiego=lookup('92101');
  const rn=M.wages(wages.jobs['29-1141'],sanDiego);
  assert.deepEqual([rn.values[2],rn.state[2],rn.us[2]],[139520,140270,97550]);
@@ -374,4 +392,41 @@ console.log('Passed fleet, map, five rent sizes, Spanish CSV, all 91 index decad
  assert.equal(results.loans.output,'51 / $5,061.53');
  assert.equal(results.lab.output,'$41.67');
  console.log('Passed housing sensitivity, historical growth, salary fallback, repayment, energy payback, inflation and drawdown tests.');
+}
+
+// The menu must not invent a premium for specialties with the same SOC.
+{
+ const groups=require('./dist/pay/catalog.json'),jobs=require('./dist/pay/wages.json').jobs;
+ const rows=Object.values(groups).flatMap(g=>g.options);
+ assert.equal(Object.keys(groups).length,143);
+ assert.equal(rows.length,228);
+ assert.equal(new Set(rows.map(r=>r[0])).size,132);
+ for(const [code,en,es] of rows)assert.ok(jobs[code]&&en&&es);
+ assert.equal(groups['29-1141'].options[1][0],groups['29-1141'].options[2][0]);
+ assert.equal(groups.analyst.options[0][1],'Business analyst');
+ const d=require('./dist/pay/tax.json'),T=require('./dist/pay/taxes');
+ const ca=T.calculate(d,'CA',100000);
+ check(ca.ss,6200);check(ca.medicare,1450);check(ca.federal,13170);
+ check(ca.income,4910.86);check(ca.net,72969.14);assert.equal(ca.city,0);
+ assert.equal(T.calculate(d,'TX',100000).city,null);
+ check(T.calculate(d,'NY',20000,'nyc').city,369.36);
+ check(T.calculate(d,'PA',100000,'phil').city,3737.5);
+ check(T.calculate(d,'NJ',90000,'other',2.5).city,2250);
+ check(T.calculate(d,'FL',250000).ss,11439);
+ check(T.calculate(d,'TX',250000).medicare,4075);
+ for(const st of Object.keys(d.states)){
+   for(const amount of [0,40000,100000,250000]){
+    const v=T.calculate(d,st,amount);
+    assert.ok(v.net>=0&&v.net<=amount&&v.average>=0);
+   }
+ }
+ const history=require('./dist/stocks/returns.json').rows.find(r=>r[0]==='SP500')[3];
+ const x=housing.indexCase({...sdHome,years:30},history);
+ check(x.rate,10.35362375,1e-7);
+ check(x.end.breakEvenRent,5048.87);
+ check(housing({...sdHome,years:30}).end.breakEvenRent,3072.31);
+ check(x.end.difference,-2748959.84);
+ assert.ok(!csv.includes('maintenance'));
+ assert.throws(()=>housing.indexCase(sdHome,[1]));
+ console.log('Passed profession mapping, all 50 state scenarios plus DC, local tax, payroll and stock sensitivity.');
 }
