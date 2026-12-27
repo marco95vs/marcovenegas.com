@@ -492,7 +492,11 @@
     </style>
   </head>
   <body>
+    <link rel="stylesheet" href="/insights.css" />
     <script src="/nav.js"></script>
+    <script src="/metrics.js"></script>
+    <script src="/insights.js"></script>
+    <script src="/details.js"></script>
     <p id="problem" role="alert"></p>
     <main hidden>
       <section id="auto">
@@ -581,6 +585,7 @@
           >
         </p>
       </section>
+      <section class="mvBox" id="creditCase"></section>
       <section id="cards">
         <div class="flex">
           <span class="kicker" data-es="Tarjetas de crédito en EE. UU. · 2025"
@@ -767,6 +772,8 @@
         const tiers = data.auto.tiers;
         const rates = tiers.map((r) => (used ? r.usedPct : r.newPct));
         const payments = rates.map((rate) => (valid ? payment(p, n, rate) : 0));
+        Insights.dollars(["amount"]);
+        More.credit(valid, p, n, rates, a, b, renderAuto);
         const rows = $("loans").rows;
         MV.take(
           "total",
@@ -982,7 +989,14 @@
         MV.share("auto", () =>
           $("amount").validity.valid && $("months").validity.valid
             ? {
-                ...MV.collect(["amount", "months", "first", "second"]),
+                ...MV.collect([
+                  "amount",
+                  "months",
+                  "first",
+                  "second",
+                  "cardDebt",
+                  "cardLimit",
+                ]),
                 used: +used,
                 income: +income,
               }
