@@ -161,6 +161,8 @@ function language(l) {
   update();
 }
 function update() {
+  Insights.dollars(["f0"]);
+  $("#loanCase").hidden = true;
   const animate = $("#results").dataset.mode !== String(m);
   $("#results").dataset.mode = m;
   $("#results").classList.toggle("instant", !animate);
@@ -185,6 +187,8 @@ function update() {
     [, x, y] = rows.at(-1),
     diff = m ? x - y : y - x,
     win = diff >= 0 ? 0 : 1;
+  $("#loanCase").hidden = false;
+  More.loan(p, n, a, A, u, update);
   let names = m
     ? [
         m === 1
@@ -641,6 +645,6 @@ MV.restore(loanFields);
 update();
 MV.share("results", () =>
   loanFields.every((k) => $("#" + k).validity.valid)
-    ? { mode: m, ...MV.collect(loanFields) }
+    ? { mode: m, ...MV.collect([...loanFields, "loanIncome", "loanExtra"]) }
     : null,
 );
