@@ -142,6 +142,16 @@ function panels(selected) {
     performance(row, n, $("amount").valueAsNumber, endYear),
   );
   current = values.filter(Boolean);
+  More.market(
+    current,
+    performance(
+      data.rows.find((r) => r[0] === "SP500"),
+      n,
+      $("amount").valueAsNumber,
+      endYear,
+    ),
+    decemberCPI,
+  );
   $("chart").hidden = !current.length;
   $("summaries").innerHTML = selected
     .map(([sym, name, start, r, url], i) => {
@@ -289,6 +299,7 @@ function panels(selected) {
   plot();
 }
 function render() {
+  Insights.dollars(["amount"]);
   document.documentElement.lang = es ? "es" : "en";
   document.title =
     t("Stock returns", "Rendimiento de acciones") + " | Marco Venegas";
