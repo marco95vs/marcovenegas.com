@@ -2,6 +2,8 @@
 
 [Open the website](https://marcovenegas.com/) · [Versión en español](https://marcovenegas.com/?lang=es) · [Analyst profile](https://marcovenegas.com/profile/)
 
+**[Explore 18 SQL queries and results](https://marcovenegas.com/sql/)** · [Specialty mapping](dist/sql/specialties.sql) · [State comparison](dist/sql/relocation.sql) · [Wage joins and quality checks](dist/sql/wages.sql) · [Case studies](dist/sql/decision_cases.sql) · [Source queries](dist/sql/examples.sql) · [All SQL files](dist/sql/)
+
 How far can a lower energy rate or a better loan offer move a household budget? This bilingual project turns public data into interactive comparisons. The models can be audited in JavaScript, SQL, Python and Excel. All user calculations run in the browser.
 
 | Try it | Key question | Evidence |
@@ -18,27 +20,38 @@ How far can a lower energy rate or a better loan offer move a household budget? 
 
 ## A decision in 60 seconds
 
-At ZIP 92101, would you buy a $694,642 home or rent for $4,090 including utilities? With the example 7.21% fixed loan, 20% down, 3% home growth and 4% investment return, the buyer first catches up at year 18. At year seven the renter leads by $82,427. By year 30 the buyer leads by $508,396. Shortening the stay changes the decision. Match the properties and check actual HOA dues, insurance and assessments before relying on a result.
+At ZIP 92101, would you buy a $694,642 home or rent for $4,090 including utilities? With the example 7.21% fixed loan, 20% down, 3% home growth and 4% investment return, the buyer first catches up at year 10. At year seven the renter leads by $23,282. By year 30 the buyer leads by $1,014,826. Shortening the stay changes the decision. Match the properties and check actual HOA dues, insurance and assessments before relying on a result.
 
 | Year 30, nominal USD | Amount |
 | --- | ---: |
 | Market value before sale | $1,686,078 |
 | Sale proceeds after 5% costs and remaining loan | $1,601,775 |
 | Down payment alone compounded today | $450,600 |
-| Buyer including side investments | $1,718,216 |
-| Renter including the initial cash and monthly savings | $1,209,820 |
+| Buyer including side investments | $1,903,897 |
+| Renter including the initial cash and monthly savings | $889,070 |
 
 The first three rows isolate different assets. Only the last two compare equal budgets. Break-even is the first nonnegative end-of-year difference in the first 30 years. A lead can reverse. The monthly income shares use gross household income. Time to save rounds up to the next whole month and ignores interest, closing costs and price changes. Sensitivity changes one input at a time by one percentage point or five years within the allowed bounds.
 
 [Regional price history](dist/housing/history.js) records cumulative Q2 2016 to Q2 2026 FHFA HPI changes as reported by [ZIP Appreciation](https://zipappreciation.com/zip/921) for 109 prefixes, 50 states, DC and the US. Each prefix builds its own source URL and each state entry includes the source prefix. Annualize with (1 + total change) raised to one tenth, minus one. Use the matching ZIP3 in the same state or the state series. The default assumption stays at 3% until edited. Extrapolating a past decade is a hypothetical sensitivity test. It cannot predict a parcel's resale price.
 
+The alternative [S&P 500 scenario](https://marcovenegas.com/housing/) compounds the last N calendar returns through 2025 from [Slickcharts](https://www.slickcharts.com/sp500/returns). It applies the resulting annualized rate to both sides at a steady monthly equivalent. For 1996–2025 this is 10.35% with dividends. It is a sensitivity check. Actual timing of returns, taxes and fees could change the outcome. With 30 years at ZIP 92101 the starting rent threshold is $3,072 at 4% versus $5,049 at the historical rate. Monthly rent includes utilities and excludes renters insurance, which the model adds separately.
+
 ## Pay report and geographic limits
+
+The [profession menu](dist/pay/catalog.json) has 143 entries, including common aliases and job families, with 228 selection paths into 132 distinct published occupations. [SQL](dist/sql/specialties.sql) checks each mapping against an official occupation code and ranks metro, state and US fallbacks. Business analyst can use the [management analyst](https://www.onetonline.org/link/summary/13-1111.00) benchmark. Select a specialty according to the duties. The [critical care table](https://www.onetonline.org/link/localwages/29-1141.03) reports wages for registered nurses as a group. ICU and ER share that measure. No specialty premium is inferred.
+
+### Pay after taxes
+
+The [model](dist/pay/taxes.js) reads a dated [2026 rate snapshot with source URLs](dist/pay/tax.json). It assumes one full-year, single, under-65 employee without dependents who lives and works in the same state. The [federal schedule](https://www.irs.gov/pub/irs-pdf/f1040es.pdf), $16,100 standard deduction and employee [Social Security and Medicare](https://www.irs.gov/publications/p15) apply to wage income. The [state table](https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/) is a baseline with selected updates documented in the JSON, including California FTB rates and CA SDI. State allowances are simplified. Most credits, benefit deductions, phaseouts, recapture rules, local levies and other disability or leave contributions are omitted. This planning example is not a filing or withholding calculation.
+
+The [relocation query](dist/sql/relocation.sql) uses LEAD to bound individual tax bands, a left join to keep states without a wage tax, and an unweighted mean across the 50 states at identical gross pay. DC is a separate choice. At $100,000, the California to Texas comparison isolates state income tax. Local income tax requires confirmation outside California. New York City and Philadelphia resident examples use published rates, with Philadelphia split equally across half-years. Visitors can enter an effective local rate or leave the tax unknown. A ZIP alone cannot prove residency or work jurisdiction. The site excludes unknown local tax from take-home estimates and labels it.
+
 
 [Pay by profession](https://marcovenegas.com/pay/) · [Salarios en español](https://marcovenegas.com/pay/?lang=es) · [National and local percentiles](dist/pay/wages.json)
 
-The extract includes 15 occupations and 602 distinct occupation and geography rows. [BLS May 2025 OEWS](https://www.bls.gov/oes/2025/may/oes_tec.htm) annual wage percentiles come from [O*NET local wages](https://www.onetonline.org/link/localwages/13-1111.00?st=CA). The source template uses the SOC code and state. The middle half runs from P25 to P75. Exact means are unavailable in these extracts. Missing or top-coded metro observations are excluded. For ZIPs mapped to a metro, the state and principal city select an approximate wage area. Otherwise use the state or US value, labeled at the point of comparison. Coverage varies by occupation. The occupation is a proxy selected by job duties. RN estimates include different specialties. Regular wages can include incentives, and exclude overtime and premium pay.
+The extract includes 132 occupations and 5,123 distinct occupation and geography rows. [BLS May 2025 OEWS](https://www.bls.gov/oes/2025/may/oes_tec.htm) annual wage percentiles come from [O*NET local wages](https://www.onetonline.org/link/localwages/13-1111.00?st=CA). The source template uses the SOC code and state. The middle half runs from P25 to P75. Exact means are unavailable in these extracts. Missing or top-coded metro observations are excluded. For ZIPs mapped to a metro, the state and principal city select an approximate wage area. Otherwise use the state or US value, labeled at the point of comparison. Coverage varies by occupation. The occupation is a proxy selected by job duties. RN estimates include different specialties. Regular wages can include incentives, and exclude overtime and premium pay.
 
-[Q3 2026 age groups](https://www.bls.gov/news.release/wkyeng.t03.htm) and [2025 educational attainment](https://www.bls.gov/emp/tables/unemployment-earnings-education.htm) report separate national weekly medians for full-time workers. Education applies to ages 25+ and excludes October 2025. These distributions are never combined into an individual offer recommendation. The home report divides a partial annualized rent and commute budget by gross annual wages. The occupation link excludes age, pay and education. Other tools include user-entered financial inputs in a URL fragment only when the visitor chooses to share.
+[Q3 2026 age groups](https://www.bls.gov/news.release/wkyeng.t03.htm) and [2025 educational attainment](https://www.bls.gov/emp/tables/unemployment-earnings-education.htm) report separate national weekly medians for full-time workers. Education applies to ages 25+ and excludes October 2025. These distributions are never combined into an individual offer recommendation. The home report divides a partial annualized rent and commute budget by gross annual wages. The occupation link excludes pay, local tax settings and education. Other tools include user-entered financial inputs in a URL fragment only when the visitor chooses to share.
 
 ## Additional measures
 
@@ -49,9 +62,36 @@ The extract includes 15 occupations and 602 distinct occupation and geography ro
 
 ## SQL portfolio
 
+Start with [registered nurse pay in San Diego](https://marcovenegas.com/sql/#nursing). The public [O*NET table](https://www.onetonline.org/link/localwages/29-1141.00?st=CA) reports annual May 2025 BLS wages. [The loader](analysis.py) reads saved observations, preserves their occupation codes and source URLs and builds a local SQLite database. [The SQL views](dist/sql/wages.sql) join the geographic rows to a single US row per occupation, compute gaps and flag lost or inconsistent observations. No web requests or user answers enter the SQL database.
+
+```sql
+SELECT name_en, region, median, us_median, gap_usd, source_url
+FROM wage_benchmarks
+WHERE soc = '29-1141' AND region = 'San Diego-Chula Vista-Carlsbad, CA';
+```
+
+| Local annual median | US annual median | Difference |
+| ---: | ---: | ---: |
+| $139,520 | $97,550 | +$41,970 |
+
+Run `python3 analysis.py` to verify all 18 worked examples and the wage audit. The extract includes 132 US, 1,034 state-level and 3,957 metro observations across 38 metro labels. The same occupation can appear in multiple markets. All 132 have national and California rows. San Diego has 128. Other states and cities have varying coverage. The US figure is repeated on O*NET state pages, so its citation uses California. The [SQL import](dist/sql/wages.sql) reads nested JSON using `json_each`. Of 5,135 input rows, 12 repeated identical observations from cross-state metro tables. Only identical observations are collapsed. A conflicting value for the same key stops the import. To run just this part without Python, open the SQLite command line from the project root and paste the following.
+
+```sql
+CREATE TEMP TABLE raw_wages(doc TEXT NOT NULL CHECK(json_valid(doc)));
+INSERT INTO raw_wages SELECT CAST(readfile('dist/pay/wages.json') AS TEXT);
+.read dist/sql/wages.sql
+SELECT * FROM wage_coverage;
+SELECT * FROM wage_exceptions;
+```
+
+The [profession and specialty menu](dist/pay/catalog.json) supports both languages. Related occupations can have different job duties. A specialty label never changes the underlying BLS figure.
+
+The homepage asks for a US ZIP and offers optional profession and specialty menus. Shared links omit education, local tax settings and personal pay.
+
+
 [Read the queries](dist/sql/portfolio.sql) · [Inspect the Python loader](analysis.py) · [See the loan audit](audit.sql)
 
-Run `python3 analysis.py` with Python 3, SQLite 3.30+ and Node.js 18+. The loader uses the standard library and the site's ZIP decoder to create an in-memory database. The examples run offline using the same public observations the calculators use. Each view answers a separate business question.
+Run `python3 analysis.py` with Python 3, SQLite 3.38+ with JSON support and Node.js 18+. The loader uses the standard library and the site's ZIP decoder to create an in-memory database. The examples run offline using the same public observations the calculators use. Each view answers a separate business question.
 
 | Question | Technique | Finding in this snapshot |
 | --- | --- | --- |
@@ -89,10 +129,10 @@ Compound growth multiplies all annual factors, takes the nth root and subtracts 
 | Measure in USD | Rent | Buy |
 | --- | ---: | ---: |
 | Starting cash allocated | 159,767.66 invested | 159,767.66 down and closing |
-| Monthly outlay in month one | 4,110.00 | 6,157.62 |
-| Balance at year seven | 385,882.19 invested | 303,455.03 after sale |
+| Monthly outlay in month one | 4,110.00 | 5,578.75 |
+| Balance at year seven | 326,736.70 invested | 303,455.03 after sale |
 
-Under these assumptions renting ends ahead by **$82,427.16**. The difference closes at **$4,873.91 per month** in starting rent including utilities, before renters insurance. Try changing the expected return to zero or shortening the stay. This is a sensitivity analysis. It does not predict investment or real estate performance.
+Under these assumptions renting ends ahead by **$23,281.67**. The difference closes at **$4,311.42 per month** in starting rent including utilities, before renters insurance. Try changing the expected return to zero or shortening the stay. This is a sensitivity analysis. It does not predict investment or real estate performance.
 
 ### ZIP resolution and fallback quality
 
@@ -116,12 +156,12 @@ The [data file](dist/housing/data.json) includes dated observations, definitions
 | Property tax | 1% | [California base](https://www.sdttc.com/content/ttc/en/tax-collection/secured-property-taxes.html) on purchase price, before additional levies. Outside California the proxy is the [2024 mean state effective rate](https://taxfoundation.org/wp-content/uploads/2026/05/TaxFoundation_FactsFigures26-5-28.pdf#page=48) for owner-occupied homes. Replace with parcel-specific amounts. |
 | Financing | 20% down, 7.21% | [Freddie Mac PMMS](https://www.freddiemac.com/pmms) national 30-year fixed average on December 24, 2026. Down payment and term are editable examples. |
 | Insurance and services | $125 owner, $20 renter, $200 owner utilities | Monthly examples only. Replace with actual bills. See [California insurance survey](https://www.insurance.ca.gov/01-consumers/105-type/9-compare-prem/) and [SDG&E electricity context, p. 15](https://www.publicadvocates.cpuc.ca.gov/-/media/cal-advocates-website/files/press-room/reports-and-analyses/261112-public-advocates-office-q3-2026-electric-rates-report.pdf#page=15). Exclude any expenses covered by dues. |
-| Other costs | 3% to buy, 5% to sell, 1% repairs per year, 0.5% PMI | Editable scenarios. [CFPB closing costs](https://www.consumerfinance.gov/owning-a-home/prepare/determine-your-down-payment/), [Fannie Mae maintenance](https://yourhome.fanniemae.com/own/how-build-your-maintenance-and-repair-budget), [PMI cancellation](https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/). Seller expenses, PMI and growth figures are hypothetical. |
+| Other costs | 3% to buy, 5% to sell, repairs excluded, 0.5% PMI | Editable scenarios. [CFPB closing costs](https://www.consumerfinance.gov/owning-a-home/prepare/determine-your-down-payment/), [Fannie Mae maintenance](https://yourhome.fanniemae.com/own/how-build-your-maintenance-and-repair-budget), [PMI cancellation](https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/). Seller expenses, PMI and growth figures are hypothetical. |
 
 ### Method
 
 1. Both paths receive the same starting cash and monthly budget. Renters invest the buyer's down payment and closing costs at the start. Whoever spends less invests the difference at month-end. The example uses an effective annual return of 4%, converted to a monthly factor using the twelfth root.
-2. The [model](dist/housing/model.js) applies fixed mortgage payments with a nominal annual rate divided by 12. Initial property tax and maintenance use the purchase price. Operating expenses and renters insurance rise 2% per year. Gross rent and home value each grow 3% per year. Repairs are treated as spent. The PMI scenario assumes successful cancellation when opening principal reaches 80% of the purchase price. Actual eligibility varies.
+2. The [model](dist/housing/model.js) applies fixed mortgage payments with a nominal annual rate divided by 12. Initial property tax uses the purchase price. Operating expenses and renters insurance rise 2% per year. Gross rent and home value each grow 3% per year. Maintenance and repairs are excluded, which favors buying. The PMI scenario assumes successful cancellation when opening principal reaches 80% of the purchase price. Actual eligibility varies.
 3. At each year-end, subtract remaining debt and selling expenses from the assumed sale price and add the owner's investments. Compare that sum to the renter's invested balance. Principal reduces the outstanding debt once. Both investments are valued before tax. Deposits, moving expenses, deductions, refinancing, liquidity constraints and unexpected repairs are outside the model.
 4. To solve for break-even rent, accumulate one extra dollar of starting rent, increased once a year with gross rent, at the same monthly investment factor. Subtract the signed owner advantage divided by this accumulated weight from the entered gross rent. The result holds even when the cheaper path changes. The CSV floors negative rent thresholds at zero. The [tests](test.js) rerun the model at the computed threshold and check equality across multiple holding periods and returns.
 
@@ -169,7 +209,7 @@ Annual rates are divided by 12. Payments are fixed and occur at month-end. The m
 
 ## Credit research
 
-**Auto loans.** For a $30,000 new-car loan over 60 months, using the average APR for the 601–660 band (9.71%) instead of 661–780 (6.15%) adds **$3,063.61** in modeled interest. The [Experian Q2 2026 table](https://www.experian.com/blogs/ask-experian/average-car-loan-interest-rates-by-credit-score/) uses VantageScore 4.0. The model uses APR as a proxy for a fixed loan rate. Holding principal and term constant isolates the rate difference. The observed groups can also differ in loan terms, underwriting and borrower mix. The result cannot predict the effect of changing one person's score.
+**Auto loans.** The default comparison now spans 300–500 and 781–850. For a $30,000 new auto loan over five years, 16.11% versus 4.41% changes total interest by $10,393.95. For a second example, a $30,000 new-car loan over 60 months, using the average APR for the 601–660 band (9.71%) instead of 661–780 (6.15%) adds **$3,063.61** in modeled interest. The [Experian Q2 2026 table](https://www.experian.com/blogs/ask-experian/average-car-loan-interest-rates-by-credit-score/) uses VantageScore 4.0. The model uses APR as a proxy for a fixed loan rate. Holding principal and term constant isolates the rate difference. The observed groups can also differ in loan terms, underwriting and borrower mix. The result cannot predict the effect of changing one person's score.
 
 **Credit cards.** For adults with family income under $25,000, **52% of cardholders** carried a balance at least once during the past year. The share was **24% of all adults** in the same income group. The [Federal Reserve 2025 SHED survey, Table 40](https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-credit.htm) reports that 46% of this group had cards. This explains the gap and illustrates why the population belongs in the metric label. Use published overall estimates, since averaging subgroup percentages would give every group the same weight.
 
@@ -194,7 +234,7 @@ Choose **Download Excel** in the research section or run `python3 verify.py --ex
 
 The [browser model](dist/model.js) calculates the payment using the annuity formula, then rolls the balance forward monthly. The [SQL check](audit.sql) uses a separate approach. It discounts a dollar at each payment date, sums those present values and divides the principal by the sum. A window function then compares interest to the lowest-cost offer.
 
-Run the following commands from the repository root with Node.js 18+, SQLite 3.30+ and Python 3 respectively. The site itself needs only a browser.
+Run the following commands from the repository root with Node.js 18+, SQLite 3.38+ with JSON support and Python 3 respectively. The site itself needs only a browser.
 
 ```sh
 node test.js
@@ -225,7 +265,7 @@ En [Salarios](https://marcovenegas.com/pay/?lang=es), la mediana y los percentil
 
 En [Bolsa](https://marcovenegas.com/stocks/?lang=es) puedes comparar el crecimiento de una inversión y la media anual de 92 series. En [Simula](https://marcovenegas.com/lab/?lang=es) puedes estimar cuánto te queda de un aumento después de impuestos y gastos. El mapa ofrece 156 ejemplos. Hay 7,257 referencias de renta por ZIP y 140 precios de venta locales. Para otras zonas se indica cuándo se usa el prefijo o el estado. Los [casos de SQL](dist/sql/portfolio.sql) muestran el cálculo de medianas por zona, los cambios de costo según la tarifa eléctrica y el rendimiento compuesto.
 
-En [Rentar o comprar](https://marcovenegas.com/housing/?lang=es), compara el gasto mensual y lo que te quedaría al vender. En el ejemplo de siete años para el código 92101, el punto de equilibrio es una renta inicial de **$4,873.91** con servicios, antes del seguro de inquilino. El cálculo combina una renta de dos recámaras con una mediana de venta de todo tipo de vivienda. Sustituye ambos datos por opciones comparables y agrega las cuotas, seguros y cargos reales. [Costos de traslado](https://marcovenegas.com/commute/?lang=es) permite separar ciudad y carretera y comparar los gastos de energía de tres vehículos.
+En [Rentar o comprar](https://marcovenegas.com/housing/?lang=es), compara el gasto mensual y lo que te quedaría al vender. En el ejemplo de siete años para el código 92101, el punto de equilibrio es una renta inicial de **$4,311.42** con servicios, antes del seguro de inquilino. El cálculo combina una renta de dos recámaras con una mediana de venta de todo tipo de vivienda. Sustituye ambos datos por opciones comparables y agrega las cuotas, seguros y cargos reales. [Costos de traslado](https://marcovenegas.com/commute/?lang=es) permite separar ciudad y carretera y comparar los gastos de energía de tres vehículos.
 
 El análisis compara dos tasas para un préstamo de $30,000 a 60 meses. Pasar de 7.54% a 11% aumenta el costo total en **$3,033.83**. La primera tasa es una referencia histórica de agosto de 2026 y la segunda es un supuesto. Para comparar el pago de contado con el crédito, el modelo conserva el mismo presupuesto mensual y distingue el costo de compra del saldo final de la inversión. Los rendimientos son hipotéticos.
 
