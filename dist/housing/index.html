@@ -601,6 +601,13 @@
       >This calculator needs JavaScript. Este cálculo requiere
       JavaScript.</noscript
     >
+    <section
+      class="mvBox"
+      id="choiceGuide"
+      aria-live="polite"
+      style="margin: 0 auto 18px; max-width: 1140px"
+      hidden
+    ></section>
     <a id="jump" href="#bill"></a>
     <main>
       <div id="inputs">
@@ -670,7 +677,7 @@
               <span id="scenario"></span><button id="editCosts"></button>
             </p>
             <div id="upfront" class="rule"></div>
-            <details open>
+            <details>
               <summary id="costTitle"></summary>
               <div id="list"></div>
               <p class="note" id="principal"></p>
@@ -839,14 +846,6 @@
             50000,
           ],
           ["extra", "Extra levies / mo", "Cargos locales al mes", 0, 0, 50000],
-          [
-            "upkeep",
-            "Repairs (% of price / yr)",
-            "Reparaciones (% anual)",
-            1,
-            0,
-            25,
-          ],
           ["pmi", "PMI (% of loan / yr)", "Seguro PMI (% anual)", 0.5, 0, 10],
         ],
         future: [
@@ -913,11 +912,11 @@
         document.title = $("title").textContent + " | Marco Venegas";
         put(
           "intro",
-          "What will you pay each month, and what could you keep if you move?",
-          "¿Cuánto pagarías al mes y con cuánto te quedarías al mudarte?",
+          "Compare two similar homes, one to rent and one to buy. Enter how long you’d stay to see which option could leave you with more money after a sale.",
+          "Compara dos viviendas similares, una en renta y otra en venta. Indica cuántos años vivirías ahí para ver con qué opción podrías quedarte con más dinero al vender.",
         );
         put("reset", "Reset", "Reiniciar");
-        put("market", "Your neighborhood", "Tu zona");
+        put("market", "Where would you live?", "¿Dónde vivirías?");
         put("zipLabel", "ZIP · 3 or 5 digits", "ZIP · 3 o 5 dígitos");
         put("pick", "Try another area", "Explora otra zona");
         const choices = [
@@ -987,8 +986,8 @@
         put("loan", "The cost of owning", "Costos de compra");
         put(
           "moreCosts",
-          "Insurance, utilities & maintenance",
-          "Seguros, servicios y mantenimiento",
+          "Insurance, utilities and extra charges",
+          "Seguros, servicios y cargos adicionales",
         );
         put(
           "moreFuture",
@@ -997,8 +996,8 @@
         );
         put(
           "hint",
-          "Sample costs in USD. Replace insurance and utilities with your monthly quotes or bills. Exclude utilities and repairs already paid by the HOA. Add local assessments such as Mello-Roos separately.",
-          "Ejemplos en USD. Sustituye los seguros y servicios con tus cotizaciones o recibos mensuales. Excluye servicios y reparaciones cubiertos por la HOA. Agrega cargos locales como Mello-Roos por separado.",
+          "Sample costs in USD. Replace insurance and utilities with your monthly quotes or bills. Exclude utilities covered by HOA dues. Repairs are excluded. Add local assessments such as Mello-Roos separately.",
+          "Ejemplos en USD. Sustituye los seguros y servicios con tus cotizaciones o recibos mensuales. Excluye los servicios que cubre la HOA. Se omiten reparaciones. Agrega cargos locales como Mello-Roos por separado.",
         );
         put(
           "returns",
@@ -1072,8 +1071,8 @@
           " · " +
           link(s.pmiEnd, t("PMI cancellation", "Cancelación del PMI")) +
           t(
-            " · Maintenance is treated as spending. The simplified PMI estimate uses the original loan until the starting balance for the month is at or below 80% of the purchase price. Actual cancellation rules vary.",
-            " · El mantenimiento se considera gasto. El PMI estimado se basa en el crédito inicial hasta que el saldo al inicio del mes sea igual o inferior al 80% del precio. Las reglas de cancelación varían.",
+            " · Maintenance and repairs are excluded, which favors buying. The simplified PMI estimate uses the original loan until the starting balance for the month is at or below 80% of the purchase price. Actual cancellation rules vary.",
+            " · Se excluyen el mantenimiento y las reparaciones, lo cual favorece la compra. El PMI estimado se basa en el crédito inicial hasta que el saldo al inicio del mes sea igual o inferior al 80% del precio. Las reglas de cancelación varían.",
           ) +
           "</li><li>" +
           t(
@@ -1388,6 +1387,7 @@
         }
         snapshot = null;
         const valid = !!state && !invalid.length;
+        $("choiceGuide").hidden = !valid;
         $("ok").hidden = $("forecast").hidden = !valid;
         $("bad").hidden = valid;
         $("houseCase").hidden = $("localGrowth").hidden = !valid;
@@ -1507,7 +1507,6 @@
               "Impuesto predial",
               "Cuota HOA",
               "Seguro de hogar",
-              "Fondo de reparaciones",
               "Seguro hipotecario PMI",
               "Servicios y cargos locales",
             ]
@@ -1516,7 +1515,6 @@
               "Property tax",
               "HOA dues",
               "Home insurance",
-              "Maintenance reserve",
               "Mortgage insurance (PMI)",
               "Utilities & local levies",
             ];
@@ -1585,26 +1583,109 @@
                 "Buying never leads at a year-end in this period.",
                 "Comprar no lleva ventaja al cierre de ningún año del período.",
               ));
-        $("compare").innerHTML =
-          e.breakEvenRent > 0
-            ? "<strong>" +
-              t("Break-even rent · ", "Renta de equilibrio · ") +
-              money(e.breakEvenRent) +
-              t("/mo", "/mes") +
-              "</strong>" +
-              t(
-                "At this starting rent including utilities, the two paths end with the same amount in year ",
-                "Con esta renta inicial con servicios, las dos opciones terminan con el mismo monto en el año ",
+        const delta = e.difference;
+        const netLabel = (diff) =>
+          Math.abs(diff) < 0.5
+            ? t("The two paths tie.", "Las dos opciones empatan.")
+            : (diff > 0
+                ? t("If you buy, you could have ", "Si compras, podrías tener ")
+                : t(
+                    "If you rent and invest, you could have ",
+                    "Si rentas e inviertes, podrías tener ",
+                  )) +
+              money(Math.abs(diff)) +
+              t(" more.", " más.");
+        const threshold = (end) =>
+          end.breakEvenRent > 0
+            ? t(
+                "If your starting monthly rent with utilities is below ",
+                "Si tu renta mensual inicial con servicios es menor de ",
               ) +
-              e.year +
+              "<b>" +
+              money(end.breakEvenRent) +
+              "</b>" +
               t(
-                ". Below it, renting leaves more. Above it, buying does.",
-                ". Por debajo, conviene rentar en este cálculo. Por encima, comprar.",
+                ", renting and investing comes out ahead in this example. Above that amount, buying leaves more.",
+                ", conviene rentar e invertir. Por encima de ese monto, conviene comprar.",
               )
             : t(
-                "At these assumptions, even $0 rent would not leave more than buying.",
-                "Con estos supuestos, ni una renta de $0 dejaría más que comprar.",
+                "Buying leads even at zero rent, or ties at the boundary.",
+                "Comprar lleva ventaja incluso con renta cero, o empata en el límite.",
               );
+        const period =
+          a.years + (a.years === 1 ? t(" year", " año") : t(" years", " años"));
+        const compareIndex = marketSeries
+          ? housing.indexCase(a, marketSeries)
+          : null;
+        const wasOpen = $("choiceGuide").querySelector("details")?.open;
+        $("choiceGuide").innerHTML =
+          '<div class="mvEyebrow">' +
+          t("Your plan · ", "Tu plan · ") +
+          period +
+          " · " +
+          t("Starting rent ", "Renta inicial ") +
+          money(a.rent) +
+          '</div><h2 style="margin:9px 0;color:#97eddd">' +
+          netLabel(delta) +
+          "</h2><p>" +
+          threshold(e) +
+          "</p><p>" +
+          t("The renter invests the ", "Quien renta invierte el enganche de ") +
+          money(r.down) +
+          t(" down payment plus ", " más ") +
+          money(r.start - r.down) +
+          t(
+            " in closing costs. Each month, whoever spends less invests the difference at ",
+            " de gastos de compra. Cada mes, quien gasta menos invierte la diferencia al ",
+          ) +
+          a.roi +
+          t(
+            "% a year. Repairs are excluded, which favors buying.",
+            "% anual. Se excluyen las reparaciones, lo que favorece la compra.",
+          ) +
+          "</p>" +
+          (compareIndex
+            ? '<details class="payMore"><summary>' +
+              t(
+                "What if investments matched the S&P 500?",
+                "¿Y si la inversión igualara al S&P 500?",
+              ) +
+              "</summary><p>" +
+              (2026 - a.years) +
+              "–2025 · " +
+              compareIndex.rate.toFixed(2) +
+              t(
+                "% a year with dividends reinvested. ",
+                "% anual con dividendos reinvertidos. ",
+              ) +
+              netLabel(compareIndex.end.difference) +
+              "</p><p>" +
+              threshold(compareIndex.end) +
+              "</p><p>" +
+              t("Renting", "Rentar") +
+              " · " +
+              money(compareIndex.end.rentFund) +
+              " &nbsp; / &nbsp; " +
+              t("Buying after sale", "Comprar y vender") +
+              " · " +
+              money(compareIndex.end.owner) +
+              "</p><small>" +
+              t(
+                "This repeats a past annualized return at a steady rate. Actual returns fluctuate. It is a scenario, not a forecast. ",
+                "Se repite un rendimiento anualizado histórico a una tasa constante. Los rendimientos fluctúan. Es un escenario hipotético. ",
+              ) +
+              link("https://www.slickcharts.com/sp500/returns", "S&P 500") +
+              "</small></details>"
+            : "") +
+          '<a class="mvchip" style="margin-top:12px" href="#inputs">' +
+          t(
+            "Change rent, price or years ↓",
+            "Cambiar renta, precio o plazo ↓",
+          ) +
+          "</a>";
+        if (wasOpen && compareIndex)
+          $("choiceGuide").querySelector("details").open = true;
+        $("compare").innerHTML = threshold(e);
         $("history").innerHTML =
           "<table><thead><tr>" +
           (es
@@ -1739,7 +1820,17 @@
             translate();
           }),
       );
+      let marketSeries;
       translate();
+      fetch("/stocks/returns.json")
+        .then((r) => r.json())
+        .then((d) => {
+          marketSeries = d.rows.find((row) => row[0] === "SP500")[3];
+          if (snapshot) render();
+        })
+        .catch(() => {
+          marketSeries = null;
+        });
       Promise.all([
         housing.load(),
         fetch("/commute/zips.json").then((r) => r.json()),
@@ -1795,6 +1886,7 @@
           translate();
         })
         .catch(() => {
+          $("choiceGuide").hidden = true;
           $("ok").hidden = $("forecast").hidden = true;
           $("bad").hidden = false;
           put(
