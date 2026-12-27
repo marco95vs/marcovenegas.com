@@ -622,7 +622,12 @@
     </style>
   </head>
   <body id="top">
-    <div class="wrap"><script src="/nav.js"></script></div>
+    <div class="wrap">
+      <link rel="stylesheet" href="/insights.css" />
+      <script src="/nav.js"></script>
+      <script src="/metrics.js"></script>
+      <script src="/insights.js"></script>
+    </div>
     <main class="wrap">
       <style>
         .welcome {
@@ -977,6 +982,113 @@
           }
         }
       </style>
+      <header class="mvBox" id="introBio">
+        <style>
+          #introBio {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px 22px;
+            margin-bottom: 0;
+          }
+          #introBio p {
+            margin: 5px 0;
+            max-width: 77ch;
+          }
+          #introBio .mvContact {
+            width: 249px;
+            max-width: 100%;
+            gap: 8px 12px;
+          }
+          #introBio a {
+            font-weight: 550;
+          }
+          #introBio .mvchip {
+            color: #a7eddc;
+          }
+          #introBio .mvchip:hover {
+            color: #10192b;
+          }
+          #brief {
+            grid-template-columns: minmax(0, 1fr) minmax(100px, 34%);
+            max-width: 465px;
+          }
+          .welcome #postal {
+            margin-top: 10px;
+          }
+          .welcome #postal button {
+            white-space: nowrap;
+          }
+          .welcome h1 {
+            font-size: clamp(42px, 4.2vw, 64px);
+          }
+          .welcome {
+            padding-top: 28px;
+          }
+          .welcome #salaryStatus {
+            color: #ffb69c;
+            font-size: 14px;
+          }
+          #payResult {
+            margin: 14px 0 20px;
+          }
+          #payResult .mvTiles {
+            margin: 8px 0;
+          }
+          @media (max-width: 760px) {
+            #introBio {
+              display: block;
+            }
+            #introBio .mvContact {
+              width: 100%;
+              margin-top: 10px;
+              align-items: center;
+            }
+            #introBio p {
+              font-size: 14px;
+            }
+            .welcome #brief {
+              grid-template-columns: 1fr 110px;
+            }
+            .welcome #postal button {
+              padding: 12px;
+            }
+            #introBio .mvchip {
+              font-size: 13px;
+            }
+          }
+        </style>
+        <div>
+          <div
+            class="mvEyebrow"
+            data-es="Marco Venegas · Analista sénior de negocios e inteligencia empresarial"
+          >
+            Marco Venegas · Senior Business &amp; BI Analyst
+          </div>
+          <p
+            data-es="Tengo diez años de experiencia en análisis de negocios, desde cumplimiento en Hyundai hasta planificación de personal en Aya Healthcare. Uso Excel, SQL y Power BI para explicar decisiones a directivos en inglés y español."
+          >
+            I bring ten years of business analysis experience, from compliance
+            at Hyundai to workforce planning at Aya Healthcare. I use Excel, SQL
+            and Power BI to explain decisions to executives in English and
+            Spanish.
+          </p>
+        </div>
+        <div class="mvContact">
+          <a href="/resume/" data-dest="/resume/" data-es="Currículum">Résumé</a
+          ><a href="https://www.linkedin.com/in/marcovenegas95">LinkedIn</a
+          ><a href="mailto:marco95vs@gmail.com" data-es="Correo">Email</a
+          ><a href="https://github.com/marco95vs/marcovenegas.com">GitHub</a
+          ><a
+            class="mvchip"
+            href="/housing/"
+            data-dest="/housing/"
+            data-es="Empieza aquí · Vivienda"
+            >Start here · Rent or buy</a
+          >
+        </div>
+      </header>
       <section class="welcome">
         <div>
           <div class="eyebrow" data-es="Bienvenido · Finanzas personales">
@@ -989,11 +1101,30 @@
             >
           </h1>
           <p
-            data-es="Explora cuánto cuesta vivir y trasladarte en tu zona. Usa un código de EE. UU. de 3 o 5 dígitos o elige un punto del mapa."
+            data-es="¿Cómo se compara tu sueldo con el costo de vivir aquí? Elige tu profesión e ingresa un ZIP de EE. UU. de 3 o 5 dígitos."
           >
-            See what housing and commuting could cost near you. Enter a 3- or
-            5-digit US ZIP or pick a point on the map.
+            How does pay compare with the cost of living here? Choose a
+            profession and enter a 3- or 5-digit US ZIP.
           </p>
+          <div class="mvFields" id="brief">
+            <label
+              ><span id="jobTitle">Profession</span
+              ><select id="job"></select></label
+            ><label
+              ><span id="ageTitle">Age (optional)</span
+              ><input
+                id="age"
+                type="number"
+                min="16"
+                max="100"
+                placeholder="16–100"
+                autocomplete="off"
+            /></label>
+          </div>
+          <p id="salaryStatus" role="alert"></p>
+          <label class="mvEyebrow" for="areaCode" data-es="ZIP de EE. UU."
+            >US ZIP</label
+          >
           <form id="postal" novalidate>
             <input
               id="areaCode"
@@ -1003,7 +1134,9 @@
               value="92101"
               aria-label="ZIP"
               aria-describedby="locationError"
-            /><button type="submit" data-es="Ver costos →">See costs →</button>
+            /><button type="submit" data-es="Ver resumen →">
+              See report →
+            </button>
           </form>
           <div class="exampleRow">
             <span data-es="Prueba un ZIP">Try an example ZIP</span
@@ -1071,6 +1204,7 @@
           >
         </div>
         <p id="summary"></p>
+        <section id="payResult" class="mvBox" aria-live="polite"></section>
         <div class="numbers" id="stats"></div>
         <details style="margin-top: 14px">
           <summary
@@ -1090,13 +1224,13 @@
           >
             For hiring teams · 60-second tour
           </div>
-          <h2>Marco Venegas</h2>
+          <h2 data-es="Por qué creé este sitio">Why I built this site</h2>
           <p
-            data-es="Busco un puesto sénior de análisis de negocios o inteligencia empresarial en fintech. Convierto datos operativos en informes para directivos en inglés y español."
+            data-es="Quería comparar decisiones cotidianas con el mismo presupuesto. Un pago mensual bajo puede ocultar años de intereses. Por eso muestro el costo total, las alternativas y los datos detrás de cada resultado."
           >
-            I’m targeting senior business and BI analyst roles in fintech. I
-            turn operational data into executive reporting in English and
-            Spanish.
+            I wanted to compare everyday decisions on the same budget. A low
+            monthly payment can hide years of interest. Each tool shows the
+            total cost, the alternatives and the data behind the result.
           </p>
           <div class="contact">
             <a data-dest="/resume/" href="/resume/" data-es="Currículum"
@@ -1107,8 +1241,8 @@
           </div>
         </div>
         <div>
-          <div class="eyebrow" data-es="Empieza aquí · Costos de traslado">
-            Start here · Car costs
+          <div class="eyebrow" data-es="Ejemplo · Costos de traslado">
+            Example · Car costs
           </div>
           <h2 data-es="¿A qué tarifa conviene un híbrido?">
             When does a hybrid beat an EV?
@@ -1506,6 +1640,7 @@
     <script src="/commute/model.js"></script>
     <script src="/housing/model.js"></script>
     <script src="/stocks/model.js"></script>
+    <script src="/pay/app.js"></script>
     <script src="/home.js"></script>
   </body>
 </html>
