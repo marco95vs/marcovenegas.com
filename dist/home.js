@@ -20,6 +20,8 @@
     home,
     pins,
     active = "92101",
+    sample = true,
+    submitted = false,
     facts = [],
     pointer = 0;
   const map = get("dotmap"),
@@ -104,8 +106,8 @@
     get("placePicker").value = title ? z : "";
     get("town").textContent = title ? pinName(title) : place.region + " · " + z;
     get("hover").textContent = t(
-      "Select a nearby city dot",
-      "Elige un punto cercano",
+      "Choose a dot to use its ZIP",
+      "Selecciona un punto para usar su código postal",
     );
     draw();
     const trip = Driving.estimate({
@@ -120,7 +122,14 @@
     const costs = trip.rows.map((r) => r.costs[2]),
       low = Math.min(...costs),
       best = costs.indexOf(low);
-    Pay.choose(z, h.rent + low);
+    Pay.choose(z, h.rent + low, sample, submitted);
+    submitted = false;
+    get("reportType").textContent = sample
+      ? t(
+          "Example · Business analyst in San Diego",
+          "Ejemplo · Analista de negocios en San Diego",
+        )
+      : t("Your comparison", "Tu comparación");
     const names = [
       t("Gas", "Gasolina"),
       t("Hybrid", "Híbrido"),
@@ -153,13 +162,30 @@
       "</small></a>";
     get("summary").textContent =
       t(
-        "Rent and commuting energy together come to about ",
+        "Rent plus fuel or charging comes to about ",
         "La renta y la energía para traslados suman unos ",
       ) +
       money(h.rent + low) +
+      t(" a month in this example. ", " al mes en este ejemplo. ") +
+      (h.rentTier === "State"
+        ? t(
+            "Local rent is missing, so we used the 2020–24 statewide median for homes of all sizes. ",
+            "Falta la renta local. Usamos la mediana estatal de 2020 a 2024 para viviendas de todos los tamaños. ",
+          )
+        : h.rentTier === "Prefix"
+          ? t(
+              "The rent estimate is based on two-bedroom homes in ZIPs starting with ",
+              "La renta se estima para dos recámaras en códigos que empiezan con ",
+            ) +
+            z.slice(0, 3) +
+            ". "
+          : t(
+              "Rent is the two-bedroom benchmark for this ZIP. ",
+              "La renta es la referencia de dos recámaras para este código postal. ",
+            )) +
       t(
-        " per month using the lowest energy estimate. This is a partial budget.",
-        " al mes con la opción de menor gasto de energía. Es un presupuesto parcial.",
+        "Driving assumes a 40-mile round trip, 250 days a year, in the car with the lowest energy cost of the three.",
+        "El traslado supone 40 millas de ida y vuelta, 250 días al año, en el auto que menos gasta en energía de los tres.",
       );
     get("stats").innerHTML = [
       card(
@@ -313,7 +339,7 @@
     get("locationError").textContent = valid
       ? ""
       : t(
-          "Use a listed 5-digit US ZIP or an unambiguous 3-digit prefix. Try 92101. Results still show ",
+          "Try a US ZIP like 92101. If three digits span more than one state, enter all five. Results still show ",
           "Ingresa los 5 dígitos de un ZIP de EE. UU. o un prefijo de 3 de un solo estado. Prueba 92101. Se muestran los datos de ",
         ) +
         active +
@@ -322,13 +348,12 @@
       get("areaCode").focus();
       return;
     }
+    if (focus && !Pay.validate()) return;
+    sample = false;
+    submitted = true;
     active = z;
     get("areaCode").value = z;
     render();
-    if (focus && !get("age").validity.valid) {
-      get("age").focus();
-      return;
-    }
     if (focus) {
       get("digest").focus({ preventScroll: true });
       get("digest").scrollIntoView({ block: "start" });
@@ -340,6 +365,7 @@
     load("/commute/data.json"),
     housing.load(),
     load("/stocks/returns.json"),
+    Pay.ready,
   ])
     .then(([g, z, c, h, m]) => {
       geo = g;
@@ -357,6 +383,13 @@
       map.onpointermove = (e) =>
         (get("hover").textContent = pinName(nearest(e)));
       map.onclick = (e) => choose(nearest(e)[0]);
+      get("reportButton").disabled = false;
+      get("change").onclick = () =>
+        get("areaCode").focus({ preventScroll: true });
+      get("areaCode").oninput = () => {
+        get("locationError").textContent = "";
+        get("areaCode").removeAttribute("aria-invalid");
+      };
       get("postal").onsubmit = (e) => {
         e.preventDefault();
         choose(get("areaCode").value.trim());
@@ -381,9 +414,10 @@
       });
       render();
       if (MV.saved.has("zip")) choose(MV.saved.get("zip"), false);
+      if (location.hash === "#tour") get("tour").open = true;
       MV.share("digest", () => ({
         zip: active,
-        job: get("job").value,
+        ...Pay.share(),
         rate: get("rate").value,
       }));
     })
