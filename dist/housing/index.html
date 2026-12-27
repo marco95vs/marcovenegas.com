@@ -586,7 +586,10 @@
     </style>
   </head>
   <body>
+    <link rel="stylesheet" href="/insights.css" />
     <script src="/nav.js"></script>
+    <script src="/metrics.js"></script>
+    <script src="/insights.js"></script>
     <header>
       <div>
         <h1 id="title">Rent or buy?</h1>
@@ -626,10 +629,11 @@
           <div id="sizes" class="note"></div>
           <div id="prices" class="fields"></div>
           <div class="note" id="provenance"></div>
+          <div class="note" id="localGrowth"></div>
           <label for="years" class="rule" id="horizon"
             ><span id="stay"></span><output for="years" id="length"></output
           ></label>
-          <input type="range" id="years" value="7" min="1" max="30" step="1" />
+          <input type="range" id="years" value="30" min="1" max="30" step="1" />
         </section>
         <section class="box">
           <h2 id="loan"></h2>
@@ -696,6 +700,7 @@
           </div>
         </section>
       </div>
+      <section class="mvBox" id="houseCase"></section>
       <section class="caseNotes">
         <div lang="en">
           <details>
@@ -759,6 +764,8 @@
     </details>
     <script src="/commute/model.js"></script>
     <script src="/housing/model.js"></script>
+    <script src="/housing/history.js"></script>
+    <script src="/housing/case.js"></script>
     <script>
       const $ = (id) => document.getElementById(id);
       let es = new URLSearchParams(location.search).get("lang") === "es",
@@ -898,7 +905,11 @@
       }
       function translate() {
         document.documentElement.lang = es ? "es" : "en";
-        put("title", "Rent or buy?", "¿Rentar o comprar?");
+        put(
+          "title",
+          "When does buying beat renting?",
+          "¿Cuándo conviene comprar en vez de rentar?",
+        );
         document.title = $("title").textContent + " | Marco Venegas";
         put(
           "intro",
@@ -1353,6 +1364,18 @@
         const z = $("zip").value,
           a = { years: $("years").valueAsNumber },
           invalid = [];
+        Insights.dollars([
+          "price",
+          "rent",
+          "insurance",
+          "renter",
+          "extra",
+          "utility",
+          "hoa",
+          "grossPay",
+          "monthlySave",
+          "setAside",
+        ]);
         sources(z);
         $("length").textContent =
           a.years + (a.years === 1 ? t(" year", " año") : t(" years", " años"));
@@ -1367,6 +1390,7 @@
         const valid = !!state && !invalid.length;
         $("ok").hidden = $("forecast").hidden = !valid;
         $("bad").hidden = valid;
+        $("houseCase").hidden = $("localGrowth").hidden = !valid;
         if (!valid) {
           const field = invalid[0];
           const msg = state
@@ -1378,7 +1402,9 @@
           $("bad").textContent =
             t("Check the highlighted field. ", "Revisa el campo marcado. ") +
             msg;
-          $("jump").href = state ? "#" + field[0] : "#zip";
+          $("jump").href = state
+            ? "#" + ($(field[0]).view?.id || field[0])
+            : "#zip";
           $("jump").textContent =
             t("Check ", "Revisa ") + (state ? field[1] : "ZIP");
           return;
@@ -1387,6 +1413,7 @@
           f = r.first,
           e = r.end;
         snapshot = { a, r, z };
+        caseStudy(a, r, z, state, data, render);
         MV.take(
           "lead",
           Math.abs(e.difference) < 0.5
@@ -1736,7 +1763,9 @@
           $("reset").onclick = () => {
             for (const [id, en, sp, v] of all) $(id).value = v;
             $("zip").value = "92101";
-            $("years").value = 7;
+            $("years").value = 30;
+            for (const name of ["grossPay", "monthlySave", "setAside"])
+              if ($(name)) $(name).value = $(name).defaultValue;
             $("rate").value = data.mortgage.percent;
             loadZip();
           };
@@ -1759,6 +1788,7 @@
                   zip: $("zip").value,
                   bedrooms: bedrooms ?? "custom",
                   ...snapshot.a,
+                  ...MV.collect(["grossPay", "monthlySave", "setAside"]),
                 }
               : null,
           );
