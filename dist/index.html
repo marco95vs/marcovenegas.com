@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Financial tools | Marco Venegas</title>
+    <title>Compare US pay and living costs</title>
     <meta
       name="description"
-      content="Housing, transport and money decisions. Explore in English or Spanish with Marco Venegas."
+      content="Explore pay, rent and commuting costs by US ZIP code. Try a job in English or Spanish."
     />
-    <meta property="og:title" content="Financial tools | Marco Venegas" />
+    <meta property="og:title" content="Compare US pay and living costs" />
     <meta property="og:type" content="website" />
     <meta
       property="og:description"
@@ -982,186 +982,307 @@
           }
         }
       </style>
-      <header class="mvBox" id="introBio">
-        <style>
-          #introBio {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 18px 22px;
-            margin-bottom: 0;
+      <style>
+        #top .welcome {
+          display: grid;
+          grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+          gap: clamp(22px, 5vw, 72px);
+          padding: clamp(30px, 4vw, 58px) 0 40px;
+          align-items: center;
+        }
+        #top .welcome h1 {
+          font:
+            500 clamp(50px, 5vw, 77px)/1.01 Arial,
+            sans-serif;
+          letter-spacing: -0.064em;
+          margin: 16px 0;
+        }
+        #top .welcome h1 em {
+          font-style: normal;
+          color: #93e2d7;
+        }
+        #top .welcome .introText {
+          max-width: 44ch;
+          margin: 12px 0 23px;
+          font:
+            17px/1.45 system-ui,
+            sans-serif;
+        }
+        #top #postal {
+          display: block;
+          padding: 0;
+          background: none;
+          border: 0;
+          margin: 0;
+          max-width: none;
+        }
+        #postal .formPair {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          align-items: start;
+          gap: 14px;
+          margin-bottom: 17px;
+        }
+        #postal label {
+          color: #e0edff;
+          font:
+            550 15px/1.45 system-ui,
+            Arial;
+          display: block;
+        }
+        #top #postal input {
+          display: block;
+          letter-spacing: 0;
+          border: 1px solid #435978;
+          font:
+            17px/1.3 system-ui,
+            Arial;
+          color: #fff;
+          border-radius: 12px;
+          width: 100%;
+          background: #0f1b30;
+          padding: 13px 14px;
+          box-sizing: border-box;
+          min-width: 0;
+          margin: 5px 0;
+        }
+        #top #postal input::placeholder {
+          color: #97aac7;
+          opacity: 1;
+        }
+        #top #postal input:focus {
+          outline: 2px solid #89dace;
+          outline-offset: 2px;
+        }
+        #top #postal input[aria-invalid="true"] {
+          border-color: #ffb686;
+        }
+        #top #postal small,
+        .welcome #postal .privacy,
+        #top #hover {
+          font:
+            13px/1.4 system-ui,
+            sans-serif;
+          color: #b8cae4;
+        }
+        #top #postal #reportButton {
+          display: block;
+          background: #95e5d5;
+          color: #081d24;
+          width: 100%;
+          min-height: 53px;
+          margin-top: 20px;
+          font:
+            650 16px system-ui,
+            sans-serif;
+          transition: background 0.2s;
+        }
+        #top #postal #reportButton:hover {
+          background: #b5f7e8;
+        }
+        #top #postal #reportButton:disabled {
+          opacity: 0.65;
+        }
+        #top #postal .privacy {
+          margin: 10px 0 0;
+          text-align: center;
+        }
+        #postal #locationError,
+        #postal #salaryStatus {
+          font: 15px/1.5 system-ui;
+          color: #ffbe95;
+          margin: 8px 0;
+        }
+        #postal p:empty {
+          display: none;
+        }
+        #mapFrame .exampleRow {
+          border-top: 1px solid #354762;
+          margin-top: 11px;
+          padding-top: 13px;
+        }
+        #mapFrame .exampleRow button {
+          color: #b4dfef;
+          background: #172943;
+          border: 1px solid #395675;
+          text-decoration: none;
+          padding: 8px 11px;
+          border-radius: 24px;
+        }
+        #mapFrame .exampleRow button:hover {
+          background: #2d4761;
+        }
+        #top #digest {
+          margin: 5px 0 0;
+          padding: 31px 0 0;
+          border-top: 1px solid #31405f;
+          scroll-margin-top: 5px;
+        }
+        #top #digest h2 {
+          font-size: clamp(25px, 3.2vw, 45px);
+          line-height: 1.12;
+        }
+        #top #digest .reportTop {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 12px;
+          justify-content: space-between;
+        }
+        #top #digest #payResult h2 {
+          font-size: clamp(23px, 2.5vw, 34px);
+          margin: 8px 0;
+        }
+        #top #digest #payResult .mvResult {
+          font-size: 18px;
+          max-width: 78ch;
+          color: #f0f6ff;
+        }
+        #top #digest #payResult p {
+          max-width: 85ch;
+          line-height: 1.52;
+          font-size: 16px;
+        }
+        #top .extras {
+          margin: 19px 0;
+          border: 1px solid #32435c;
+          border-radius: 16px;
+          padding: 17px;
+          background: #0e1829;
+        }
+        #top .extras > summary {
+          cursor: pointer;
+          color: #c5eaff;
+          font-size: 17px;
+          font-weight: 600;
+        }
+        #top .extras #tour {
+          display: block;
+          margin: 20px auto;
+          max-width: 730px;
+        }
+        @media (max-width: 880px) {
+          #top .welcome {
+            grid-template-columns: 1fr;
+            max-width: 670px;
+            margin: auto;
           }
-          #introBio p {
-            margin: 5px 0;
-            max-width: 77ch;
+          #top .getStarted {
+            width: 100%;
           }
-          #introBio .mvContact {
-            width: 249px;
+          #top .welcome h1 br {
+            display: none;
+          }
+          #top .welcome h1 em {
+            display: inline-block;
+          }
+          #top .welcome h1 {
+            font-size: clamp(40px, 7.8vw, 58px);
+          }
+          #top .welcome .introText {
             max-width: 100%;
-            gap: 8px 12px;
           }
-          #introBio a {
-            font-weight: 550;
+        }
+        @media (max-width: 520px) {
+          #top .welcome {
+            padding: 24px 0 18px;
           }
-          #introBio .mvchip {
-            color: #a7eddc;
+          #top .welcome .introText {
+            font-size: 16px;
+            margin-bottom: 18px;
           }
-          #introBio .mvchip:hover {
-            color: #10192b;
+          #top #postal small {
+            font-size: 12px;
           }
-          #brief {
-            grid-template-columns: minmax(0, 1fr) minmax(100px, 34%);
-            max-width: 465px;
+          #top .welcome h1 {
+            margin: 10px 0;
           }
-          .welcome #postal {
-            margin-top: 10px;
+          #top #mapFrame {
+            padding: 14px;
           }
-          .welcome #postal button {
-            white-space: nowrap;
+          #mapFrame .exampleRow {
+            gap: 5px;
           }
-          .welcome h1 {
-            font-size: clamp(42px, 4.2vw, 64px);
+          #mapFrame .exampleRow span {
+            width: 100%;
           }
-          .welcome {
-            padding-top: 28px;
+          #mapFrame .exampleRow button {
+            font-size: 13px;
           }
-          .welcome #salaryStatus {
-            color: #ffb69c;
+          #mapFrame select {
+            min-width: 0;
+            max-width: 53%;
+          }
+          #postal .formPair {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          #postal .formPair label span {
+            display: block;
+            min-height: 1.45em;
+          }
+          #postal label {
             font-size: 14px;
           }
-          #payResult {
-            margin: 14px 0 20px;
-          }
-          #payResult .mvTiles {
-            margin: 8px 0;
-          }
-          @media (max-width: 760px) {
-            #introBio {
-              display: block;
-            }
-            #introBio .mvContact {
-              width: 100%;
-              margin-top: 10px;
-              align-items: center;
-            }
-            #introBio p {
-              font-size: 14px;
-            }
-            .welcome #brief {
-              grid-template-columns: 1fr 110px;
-            }
-            .welcome #postal button {
-              padding: 12px;
-            }
-            #introBio .mvchip {
-              font-size: 13px;
-            }
-          }
-        </style>
-        <div>
-          <div
-            class="mvEyebrow"
-            data-es="Marco Venegas · Analista sénior de negocios e inteligencia empresarial"
-          >
-            Marco Venegas · Senior Business &amp; BI Analyst
-          </div>
-          <p
-            data-es="Tengo diez años de experiencia en análisis de negocios, desde cumplimiento en Hyundai hasta planificación de personal en Aya Healthcare. Uso Excel, SQL y Power BI para explicar decisiones a directivos en inglés y español."
-          >
-            I bring ten years of business analysis experience, from compliance
-            at Hyundai to workforce planning at Aya Healthcare. I use Excel, SQL
-            and Power BI to explain decisions to executives in English and
-            Spanish.
-          </p>
-        </div>
-        <div class="mvContact">
-          <a href="/resume/" data-dest="/resume/" data-es="Currículum">Résumé</a
-          ><a href="https://www.linkedin.com/in/marcovenegas95">LinkedIn</a
-          ><a href="mailto:marco95vs@gmail.com" data-es="Correo">Email</a
-          ><a href="https://github.com/marco95vs/marcovenegas.com">GitHub</a
-          ><a
-            class="mvchip"
-            href="/housing/"
-            data-dest="/housing/"
-            data-es="Empieza aquí · Vivienda"
-            >Start here · Rent or buy</a
-          >
-        </div>
-      </header>
-      <section class="welcome">
-        <div>
-          <div class="eyebrow" data-es="Bienvenido · Finanzas personales">
-            Welcome · Personal finance
+        }
+      </style>
+      <section class="welcome" id="welcome">
+        <div class="getStarted">
+          <div class="eyebrow" data-es="Sueldos y gastos en EE. UU.">
+            US pay &amp; living costs
           </div>
           <h1>
-            <span data-es="Tu dinero,">Your money,</span> <br /><em
-              data-es="según tu zona."
-              >in your ZIP.</em
+            <span data-es="¿Cuánto te rinde">How far does</span>&#32;<br /><em
+              data-es="tu sueldo?"
+              >your pay go?</em
             >
           </h1>
           <p
-            data-es="¿Cómo se compara tu sueldo con el costo de vivir aquí? Elige tu profesión e ingresa un ZIP de EE. UU. de 3 o 5 dígitos."
+            class="introText"
+            data-es="Compara lo que se paga en tu profesión con lo que gastarías en renta y transporte."
           >
-            How does pay compare with the cost of living here? Choose a
-            profession and enter a 3- or 5-digit US ZIP.
+            See what a job typically pays and how much rent and commuting could
+            take out of it.
           </p>
-          <div class="mvFields" id="brief">
-            <label
-              ><span id="jobTitle">Profession</span
-              ><select id="job"></select></label
-            ><label
-              ><span id="ageTitle">Age (optional)</span
-              ><input
-                id="age"
-                type="number"
-                min="16"
-                max="100"
-                placeholder="16–100"
-                autocomplete="off"
-            /></label>
-          </div>
-          <p id="salaryStatus" role="alert"></p>
-          <label class="mvEyebrow" for="areaCode" data-es="ZIP de EE. UU."
-            >US ZIP</label
-          >
           <form id="postal" novalidate>
-            <input
-              id="areaCode"
-              inputmode="numeric"
-              maxlength="5"
-              autocomplete="off"
-              value="92101"
-              aria-label="ZIP"
-              aria-describedby="locationError"
-            /><button type="submit" data-es="Ver resumen →">
-              See report →
+            <div class="formPair">
+              <label for="areaCode"
+                ><span data-es="Código postal">US ZIP code</span
+                ><input
+                  id="areaCode"
+                  autocomplete="postal-code"
+                  inputmode="numeric"
+                  placeholder="92101"
+                  maxlength="5"
+                  required
+                  aria-describedby="zipNote locationError"
+                /><small id="zipNote" data-es="5 dígitos o los primeros 3"
+                  >5 digits or the first 3</small
+                ></label
+              >
+            </div>
+            <div id="jobPicker" class="jobPicker"></div>
+            <p id="locationError" role="alert"></p>
+            <p id="salaryStatus" role="alert"></p>
+            <button
+              id="reportButton"
+              type="submit"
+              disabled
+              data-es="Ver mi comparación →"
+            >
+              Show my comparison →
             </button>
+            <p
+              class="privacy"
+              data-es="Sin cuenta. Tus resultados se quedan en este navegador."
+            >
+              No account needed. Your results stay in this browser.
+            </p>
           </form>
-          <div class="exampleRow">
-            <span data-es="Prueba un ZIP">Try an example ZIP</span
-            ><button data-zip="92101">92101</button
-            ><button data-zip="10001">10001</button
-            ><button data-zip="60601">60601</button>
-          </div>
-          <p id="locationError" role="alert"></p>
-          <a
-            href="#tour"
-            style="
-              display: inline-block;
-              font-size: 15px;
-              color: #b7e5ff;
-              text-decoration: underline;
-              text-underline-offset: 4px;
-            "
-            data-es="Para empleadores · Recorrido de 60 segundos ↓"
-            >For hiring teams · Take the 60-second tour ↓</a
-          >
         </div>
         <div id="mapFrame">
           <div class="mrow">
-            <label for="placePicker" data-es="Explora el mapa"
-              >Explore the map</label
+            <label for="placePicker" data-es="O elige una ciudad"
+              >Or pick a city</label
             ><select id="placePicker"></select>
           </div>
           <canvas
@@ -1178,6 +1299,12 @@
               Did you know?
             </button>
           </div>
+          <div class="exampleRow">
+            <span data-es="Prueba un ejemplo">Try an example</span
+            ><button data-zip="92101">San Diego</button
+            ><button data-zip="10001" data-es="Nueva York">New York</button
+            ><button data-zip="60601">Chicago</button>
+          </div>
         </div>
       </section>
       <dialog id="factbox" aria-labelledby="factTitle">
@@ -1192,17 +1319,17 @@
         </div>
       </dialog>
       <section id="digest" tabindex="-1">
-        <div class="mrow">
-          <h2 id="town" aria-live="polite"></h2>
-          <a
+        <div class="reportTop">
+          <span id="reportType" class="eyebrow"></span
+          ><a
             class="mvchip"
-            id="approach"
-            data-dest="/lab/"
-            href="/lab/"
-            data-es="Simula un aumento →"
-            >Test a raise →</a
+            href="#welcome"
+            id="change"
+            data-es="Cambiar datos ↑"
+            >Change answers ↑</a
           >
         </div>
+        <h2 id="town" aria-live="polite"></h2>
         <p id="summary"></p>
         <section id="payResult" class="mvBox" aria-live="polite"></section>
         <div class="numbers" id="stats"></div>
@@ -1216,30 +1343,10 @@
           <p id="sdat"></p>
         </details>
       </section>
-      <section id="tour">
-        <div>
-          <div
-            class="eyebrow"
-            data-es="Para empleadores · Recorrido de 60 segundos"
-          >
-            For hiring teams · 60-second tour
-          </div>
-          <h2 data-es="Por qué creé este sitio">Why I built this site</h2>
-          <p
-            data-es="Quería comparar decisiones cotidianas con el mismo presupuesto. Un pago mensual bajo puede ocultar años de intereses. Por eso muestro el costo total, las alternativas y los datos detrás de cada resultado."
-          >
-            I wanted to compare everyday decisions on the same budget. A low
-            monthly payment can hide years of interest. Each tool shows the
-            total cost, the alternatives and the data behind the result.
-          </p>
-          <div class="contact">
-            <a data-dest="/resume/" href="/resume/" data-es="Currículum"
-              >Résumé</a
-            ><a href="https://www.linkedin.com/in/marcovenegas95">LinkedIn</a
-            ><a href="https://github.com/marco95vs/marcovenegas.com">GitHub</a
-            ><a href="mailto:marco95vs@gmail.com" data-es="Correo">Email</a>
-          </div>
-        </div>
+      <details class="extras" id="tour">
+        <summary data-es="Ejemplo · ¿Cuánto cuesta manejar 40 millas al día?">
+          Example · What does a 40-mile round trip cost?
+        </summary>
         <div>
           <div class="eyebrow" data-es="Ejemplo · Costos de traslado">
             Example · Car costs
@@ -1264,14 +1371,12 @@
             >Explore the chart →</a
           >
           &nbsp;
-          <a
-            href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/sql/portfolio.sql"
-            data-es="Ver SQL"
-            >View SQL</a
-          >
+          <a href="/sql/" data-dest="/sql/" data-es="Ver SQL">View SQL</a>
         </div>
-      </section>
-      <h2 class="blocktitle" data-es="Elige una decisión">Pick a decision</h2>
+      </details>
+      <h2 class="blocktitle" data-es="¿Qué te gustaría comparar?">
+        What would you like to compare?
+      </h2>
       <div class="quick">
         <a href="/lab/" data-dest="/lab/"
           ><svg viewBox="0 0 32 32"><path d="M5 25V14M15 25V9M25 25V4" /></svg>
@@ -1305,7 +1410,7 @@
             />
           </svg>
           <div>
-            <strong data-es="Costo del viaje">Commute costs</strong>
+            <strong data-es="Costo del traslado">Commuting costs</strong>
             <p data-es="Gasolina, híbrido o eléctrico por código postal.">
               Gas, hybrid or electric by ZIP code.
             </p>
@@ -1357,194 +1462,157 @@
             </p>
           </div></a
         >
-        <a
-          href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/sql/portfolio.sql"
+        <a href="/sql/" data-dest="/sql/"
           ><svg viewBox="0 0 32 32" aria-hidden="true">
             <ellipse cx="16" cy="7" rx="12" ry="4" />
             <path d="M4 7v18c0 5 24 5 24 0V7M4 16c0 5 24 5 24 0" />
           </svg>
           <div>
-            <strong data-es="Casos prácticos de SQL ↗"
-              >SQL case studies ↗</strong
+            <strong data-es="Consultas SQL y fuentes"
+              >SQL examples &amp; sources</strong
             >
             <p
-              data-es="Explora cómo se analizan vivienda, transporte e inversiones en GitHub."
+              data-es="Consulta el código y verifica los resultados con datos públicos."
             >
-              Explore the queries behind housing, driving costs and returns on
-              GitHub.
+              See the queries and check the results against public data.
             </p>
           </div></a
         >
       </div>
-      <section class="split" id="study">
-        <div class="story">
-          <div class="eyebrow" data-es="Caso práctico · Finanzas">
-            Case study · Consumer finance
-          </div>
-          <h2 data-es="¿Cuánto cuesta una tasa más alta?">
-            What does a higher rate really cost?
-          </h2>
-          <p id="finding">
-            On a $30,000 loan over 60 months, moving from 7.54% to 11% adds
-            $50.56 to the monthly payment. Over five years, that adds up to
-            $3,033.83 in extra interest.
-          </p>
-          <p>
-            <span data-es="La referencia del 7.54% proviene de "
-              >The 7.54% benchmark comes from </span
-            ><a
-              href="https://fred.stlouisfed.org/series/RIFLPBCIANM60NM"
-              rel="noopener noreferrer"
-              target="_blank"
-              >FRED</a
-            ><span
-              data-es=" y corresponde a créditos para autos nuevos a 60 meses en bancos comerciales de EE. UU. en agosto de 2026. La segunda tasa es hipotética. Se excluyen impuestos y comisiones."
-            >
-              for 60-month new-car loans at U.S. commercial banks in August
-              2026. The second rate is hypothetical. Taxes and fees are
-              excluded.</span
-            >
-          </p>
-          <a class="cta" id="tool" href="/loans/" data-es="Abrir el comparador"
-            >Open loan comparison</a
-          >
-        </div>
-        <figure>
-          <figcaption id="caption">
-            Additional interest over 60 months
-          </figcaption>
-          <output for="rate" id="cost" aria-labelledby="caption"
-            >$3,033.83</output
-          >
-          <div class="bar">
-            <span data-es="Referencia · 7.54%">Benchmark · 7.54%</span
-            ><b id="base"></b>
-          </div>
-          <div class="meter"><i id="fixed"></i></div>
-          <div class="bar"><span id="hypo"></span><b id="total"></b></div>
-          <div class="meter"><i id="other"></i></div>
-          <div class="control">
-            <div class="bar">
-              <label for="rate" data-es="Ajusta la tasa anual"
-                >Adjust the annual rate</label
-              ><b id="pct">11.00%</b>
+      <details class="extras">
+        <summary
+          data-es="Ejemplo · ¿Cuánto más pagarías con una tasa más alta?"
+        >
+          Example · What would a higher interest rate cost?
+        </summary>
+        <section class="split" id="study">
+          <div class="story">
+            <div class="eyebrow" data-es="Caso práctico · Finanzas">
+              Case study · Consumer finance
             </div>
-            <input
-              type="range"
-              min="0"
-              max="20"
-              step="0.01"
-              id="rate"
-              value="11"
-            />
-            <div class="scale"><span>0%</span><span>20%</span></div>
-          </div>
-        </figure>
-      </section>
-      <section class="split" id="credit">
-        <div class="story">
-          <div class="eyebrow" data-es="Estudio · Crédito en EE. UU.">
-            Research · U.S. credit
-          </div>
-          <h2 data-es="El costo del crédito">The cost of credit</h2>
-          <p
-            data-es="Explora cómo varían los pagos según el rango de puntaje y por qué importa a quién se incluye en una encuesta de deuda. Descarga el modelo y revisa las fórmulas en Excel."
-          >
-            Compare payments across score bands and see how the choice of survey
-            population changes the story about card debt. Open the workbook to
-            inspect the formulas.
-          </p>
-        </div>
-        <div class="studies">
-          <a id="scores" href="/research/"
-            ><small>APR</small
-            ><span
-              ><span data-es="Crédito automotriz por puntaje"
-                >Auto loans by credit score</span
-              ><small data-es="Experian · Segundo trimestre de 2026"
-                >Experian · Q2 2026</small
-              ></span
-            ><i aria-hidden="true"></i
-          ></a>
-          <a id="cards" href="/research/#cards"
-            ><small>FED</small
-            ><span
-              ><span data-es="Uso de tarjetas por edad e ingreso"
-                >Card use by age and income</span
-              ><small data-es="Reserva Federal · Encuesta SHED 2025"
-                >Federal Reserve · 2025 SHED survey</small
-              ></span
-            ><i aria-hidden="true"></i
-          ></a>
-          <a id="files" href="/research/#files"
-            ><small>XLS</small
-            ><span
-              ><span data-es="Modelo de Excel y datos"
-                >Excel model and data</span
-              ><small data-es="Ocho hojas · SQL · GitHub"
-                >Eight worksheets · SQL · GitHub</small
-              ></span
-            ><i aria-hidden="true"></i
-          ></a>
-        </div>
-      </section>
-      <section class="caseNotes">
-        <div lang="en">
-          <details>
-            <summary>Behind the analysis</summary>
-            <p>
-              <b>What surprised me</b> · The sample ZIPs in San Diego’s 921 area
-              show a $490 median monthly step from one bedroom to two. Chicago’s
-              606 sample shows $255.
+            <h2 data-es="¿Cuánto cuesta una tasa más alta?">
+              What does a higher rate really cost?
+            </h2>
+            <p id="finding">
+              On a $30,000 loan over 60 months, moving from 7.54% to 11% adds
+              $50.56 to the monthly payment. Over five years, that adds up to
+              $3,033.83 in extra interest.
             </p>
             <p>
-              <b>What I got wrong</b> · A three-digit lookup can cross a state
-              line. Four prefixes did. The calculator asks for five digits there
-              so it can choose the right state.
+              <span data-es="La referencia del 7.54% proviene de "
+                >The 7.54% benchmark comes from </span
+              ><a
+                href="https://fred.stlouisfed.org/series/RIFLPBCIANM60NM"
+                rel="noopener noreferrer"
+                target="_blank"
+                >FRED</a
+              ><span
+                data-es=" y corresponde a créditos para autos nuevos a 60 meses en bancos comerciales de EE. UU. en agosto de 2026. La segunda tasa es hipotética. Se excluyen impuestos y comisiones."
+              >
+                for 60-month new-car loans at U.S. commercial banks in August
+                2026. The second rate is hypothetical. Taxes and fees are
+                excluded.</span
+              >
             </p>
-          </details>
-          <small
-            >Data updated Dec 26, 2026 ·
-            <a href="https://github.com/marco95vs/marcovenegas.com#readme"
-              >Sources and assumptions</a
-            >
-            ·
             <a
-              href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/sql/decision_cases.sql"
-              >decision_cases.sql</a
-            ></small
-          >
-        </div>
-        <div lang="es">
-          <details>
-            <summary>Detrás del análisis</summary>
-            <p>
-              <b>Lo que me sorprendió</b> · En la muestra de la zona 921 de San
-              Diego, la mediana del aumento mensual al pasar de una a dos
-              recámaras es de $490. En la zona 606 de Chicago es de $255.
-            </p>
-            <p>
-              <b>Lo que corregí</b> · Cuatro prefijos abarcan más de un estado.
-              En esos casos la herramienta pide los cinco dígitos para
-              identificar el estado.
-            </p>
-          </details>
-          <small
-            >Datos actualizados el 26 dic 2026 ·
-            <a href="https://github.com/marco95vs/marcovenegas.com#readme"
-              >Fuentes y supuestos</a
+              class="cta"
+              id="tool"
+              href="/loans/"
+              data-es="Abrir el comparador"
+              >Open loan comparison</a
             >
-            ·
-            <a
-              href="https://github.com/marco95vs/marcovenegas.com/blob/main/dist/sql/decision_cases.sql"
-              >decision_cases.sql</a
-            ></small
-          >
-        </div>
-      </section>
+          </div>
+          <figure>
+            <figcaption id="caption">
+              Additional interest over 60 months
+            </figcaption>
+            <output for="rate" id="cost" aria-labelledby="caption"
+              >$3,033.83</output
+            >
+            <div class="bar">
+              <span data-es="Referencia · 7.54%">Benchmark · 7.54%</span
+              ><b id="base"></b>
+            </div>
+            <div class="meter"><i id="fixed"></i></div>
+            <div class="bar"><span id="hypo"></span><b id="total"></b></div>
+            <div class="meter"><i id="other"></i></div>
+            <div class="control">
+              <div class="bar">
+                <label for="rate" data-es="Ajusta la tasa anual"
+                  >Adjust the annual rate</label
+                ><b id="pct">11.00%</b>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="20"
+                step="0.01"
+                id="rate"
+                value="11"
+              />
+              <div class="scale"><span>0%</span><span>20%</span></div>
+            </div>
+          </figure>
+        </section>
+      </details>
+      <details class="extras">
+        <summary
+          data-es="Explora las tasas por puntaje y descarga el archivo de Excel"
+        >
+          Explore credit scores and download the Excel workbook
+        </summary>
+        <section class="split" id="credit">
+          <div class="story">
+            <div class="eyebrow" data-es="Estudio · Crédito en EE. UU.">
+              Research · U.S. credit
+            </div>
+            <h2 data-es="El costo del crédito">The cost of credit</h2>
+            <p
+              data-es="Explora cómo varían los pagos según el rango de puntaje y por qué importa a quién se incluye en una encuesta de deuda. Descarga el modelo y revisa las fórmulas en Excel."
+            >
+              Compare payments across score bands and see how the choice of
+              survey population changes the story about card debt. Open the
+              workbook to inspect the formulas.
+            </p>
+          </div>
+          <div class="studies">
+            <a id="scores" href="/research/"
+              ><small>APR</small
+              ><span
+                ><span data-es="Crédito automotriz por puntaje"
+                  >Auto loans by credit score</span
+                ><small data-es="Experian · Segundo trimestre de 2026"
+                  >Experian · Q2 2026</small
+                ></span
+              ><i aria-hidden="true"></i
+            ></a>
+            <a id="cards" href="/research/#cards"
+              ><small>FED</small
+              ><span
+                ><span data-es="Uso de tarjetas por edad e ingreso"
+                  >Card use by age and income</span
+                ><small data-es="Reserva Federal · Encuesta SHED 2025"
+                  >Federal Reserve · 2025 SHED survey</small
+                ></span
+              ><i aria-hidden="true"></i
+            ></a>
+            <a id="files" href="/research/#files"
+              ><small>XLS</small
+              ><span
+                ><span data-es="Modelo de Excel y datos"
+                  >Excel model and data</span
+                ><small data-es="Ocho hojas · SQL · GitHub"
+                  >Eight worksheets · SQL · GitHub</small
+                ></span
+              ><i aria-hidden="true"></i
+            ></a>
+          </div>
+        </section>
+      </details>
     </main>
     <footer class="wrap">
-      <span>© Marco Venegas</span
+      <a href="/profile/" data-dest="/profile/" data-es="Sobre este proyecto"
+        >About this project</a
       ><a class="textlink" href="#top" data-es="Volver arriba">Back to top</a>
     </footer>
     <script src="/model.js"></script>
@@ -1619,8 +1687,7 @@
             (key === "scores" ? "" : "#" + key);
         document.documentElement.lang = es ? "es" : "en";
         document.title =
-          "Marco Venegas | " +
-          (es ? "Finanzas personales" : "Personal finance");
+          "Money tools | " + (es ? "Finanzas personales" : "Personal finance");
         for (const [node, english] of entries)
           node.textContent = es ? node.dataset.es : english;
         for (const b of document.querySelectorAll("#mvbar button"))
@@ -1634,12 +1701,16 @@
         b.onclick = () => setLanguage(b.lang === "es");
       MV.restore(["rate"]);
       el("rate").oninput = refresh;
+      if (["#study", "#credit"].includes(location.hash))
+        document.querySelector(location.hash).closest("details").open = true;
       MV.share("study", () => ({ rate: el("rate").value }));
       setLanguage(new URLSearchParams(location.search).get("lang") === "es");
     </script>
     <script src="/commute/model.js"></script>
     <script src="/housing/model.js"></script>
     <script src="/stocks/model.js"></script>
+    <script src="/pay/taxes.js"></script>
+    <script src="/pay/takehome.js"></script>
     <script src="/pay/app.js"></script>
     <script src="/home.js"></script>
   </body>
