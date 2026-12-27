@@ -1,308 +1,469 @@
 const Pay = (() => {
-  const { el, t, usd, pct, tiles, table, link } = Insights;
+  const { el, t, usd, pct, table, link } = Insights;
   const full = !!el("payTitle"),
-    zipId = full ? "zip" : "areaCode";
+    es = () => document.documentElement.lang === "es";
   let data,
     idx,
     power,
     active = "92101",
-    budget = null;
-  const es = () => document.documentElement.lang === "es";
+    budget = null,
+    choice = "",
+    catalog,
+    taxes,
+    shown = null;
   const degrees = [
-    ["No diploma", "Sin diploma"],
+    ["No high school diploma", "Sin preparatoria"],
     ["High school", "Preparatoria"],
     ["Some college", "Universidad incompleta"],
-    ["Associate", "Título asociado"],
-    ["Bachelor’s", "Licenciatura"],
-    ["Master’s", "Maestría"],
-    ["Professional", "Título profesional"],
+    ["Associate degree", "Título asociado"],
+    ["Bachelor’s degree", "Licenciatura"],
+    ["Master’s degree", "Maestría"],
+    ["Professional degree", "Título profesional"],
     ["Doctorate", "Doctorado"],
   ];
+  const picker = el("jobPicker");
+  picker.innerHTML =
+    '<label><span id="profLabel"></span><select id="profession" disabled></select></label><label><span id="specLabel"></span><select id="specialty" disabled></select></label><small id="jobHelp"></small><input id="job" type="hidden">';
+  const prof = el("profession"),
+    spec = el("specialty");
+  function validate() {
+    return !!catalog;
+  }
+  function loadSpecialty(index = 0) {
+    const family = catalog[prof.value],
+      opts = family?.options || [];
+    spec.replaceChildren(
+      ...opts.map(
+        (a, i) =>
+          new Option(
+            opts.length === 1
+              ? t("All specialties", "Todas las especialidades")
+              : a[1 + Number(es())],
+            String(i),
+          ),
+      ),
+    );
+    spec.disabled = opts.length <= 1;
+    if (!opts.length)
+      spec.add(
+        new Option(
+          t("Choose a profession first", "Elige primero una profesión"),
+          "",
+        ),
+      );
+    else spec.selectedIndex = opts[index] ? +index : 0;
+    choice = opts[spec.selectedIndex]?.[0] || "";
+    el("job").value = choice;
+    el("jobHelp").textContent = !family
+      ? t(
+          "Skip both for living costs only.",
+          "Omite ambos para ver solo los gastos.",
+        )
+      : opts.length === 1
+        ? t(
+            "One wage group is available for this profession.",
+            "Hay un grupo salarial para esta profesión.",
+          )
+        : t(
+            "Choose the closest match. Some specialties share a wage range.",
+            "Elige la opción más cercana. Algunas especialidades comparten un rango salarial.",
+          );
+  }
+  function selection() {
+    return { job: choice, profession: prof.value, specialty: spec.value };
+  }
+  prof.onchange = () => {
+    loadSpecialty();
+    if (full) render();
+  };
+  spec.onchange = () => {
+    choice = catalog[prof.value].options[spec.selectedIndex][0];
+    el("job").value = choice;
+    if (full) render();
+  };
   function labels() {
-    const job = el("job"),
-      old = job.value || "13-1111";
-    job.replaceChildren();
-    Object.entries(data.jobs)
-      .sort((a, b) => a[1].names[+es()].localeCompare(b[1].names[+es()]))
-      .forEach(([k, j]) => job.add(new Option(j.names[+es()], k)));
-    job.value = old;
-    el("jobTitle").textContent = t("Profession", "Profesión");
-    el("ageTitle").textContent = t("Age (optional)", "Edad (opcional)");
+    const prior = prof.value,
+      idx = spec.value;
+    el("profLabel").textContent = t("Profession", "Profesión");
+    el("specLabel").textContent = t("Specialty", "Especialidad");
+    const rows = Object.entries(catalog)
+      .map(([k, v]) => [k, v.names[+es()]])
+      .sort((a, b) => a[1].localeCompare(b[1], es() ? "es" : "en"));
+    prof.replaceChildren(...rows.map(([k, v]) => new Option(v, k)));
+    if (!full)
+      prof.add(
+        new Option(
+          t("Choose a profession (optional)", "Elige tu profesión (opcional)"),
+          "",
+        ),
+        0,
+      );
+    prof.value = prior || (full ? "analyst" : "");
+    prof.disabled = false;
+    loadSpecialty(idx);
     if (!full) return;
     const degree = el("degree"),
-      before = degree.value || "4";
-    degree.replaceChildren();
-    degrees.forEach((d, i) => degree.add(new Option(d[+es()], i)));
+      before = degree.value || "";
+    degree.replaceChildren(
+      new Option(t("Skip this comparison", "Omitir esta comparación"), ""),
+    );
+    degrees.forEach((v, i) => degree.add(new Option(v[+es()], String(i))));
     degree.value = before;
     for (const [key, en, sp] of [
-      ["payTitle", "How does your pay compare?", "¿Cómo se compara tu sueldo?"],
+      [
+        "payTitle",
+        "What does this job usually pay?",
+        "¿Cuánto se gana en este trabajo?",
+      ],
       [
         "payIntro",
-        "Choose the closest job duties. Compare annual wages with the middle half of workers in the selected market.",
-        "Elige la ocupación con funciones más parecidas. Compara el salario anual con el 50 % central del mercado.",
+        "Pick the job closest to what you do. Add your annual pay before taxes to see how you compare.",
+        "Elige la ocupación que más se parezca a la tuya. Agrega tu sueldo anual antes de impuestos para compararlo.",
       ],
-      ["payInputs", "Your comparison", "Tu comparación"],
-      ["zipTitle", "US ZIP · 3 or 5 digits", "ZIP de EE. UU. · 3 o 5 dígitos"],
+      ["payInputs", "Your job and location", "Tu trabajo y ubicación"],
+      [
+        "zipTitle",
+        "US ZIP code · 3 or 5 digits",
+        "Código postal de EE. UU. · 3 o 5 dígitos",
+      ],
       [
         "salaryTitle",
-        "Annual pay · USD (example)",
-        "Sueldo anual · USD (ejemplo)",
+        "Annual pay before taxes ($, optional)",
+        "Sueldo anual antes de impuestos ($, opcional)",
       ],
-      ["degreeTitle", "Education", "Escolaridad"],
+
+      ["degreeTitle", "Education (optional)", "Escolaridad (opcional)"],
       [
         "privacy",
-        "Age, pay and education stay on this page and are excluded from the link.",
-        "Edad, sueldo y escolaridad quedan fuera del enlace.",
+        "Shared links include just your ZIP, profession and specialty.",
+        "Solo se comparten el código postal, la profesión y la especialidad.",
       ],
-      ["printPay", "Print report / PDF", "Imprimir informe / PDF"],
+      ["printPay", "Print or save as PDF", "Imprimir o guardar en PDF"],
     ])
       el(key).textContent = t(en, sp);
-    document.title = el("payTitle").textContent + " | Marco Venegas";
+    document.title = el("payTitle").textContent;
   }
   function render() {
     if (!data) return;
-    const z = full ? el(zipId).value.trim() : active,
-      place = Driving.prices(z, idx, power),
-      code = el("job").value,
-      j = data.jobs[code];
+    const z = full ? el("zip").value.trim() : active,
+      place = Driving.prices(z, idx, power);
+    const pick = full
+      ? selection()
+      : shown || { job: "13-1111", profession: "analyst", specialty: "0" };
+    const code = pick.job,
+      specialty = catalog[pick.profession]?.options[pick.specialty];
     const out = el("payResult"),
       status = el("salaryStatus");
-    const ok =
-      place &&
-      j &&
-      el("age").validity.valid &&
-      (!full || el("salary").validity.valid);
-    out.hidden = !ok;
-    status.textContent = ok
-      ? ""
-      : !place
+    const valid =
+      place && (!full || (el("salary").validity.valid && data.jobs[code]));
+    out.hidden = !valid;
+    if (full) {
+      el("printPay").disabled = !valid;
+      el("zip").setAttribute("aria-invalid", String(!place));
+    }
+    status.textContent = !place
+      ? t(
+          "Enter a valid US ZIP, like 92101.",
+          "Escribe un código postal válido de EE. UU., como 92101.",
+        )
+      : full && !el("salary").validity.valid
         ? t(
-            "Use a listed US ZIP or a single-state prefix. Try 92101.",
-            "Usa un ZIP de EE. UU. o un prefijo de un solo estado. Prueba 92101.",
+            "Enter annual pay between $0 and $10,000,000.",
+            "Escribe un sueldo anual entre $0 y $10,000,000.",
           )
-        : !el("age").validity.valid
-          ? t(
-              "Use a whole age from 16 to 100, or leave it blank.",
-              "Usa una edad entera de 16 a 100 o deja el campo vacío.",
-            )
-          : t(
-              "Enter a salary of $0 to $10,000,000.",
-              "Ingresa un salario de $0 a $10,000,000.",
-            );
-    if (!ok) return;
-    const w = Metrics.wages(j, place),
+        : "";
+    if (!valid) return;
+    const lang = es() ? "?lang=es" : "";
+    const route =
+      "&job=" +
+      code +
+      "&profession=" +
+      pick.profession +
+      "&specialty=" +
+      pick.specialty;
+    const start = "/pay/" + lang + "#s?zip=" + z;
+    if (!code) {
+      const linkToPay = document.querySelector('.mvpaths a[href^="/pay/"]');
+      if (linkToPay) linkToPay.href = start;
+      out.innerHTML =
+        '<a href="#welcome" class="mvchip">' +
+        t(
+          "Add a job to compare pay",
+          "Agrega tu ocupación para comparar sueldos",
+        ) +
+        "</a>";
+      return;
+    }
+    const j = data.jobs[code],
+      w = Metrics.wages(j, place),
       [p10, p25, mid, p75, p90] = w.values,
       level =
-        w.level === "US" ? t("US fallback", "Referencia nacional") : w.level;
-    const age = el("age").valueAsNumber,
-      cohort = data.age.filter(([v]) => v <= age).at(-1);
-    const ageText = cohort
-      ? t("US weekly median, ages ", "Mediana semanal de EE. UU., edades ") +
-        cohort[0] +
-        (cohort[0] === 65
-          ? "+"
-          : "–" + (data.age[data.age.indexOf(cohort) + 1][0] - 1)) +
-        " · " +
-        usd(cohort[1]) +
-        " (2026 Q3)"
-      : "";
-    const related =
-      "/pay/" + (es() ? "?lang=es" : "") + "#s?zip=" + z + "&job=" + code;
+        w.level === "US"
+          ? t(
+              "US wages · local figures unavailable",
+              "EE. UU. · sin cifras locales",
+            )
+          : w.values === w.state
+            ? w.level + t(" · statewide", " · todo el estado")
+            : w.level + t(" · metro area", " · zona metropolitana");
     const source = data.source
       .replace("{soc}", code)
       .replace("{state}", w.state ? place.state : "CA");
+    const pay =
+      full && el("salary").value !== "" ? el("salary").valueAsNumber : null;
     let html =
       '<div class="mvEyebrow">' +
       level +
       " · " +
       t("May 2025", "Mayo de 2025") +
       "</div><h2>" +
-      j.names[+es()] +
+      (specialty &&
+      specialty[1] !== j.names[0] &&
+      !["analyst", "nurse"].includes(pick.profession)
+        ? catalog[pick.profession].names[+es()] + " · "
+        : "") +
+      (specialty?.[1 + Number(es())] || j.names[+es()]) +
       "</h2>";
-    if (full && el("salary").value !== "") {
-      const pay = el("salary").valueAsNumber,
-        gap = pay - mid;
+    if (specialty && specialty[1] !== j.names[0]) {
+      html +=
+        "<p class=benchmark>" +
+        t("Pay benchmark · ", "Referencia salarial · ") +
+        "<b>" +
+        j.names[+es()] +
+        "</b>. " +
+        t(
+          "BLS reports this broader group. There’s no separate estimate here for this specialty.",
+          "El BLS publica este grupo más amplio. Aquí no hay una estimación exclusiva para la especialidad.",
+        ) +
+        "</p>";
+    }
+    if (pay !== null) {
+      const gap = pay - mid;
       html +=
         '<p class="mvResult">' +
         usd(pay) +
-        (gap === 0
-          ? t(" equals the market median.", " es la mediana del mercado.")
+        (Math.abs(gap) < 0.5
+          ? t(" matches the median.", " coincide con la mediana.")
           : t(" is ", " está ") +
+            "<b>" +
             usd(Math.abs(gap)) +
+            "</b>" +
             (gap > 0
-              ? t(" above", " por encima de")
-              : t(" below", " por debajo de")) +
-            t(" the annual median.", " la mediana anual.")) +
-        " " +
-        t("The middle half earns ", "El 50 % central gana ") +
-        usd(p25) +
-        " – " +
-        usd(p75) +
-        ".</p>";
-    } else
-      html +=
-        '<p class="mvResult">' +
-        t("Half earn more than ", "La mitad gana más de ") +
-        usd(mid) +
-        t(" per year in this market.", " al año en este mercado.") +
+              ? t(" above the median.", " por encima de la mediana.")
+              : t(" below the median.", " por debajo de la mediana."))) +
         "</p>";
-    html += tiles([
-      [t("25th percentile", "Percentil 25"), usd(p25)],
-      [t("Median", "Mediana"), usd(mid)],
-      [t("75th percentile", "Percentil 75"), usd(p75)],
-    ]);
+    }
+    html +=
+      '<p class="mvResult">' +
+      t("Typical annual pay is ", "El sueldo anual típico es de ") +
+      "<b>" +
+      usd(mid) +
+      "</b>" +
+      t(" before taxes, about ", " antes de impuestos, unos ") +
+      "<b>" +
+      usd(mid / 12) +
+      "</b>" +
+      t(" a month.", " al mes.") +
+      "</p>";
+    html +=
+      "<p>" +
+      t(
+        "Half of workers earn between ",
+        "La mitad de quienes trabajan en esta ocupación gana entre ",
+      ) +
+      usd(p25) +
+      t(" and ", " y ") +
+      usd(p75) +
+      t(
+        " per year. The median is the midpoint of all reported wages.",
+        " al año. La mediana es el punto medio de los salarios reportados.",
+      ) +
+      "</p>";
+    html += '<section id="taxPanel"></section>';
+    if (!full && budget !== null) {
+      const percent = (1200 * budget) / mid;
+      html +=
+        '<div class="burden"><div><strong>' +
+        pct(percent, 1) +
+        "</strong> " +
+        t(
+          "of typical monthly pay goes to rent and commuting energy",
+          "del sueldo mensual típico se destina a renta y energía para traslados",
+        ) +
+        '</div><div class="budgetBar"><i style="width:' +
+        Math.min(100, percent) +
+        '%"></i></div><small>' +
+        t(
+          "This leaves out taxes, food, car payments and other bills.",
+          "Faltan impuestos, comida, pagos del auto y otros gastos.",
+        ) +
+        "</small></div>";
+    }
+    html +=
+      "<p>" +
+      t("US median", "Mediana de EE. UU.") +
+      " · " +
+      usd(w.us[2]) +
+      (w.state
+        ? " &nbsp; / &nbsp; " + place.state + " · " + usd(w.state[2])
+        : "") +
+      "</p>";
     if (full) {
       const areas = [[level, w.values]];
       if (w.state && w.values !== w.state) areas.push([place.name, w.state]);
       if (w.values !== w.us) areas.push([t("United States", "EE. UU."), w.us]);
-      html += table(
-        [t("Market", "Mercado"), "P10", "P25", "P50", "P75", "P90"],
-        areas.map(([n, v]) => [n, ...v.map((x) => usd(x))]),
-      );
-      html +=
-        "<p>" +
-        t(
-          "A ZIP selects a nearby metro proxy by principal city, then a state, then the US when needed. No exact ZIP wage is inferred.",
-          "El ZIP elige una zona metropolitana aproximada por ciudad principal, después el estado y finalmente el país. No se infiere un sueldo por ZIP.",
-        ) +
-        "</p>";
-      html +=
-        "<h3>" +
-        t(
-          "Separate national benchmarks",
-          "Referencias nacionales independientes",
-        ) +
-        "</h3><p>" +
-        [
-          ageText,
-          t("US weekly median, ", "Mediana semanal de EE. UU., ") +
-            el("degree").selectedOptions[0].textContent +
-            " · " +
-            usd(data.education[+el("degree").value]) +
-            t(" (age 25+, 2025)", " (25 años o más, 2025)"),
-        ]
-          .filter(Boolean)
-          .join("<br>") +
-        "</p>";
-      html +=
-        "<p>" +
-        t(
-          "These full-time weekly medians cover all occupations. Age and education never change the job estimate. The education series excludes October 2025.",
-          "Estas medianas semanales de tiempo completo cubren todas las profesiones. La edad y la escolaridad no ajustan el sueldo. La serie educativa excluye octubre de 2025.",
-        ) +
-        "</p><p>" +
-        t(
-          "Use the range to evaluate an offer. Check responsibilities, seniority, benefits and shift pay separately. RN data combine specialties. Gross regular wages can include incentives and exclude overtime and shift premiums.",
-          "Usa el rango para evaluar una oferta. Revisa funciones, experiencia, prestaciones y turnos por separado. Los datos de RN agrupan especialidades. El sueldo bruto regular puede incluir incentivos y excluye horas extra y primas por turno.",
-        ) +
-        "</p>";
-    } else {
-      if (budget !== null)
+      if (el("degree").value !== "")
         html +=
-          '<p class="mvResult">' +
+          "<p>" +
+          el("degree").selectedOptions[0].textContent +
+          " · " +
+          usd(data.education[+el("degree").value]) +
           t(
-            "Rent and commuting energy use about ",
-            "La renta y la energía de transporte representan cerca del ",
+            " a week, US median for full-time workers age 25+ across all jobs. This comparison is independent of job and age.",
+            " por semana, mediana nacional de trabajadores de tiempo completo de 25 años o más en todas las ocupaciones. Esta referencia es independiente de la edad y la ocupación.",
           ) +
-          "<b>" +
-          pct((1200 * budget) / mid, 1) +
-          "</b>" +
-          t(
-            " of one gross median paycheck on a monthly basis. At the 25th and 75th pay percentiles, the shares are ",
-            " de un sueldo bruto mensual mediano. En los percentiles 25 y 75, las proporciones son ",
-          ) +
-          pct((1200 * budget) / p25, 1) +
-          t(" and ", " y ") +
-          pct((1200 * budget) / p75, 1) +
-          '.</p><a class="mvchip" href="/housing/' +
-          (es() ? "?lang=es" : "") +
-          "#s?zip=" +
-          z +
-          "&grossPay=" +
-          mid +
-          '">' +
-          t(
-            "Test housing at this pay →",
-            "Simular vivienda con este sueldo →",
-          ) +
-          "</a> ";
+          " " +
+          link(data.educationSource, "BLS 2025") +
+          "</p>";
       html +=
+        '<details class="payMore"><summary>' +
+        t(
+          "See the full pay range and how to read it",
+          "Ver el rango completo y cómo interpretarlo",
+        ) +
+        "</summary><p>" +
+        t(
+          "P10 means 10% of workers earn less. P50 is the median. Scroll sideways for higher percentiles.",
+          "P10 significa que el 10% gana menos. P50 es la mediana. Desliza la tabla para ver los percentiles más altos.",
+        ) +
+        "</p>" +
+        table(
+          [t("Area", "Zona"), "P10", "P25", "P50", "P75", "P90"],
+          areas.map(([name, v]) => [name, ...v.map((x) => usd(x))]),
+        ) +
         "<p>" +
-        t("US median", "Mediana nacional") +
-        " · " +
-        usd(w.us[2]) +
-        (w.state
-          ? " &nbsp; / &nbsp; " + place.state + " · " + usd(w.state[2])
+        t(
+          "We use the metro area linked to your ZIP when available, then state or national wages. The education series excludes October 2025.",
+          "Usamos la zona metropolitana asociada con tu código postal si hay datos. En su defecto usamos el estado o el país. La serie educativa excluye octubre de 2025.",
+        ) +
+        "</p></details><p>" +
+        t(
+          "Comparing an offer? Check hours, experience and benefits too. These figures exclude overtime and shift premiums.",
+          "¿Estás evaluando una oferta? Considera también el horario, la experiencia y las prestaciones. Estas cifras excluyen horas extra y primas por turno.",
+        ) +
+        (code === "29-1141"
+          ? t(
+              " The RN figure combines specialties.",
+              " Los datos de RN agrupan varias especialidades.",
+            )
           : "") +
-        (ageText ? "<br>" + ageText : "") +
-        '</p><a class="mvchip" href="' +
-        related +
+        "</p>";
+    } else
+      html +=
+        '<a class="mvchip" href="' +
+        start +
+        route +
         '">' +
-        t("Compare a salary →", "Comparar un sueldo →") +
+        t("Compare my salary →", "Comparar mi sueldo →") +
         "</a> ";
-    }
     html +=
-      "<small>" +
-      link(source, "BLS / O*NET · SOC " + code) +
-      " · " +
+      '<a class="mvchip" href="/housing/' +
+      lang +
+      "#s?zip=" +
+      z +
+      "&grossPay=" +
+      mid +
+      '">' +
       t(
-        "Annual wages in USD. The wage source reports percentiles. Age is separate.",
-        "Salarios en USD al año. La fuente indica percentiles. La edad se compara por separado.",
+        "Rent or buy on the median pay →",
+        "¿Rentar o comprar con el sueldo mediano? →",
       ) +
+      "</a><small>" +
+      link(source, "BLS / O*NET · " + code) +
+      " · " +
+      t("Occupation group", "Categoría oficial") +
+      " · " +
+      j.sourceTitle +
       "</small>";
     out.innerHTML = html;
+    TakeHome.mount(taxes, place.state, pay ?? mid, pay !== null, z);
+    const nav = document.querySelector('.mvpaths a[href^="/pay/"]');
+    if (!full && nav) nav.href = start + route;
   }
   async function start() {
-    try {
-      const [d, z, c] = await Promise.all(
-        ["/pay/wages.json", "/commute/zips.json", "/commute/data.json"].map(
-          (p) => fetch(p).then((r) => r.json()),
-        ),
+    const [d, z, c, jobs, taxData] = await Promise.all(
+      [
+        "/pay/wages.json",
+        "/commute/zips.json",
+        "/commute/data.json",
+        "/pay/catalog.json",
+        "/pay/tax.json",
+      ].map((p) => fetch(p).then((r) => r.json())),
+    );
+    data = d;
+    catalog = jobs;
+    taxes = taxData;
+    idx = Driving.unpack(z.ranges);
+    power = c;
+    if (full) {
+      document.documentElement.lang =
+        new URLSearchParams(location.search).get("lang") === "es" ? "es" : "en";
+      document
+        .querySelectorAll("#mvbar button")
+        .forEach(
+          (b) => (b.onclick = () => (document.documentElement.lang = b.lang)),
+        );
+      el("printPay").onclick = () => window.print();
+      Insights.dollars(["salary"]);
+      ["zip", "salary", "degree"].forEach((k) =>
+        el(k).addEventListener("input", render),
       );
-      data = d;
-      idx = Driving.unpack(z.ranges);
-      power = c;
-      if (full) {
-        let esp = new URLSearchParams(location.search).get("lang") === "es";
-        document.documentElement.lang = esp ? "es" : "en";
-        document.querySelectorAll("#mvbar button").forEach(
-          (b) =>
-            (b.onclick = () => {
-              document.documentElement.lang = b.lang;
-            }),
-        );
-        el("printPay").onclick = () => window.print();
-        Insights.dollars(["salary"]);
-        ["zip", "salary", "degree"].forEach((k) =>
-          el(k).addEventListener("input", render),
-        );
-        MV.share("payResult", () =>
-          el("payResult").hidden ? null : MV.collect(["zip", "job"]),
-        );
-      }
-      labels();
-      MV.restore(full ? ["zip", "job"] : ["job"]);
-      ["job", "age"].forEach((k) => el(k).addEventListener("input", render));
-      new MutationObserver(() => {
-        labels();
-        render();
-      }).observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ["lang"],
-      });
-      render();
-    } catch (e) {
-      el("salaryStatus").textContent = t(
-        "Could not load wage data. Reload to try again.",
-        "No se cargaron los datos salariales. Vuelve a cargar.",
+      MV.restore(["zip"]);
+      MV.share("payResult", () =>
+        el("payResult").hidden
+          ? null
+          : { zip: el("zip").value, ...selection() },
       );
     }
+    labels();
+    const saved = MV.saved.get("job"),
+      family = MV.saved.get("profession"),
+      id = MV.saved.get("specialty");
+    if (saved && Object.hasOwn(data.jobs, saved)) {
+      const validKey =
+        Object.hasOwn(catalog, family) &&
+        /^\d{1,2}$/.test(id) &&
+        catalog[family].options[id]?.[0] === saved;
+      prof.value = validKey ? family : saved;
+      loadSpecialty(validKey ? id : 0);
+    }
+    new MutationObserver(() => {
+      labels();
+      render();
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
+    render();
   }
-  start();
+  const ready = start().catch(() => {
+    el("salaryStatus").textContent = t(
+      "Could not load wages. Please refresh.",
+      "No se cargaron los salarios. Vuelve a cargar.",
+    );
+  });
   return {
-    choose(z, cost) {
+    ready,
+    validate,
+    share: () =>
+      shown || { job: "13-1111", profession: "analyst", specialty: "0" },
+    choose(z, cost, sample, submit) {
       active = z;
       budget = cost;
+
+      if (submit) {
+        shown = selection();
+      }
       render();
     },
   };
