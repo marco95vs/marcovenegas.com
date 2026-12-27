@@ -1,4 +1,4 @@
-// All tools have the same nine destinations. Each page owns its language controls.
+// All tools have the same ten destinations. Each page owns its language controls.
 (() => {
   const page = location.pathname.split("/")[1].split(".")[0];
   const style = document.createElement("style");
@@ -26,6 +26,25 @@
  @media(max-width:400px){#mvbar .mvpaths a{font-size:13px}}
  @media(max-width:354px){#mvbar .mvpaths{gap:3px}#mvbar .mvpaths a{font-size:12px;letter-spacing:-.02em}}
  `;
+  style.textContent += `
+ #mvbar .mvMenu{display:none}
+ #mvbar .mvpaths{gap:clamp(10px,1.65vw,25px)}
+ @media(max-width:1240px){#mvbar{display:grid;grid-template-columns:1fr auto;gap:5px;padding:12px 0 0}#mvbar .mvpaths{grid-column:1/-1;grid-row:2;gap:5px;justify-content:space-between}#mvbar .mvpaths a{font-size:14px}}
+ @media(max-width:800px){
+ #mvbar{grid-template-columns:minmax(0,1fr) auto auto;gap:9px;align-items:center;padding:10px 0;min-height:63px}
+ #mvbar .mvMenu{display:block;grid-column:2;grid-row:1;color:#d1e8ff;border:0;margin:0;padding:0;background:none;width:auto}
+ #mvbar .mvMenu summary{cursor:pointer;list-style:none;font:600 14px Arial;padding:9px 3px;color:#c4dbf4;margin:0}
+ #mvbar .mvMenu summary::before{content:"☰";margin-right:6px}
+ #mvbar .mvMenu[open] summary::before{content:"×"}
+ #mvbar .mvlang{grid-column:3;grid-row:1}
+ #mvbar .mvlang button{padding:0 9px}#mvbar .mvbrand{font-size:16px;gap:6px}
+ #mvbar .mvbrand svg{width:30px}
+ #mvbar .mvpaths{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;grid-row:2}
+ #mvbar .mvpaths a{justify-content:start;padding-left:14px;font-size:15px;min-height:43px}
+ #mvbar:not(:has(.mvMenu[open])) .mvpaths{display:none}
+ }
+ @media(max-width:370px){#mvbar .mvbrand svg{display:none}#mvbar .mvlang button{padding:0 7px}}
+ `;
   document.head.append(style);
   const nav = document.createElement("nav");
   nav.id = "mvbar";
@@ -36,13 +55,14 @@
     '"><button type="button" lang="en" aria-label="English">EN</button><button type="button" lang="es" aria-label="Español">ES</button></div>';
   const routes = [
     ["", "Home", "Inicio"],
-    ["commute", "Car costs", "Autos"],
-    ["housing", "Housing", "Hogar"],
-    ["pay", "Pay", "Salarios"],
+    ["pay", "Pay", "Sueldos"],
+    ["housing", "Rent or buy", "Vivienda"],
+    ["commute", "Commuting costs", "Costo del traslado"],
     ["loans", "Loans", "Préstamos"],
     ["research", "Credit", "Crédito"],
     ["stocks", "Stocks", "Bolsa"],
-    ["lab", "Scenarios", "Simula"],
+    ["lab", "What if?", "Simula"],
+    ["sql", "SQL", "SQL"],
     ["profile", "Profile", "Perfil"],
   ];
   for (const [key] of routes) {
@@ -59,6 +79,20 @@
       true,
     ),
   );
+  const menu = document.createElement("details");
+  menu.className = "mvMenu";
+  menu.innerHTML = '<summary aria-controls="mvLinks"></summary>';
+  nav.querySelector(".mvpaths").id = "mvLinks";
+  nav.querySelector(".mvpaths").before(menu);
+  nav.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.firstElementChild.focus();
+    }
+  });
+  nav.addEventListener("click", (e) => {
+    if (e.target.closest("a")) menu.open = false;
+  });
   const sync = () => {
     const es = document.documentElement.lang === "es",
       lang = es ? "?lang=es" : "";
@@ -70,6 +104,10 @@
       if (url.href !== location.href) history.replaceState(null, "", url);
     }
     nav.setAttribute("aria-label", es ? "Principal" : "Main");
+    menu.firstElementChild.textContent = es ? "Menú" : "Menu";
+    nav.querySelector(".mvbrand span").textContent = es
+      ? "Tu dinero"
+      : "Money tools";
     nav.querySelector("#home").href = "/" + lang;
     nav.querySelectorAll(".mvpaths a").forEach((a, i) => {
       const [key, en, sp] = routes[i];
@@ -165,8 +203,8 @@ window.MV = (() => {
       b.textContent = tr("Copy scenario link", "Copiar enlace del escenario");
       message.textContent = ["payResult", "digest"].includes(id)
         ? tr(
-            "Age, education and pay are left out.",
-            "Se omiten la edad, la escolaridad y el sueldo.",
+            "Education, pay and tax settings are left out.",
+            "Se omiten la escolaridad, el sueldo y los ajustes fiscales.",
           )
         : tr(
             "Anyone with the link can see these inputs.",
