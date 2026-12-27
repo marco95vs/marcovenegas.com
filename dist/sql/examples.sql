@@ -65,3 +65,55 @@ WITH budget(raise_amount,tax,more_rent,travel)
  AS (VALUES(5000,.30,200,50))
 SELECT round(raise_amount*(1-tax)/12-more_rent-travel,2)
 FROM budget;
+
+-- @nursing
+SELECT median, us_median, gap_usd
+FROM wage_benchmarks
+WHERE soc = '29-1141'
+  AND region = 'San Diego-Chula Vista-Carlsbad, CA';
+
+-- @coverage
+SELECT COUNT(DISTINCT soc), COUNT(*)
+FROM wage_benchmarks;
+
+-- @trace
+SELECT source_url
+FROM wage_benchmarks
+WHERE soc = '15-1252' AND region = 'CA';
+
+-- @range
+SELECT p25, median, p75
+FROM wage_benchmarks
+WHERE soc = '53-3032'
+  AND region = 'San Diego-Chula Vista-Carlsbad, CA';
+
+-- @icu
+SELECT COUNT(*), COUNT(DISTINCT soc), MAX(median)
+FROM san_diego_jobs
+WHERE profession='29-1141' AND option_number IN (1,2);
+
+-- @analysts
+SELECT COUNT(*), COUNT(DISTINCT soc)
+FROM san_diego_jobs
+WHERE profession='analyst';
+
+-- @state
+SELECT annual_tax, state_average
+FROM relocation WHERE st='CA';
+
+-- @move
+SELECT a.annual_tax-b.annual_tax,
+       (a.annual_tax-b.annual_tax)/12.0
+FROM relocation a CROSS JOIN relocation b
+WHERE a.st='CA' AND b.st='TX';
+
+-- @indexrate
+SELECT 100*(exp(avg(ln(1+pct/100.0)))-1)
+FROM annual_return
+WHERE symbol='SP500' AND yr BETWEEN 1996 AND 2025
+HAVING COUNT(*)=30;
+
+-- @cards
+SELECT card_owners, among_owners,
+       round(card_owners*among_owners/100.0), among_adults
+FROM card_survey WHERE population='US';
