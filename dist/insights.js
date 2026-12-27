@@ -159,7 +159,7 @@ const Insights = (() => {
   }
   const sourceList = {
     home: [
-      ["/pay/", "BLS · 05/2025"],
+      ["https://www.bls.gov/oes/2025/may/oes_tec.htm", "BLS OEWS · 05/2025"],
       ["/housing/", "HUD FY 2027 · Redfin 11/2026"],
       ["/commute/", "AAA · EIA · 2026"],
       ["/stocks/", "S&P 500 · 1926–2025"],
@@ -190,6 +190,10 @@ const Insights = (() => {
     ],
     research: [
       [
+        "https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/",
+        "CFPB · Grace period",
+      ],
+      [
         "https://www.experian.com/blogs/ask-experian/average-car-loan-interest-rates-by-credit-score/",
         "Experian · 2026 Q2",
       ],
@@ -213,7 +217,7 @@ const Insights = (() => {
     ],
     pay: [
       ["https://www.bls.gov/oes/2025/may/oes_tec.htm", "BLS OEWS · 05/2025"],
-      ["https://www.bls.gov/news.release/wkyeng.t03.htm", "BLS CPS · 2026 Q3"],
+      ["/pay/tax.json", "2026 · IRS / FTB / Tax Foundation"],
       [
         "https://www.bls.gov/emp/tables/unemployment-earnings-education.htm",
         "BLS · 2025",
@@ -262,8 +266,8 @@ const Insights = (() => {
         (["housing", "pay", "home", "commute"].includes(key)
           ? "<p>" +
             t(
-              "ZIP codes stay as text to preserve leading zeros. I checked duplicate keys and kept missing values distinct from zero. The report labels broader geography when a local figure is unavailable.",
-              "Conservo los ZIP como texto para mantener los ceros iniciales. Revisé claves duplicadas y distinguí los datos faltantes de los ceros. Si falta una cifra local, se indica la zona usada.",
+              "ZIP codes stay as text to preserve leading zeros. Duplicate keys are checked and missing values stay separate from zero. The report labels broader geography when a local figure is unavailable.",
+              "Los códigos postales conservan los ceros iniciales. Se revisan los duplicados y se distinguen los datos faltantes de los ceros. Si falta una cifra local, se indica la zona usada.",
             ) +
             "</p>"
           : "") +
@@ -283,7 +287,10 @@ const Insights = (() => {
             "</small></div></div></details>"
           : "") +
         "<small>" +
-        link("/sql/examples.sql", t("SQL examples", "Ejemplos SQL")) +
+        link(
+          t("/sql/", "/sql/?lang=es") + "#" + key,
+          t("Explore 18 SQL examples", "Ver 18 ejemplos de SQL"),
+        ) +
         ' · <a href="/portfolio-source.zip">' +
         t("Download code, data & tests", "Descarga código, datos y pruebas") +
         "</a></small>";
