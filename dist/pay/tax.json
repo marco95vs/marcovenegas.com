@@ -1,0 +1,964 @@
+{
+  "year": 2026,
+  "checked": "2026-12-27",
+  "basis": "Illustrative full-year single resident under 65. State adjustment combines selected single deductions and personal exemptions. Rates in percent above each threshold.",
+  "sources": {
+    "IRS · 1040-ES": "https://www.irs.gov/pub/irs-pdf/f1040es.pdf",
+    "IRS · FICA": "https://www.irs.gov/publications/p15",
+    "Tax Foundation · 2026": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+    "CA FTB": "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html",
+    "CA EDD": "https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding/",
+    "CA §17041.5": "https://codes.findlaw.com/ca/revenue-and-taxation-code/rtc-sect-17041-5/",
+    "NY / NYC": "https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm",
+    "Philadelphia": "https://www.phila.gov/services/business-self-employment/business-taxes/wage-tax-employers/",
+    "GA": "https://dor.georgia.gov/taxes/important-tax-updates",
+    "AZ": "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140A_i.pdf",
+    "SC": "https://dor.sc.gov/sites/dor/files/policies/IL26-20.pdf",
+    "WV": "https://tax.wv.gov/Individuals/Pages/PersonalIncomeTaxReductionBill.aspx",
+    "OH": "https://tax.ohio.gov/individual/who-must-file/whats-new",
+    "UT": "https://tax.utah.gov/forms-pubs/pub-14/"
+  },
+  "federal": {
+    "adjustment": 16100,
+    "brackets": [
+      [
+        0,
+        10
+      ],
+      [
+        12400,
+        12
+      ],
+      [
+        50400,
+        22
+      ],
+      [
+        105700,
+        24
+      ],
+      [
+        201775,
+        32
+      ],
+      [
+        256225,
+        35
+      ],
+      [
+        640600,
+        37
+      ]
+    ]
+  },
+  "socialCap": 184500,
+  "nyc": [
+    [
+      0,
+      3.078
+    ],
+    [
+      12000,
+      3.762
+    ],
+    [
+      25000,
+      3.819
+    ],
+    [
+      50000,
+      3.876
+    ]
+  ],
+  "states": {
+    "AL": {
+      "name": "Alabama",
+      "adjustment": 4500,
+      "brackets": [
+        [
+          0,
+          2
+        ],
+        [
+          500,
+          4
+        ],
+        [
+          3000,
+          5
+        ]
+      ]
+    },
+    "AK": {
+      "name": "Alaska",
+      "adjustment": 0,
+      "brackets": []
+    },
+    "AZ": {
+      "name": "Arizona",
+      "adjustment": 16100,
+      "brackets": [
+        [
+          0,
+          2.5
+        ]
+      ]
+    },
+    "AR": {
+      "name": "Arkansas",
+      "adjustment": 2470,
+      "brackets": [
+        [
+          0,
+          2
+        ],
+        [
+          4600,
+          3.9
+        ]
+      ]
+    },
+    "CA": {
+      "name": "California",
+      "adjustment": 5900,
+      "brackets": [
+        [
+          0,
+          1
+        ],
+        [
+          11456,
+          2
+        ],
+        [
+          27157,
+          4
+        ],
+        [
+          42861,
+          6
+        ],
+        [
+          59498,
+          8
+        ],
+        [
+          75197,
+          9.3
+        ],
+        [
+          384109,
+          10.3
+        ],
+        [
+          460927,
+          11.3
+        ],
+        [
+          768213,
+          12.3
+        ],
+        [
+          1000000,
+          13.3
+        ]
+      ]
+    },
+    "CO": {
+      "name": "Colorado",
+      "adjustment": 16100,
+      "brackets": [
+        [
+          0,
+          4.4
+        ]
+      ]
+    },
+    "CT": {
+      "name": "Connecticut",
+      "adjustment": 15000,
+      "brackets": [
+        [
+          0,
+          2
+        ],
+        [
+          10000,
+          4.5
+        ],
+        [
+          50000,
+          5.5
+        ],
+        [
+          100000,
+          6
+        ],
+        [
+          200000,
+          6.5
+        ],
+        [
+          250000,
+          6.9
+        ],
+        [
+          500000,
+          6.99
+        ]
+      ]
+    },
+    "DE": {
+      "name": "Delaware",
+      "adjustment": 3250,
+      "brackets": [
+        [
+          2000,
+          2.2
+        ],
+        [
+          5000,
+          3.9
+        ],
+        [
+          10000,
+          4.8
+        ],
+        [
+          20000,
+          5.2
+        ],
+        [
+          25000,
+          5.55
+        ],
+        [
+          60000,
+          6.6
+        ]
+      ]
+    },
+    "FL": {
+      "name": "Florida",
+      "adjustment": 0,
+      "brackets": []
+    },
+    "GA": {
+      "name": "Georgia",
+      "adjustment": 15000,
+      "brackets": [
+        [
+          0,
+          4.99
+        ]
+      ]
+    },
+    "HI": {
+      "name": "Hawaii",
+      "adjustment": 5544,
+      "brackets": [
+        [
+          0,
+          1.4
+        ],
+        [
+          9600,
+          3.2
+        ],
+        [
+          14400,
+          5.5
+        ],
+        [
+          19200,
+          6.4
+        ],
+        [
+          24000,
+          6.8
+        ],
+        [
+          36000,
+          7.2
+        ],
+        [
+          48000,
+          7.6
+        ],
+        [
+          125000,
+          7.9
+        ],
+        [
+          175000,
+          8.25
+        ],
+        [
+          225000,
+          9
+        ],
+        [
+          275000,
+          10
+        ],
+        [
+          325000,
+          11
+        ]
+      ]
+    },
+    "ID": {
+      "name": "Idaho",
+      "adjustment": 16100,
+      "brackets": [
+        [
+          4811,
+          5.3
+        ]
+      ]
+    },
+    "IL": {
+      "name": "Illinois",
+      "adjustment": 2925,
+      "brackets": [
+        [
+          0,
+          4.95
+        ]
+      ]
+    },
+    "IN": {
+      "name": "Indiana",
+      "adjustment": 1000,
+      "brackets": [
+        [
+          0,
+          2.95
+        ]
+      ]
+    },
+    "IA": {
+      "name": "Iowa",
+      "adjustment": 16100,
+      "brackets": [
+        [
+          0,
+          3.8
+        ]
+      ]
+    },
+    "KS": {
+      "name": "Kansas",
+      "adjustment": 12765,
+      "brackets": [
+        [
+          0,
+          5.2
+        ],
+        [
+          23000,
+          5.58
+        ]
+      ]
+    },
+    "KY": {
+      "name": "Kentucky",
+      "adjustment": 3360,
+      "brackets": [
+        [
+          0,
+          3.5
+        ]
+      ]
+    },
+    "LA": {
+      "name": "Louisiana",
+      "adjustment": 12875,
+      "brackets": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    "ME": {
+      "name": "Maine",
+      "adjustment": 13650,
+      "brackets": [
+        [
+          0,
+          5.8
+        ],
+        [
+          27399,
+          6.75
+        ],
+        [
+          64849,
+          7.15
+        ]
+      ]
+    },
+    "MD": {
+      "name": "Maryland",
+      "adjustment": 6550,
+      "brackets": [
+        [
+          0,
+          2
+        ],
+        [
+          1000,
+          3
+        ],
+        [
+          2000,
+          4
+        ],
+        [
+          3000,
+          4.75
+        ],
+        [
+          100000,
+          5
+        ],
+        [
+          125000,
+          5.25
+        ],
+        [
+          150000,
+          5.5
+        ],
+        [
+          250000,
+          5.75
+        ],
+        [
+          500000,
+          6.25
+        ],
+        [
+          1000000,
+          6.5
+        ]
+      ]
+    },
+    "MA": {
+      "name": "Massachusetts",
+      "adjustment": 4400,
+      "brackets": [
+        [
+          0,
+          5
+        ],
+        [
+          1083150,
+          9
+        ]
+      ]
+    },
+    "MI": {
+      "name": "Michigan",
+      "adjustment": 5900,
+      "brackets": [
+        [
+          0,
+          4.25
+        ]
+      ]
+    },
+    "MN": {
+      "name": "Minnesota",
+      "adjustment": 15300,
+      "brackets": [
+        [
+          0,
+          5.35
+        ],
+        [
+          33310,
+          6.8
+        ],
+        [
+          109430,
+          7.85
+        ],
+        [
+          203150,
+          9.85
+        ]
+      ]
+    },
+    "MS": {
+      "name": "Mississippi",
+      "adjustment": 8300,
+      "brackets": [
+        [
+          10000,
+          4
+        ]
+      ]
+    },
+    "MO": {
+      "name": "Missouri",
+      "adjustment": 16100,
+      "brackets": [
+        [
+          1348,
+          2
+        ],
+        [
+          2696,
+          2.5
+        ],
+        [
+          4044,
+          3
+        ],
+        [
+          5392,
+          3.5
+        ],
+        [
+          6740,
+          4
+        ],
+        [
+          8088,
+          4.5
+        ],
+        [
+          9436,
+          4.7
+        ]
+      ]
+    },
+    "MT": {
+      "name": "Montana",
+      "adjustment": 16100,
+      "brackets": [
+        [
+          0,
+          4.7
+        ],
+        [
+          47500,
+          5.65
+        ]
+      ]
+    },
+    "NE": {
+      "name": "Nebraska",
+      "adjustment": 8850,
+      "brackets": [
+        [
+          0,
+          2.46
+        ],
+        [
+          4130,
+          3.51
+        ],
+        [
+          24760,
+          4.55
+        ]
+      ]
+    },
+    "NV": {
+      "name": "Nevada",
+      "adjustment": 0,
+      "brackets": []
+    },
+    "NH": {
+      "name": "New Hampshire",
+      "adjustment": 0,
+      "brackets": []
+    },
+    "NJ": {
+      "name": "New Jersey",
+      "adjustment": 1000,
+      "brackets": [
+        [
+          0,
+          1.4
+        ],
+        [
+          20000,
+          1.75
+        ],
+        [
+          35000,
+          3.5
+        ],
+        [
+          40000,
+          5.53
+        ],
+        [
+          75000,
+          6.37
+        ],
+        [
+          500000,
+          8.97
+        ],
+        [
+          1000000,
+          10.75
+        ]
+      ]
+    },
+    "NM": {
+      "name": "New Mexico",
+      "adjustment": 16100,
+      "brackets": [
+        [
+          0,
+          1.5
+        ],
+        [
+          5500,
+          3.2
+        ],
+        [
+          16500,
+          4.3
+        ],
+        [
+          33500,
+          4.7
+        ],
+        [
+          66500,
+          4.9
+        ],
+        [
+          210000,
+          5.9
+        ]
+      ]
+    },
+    "NY": {
+      "name": "New York",
+      "adjustment": 8000,
+      "brackets": [
+        [
+          0,
+          3.9
+        ],
+        [
+          8500,
+          4.4
+        ],
+        [
+          11700,
+          5.15
+        ],
+        [
+          13900,
+          5.4
+        ],
+        [
+          80650,
+          5.9
+        ],
+        [
+          215400,
+          6.85
+        ],
+        [
+          1077550,
+          9.65
+        ],
+        [
+          5000000,
+          10.3
+        ],
+        [
+          25000000,
+          10.9
+        ]
+      ]
+    },
+    "NC": {
+      "name": "North Carolina",
+      "adjustment": 12750,
+      "brackets": [
+        [
+          0,
+          3.99
+        ]
+      ]
+    },
+    "ND": {
+      "name": "North Dakota",
+      "adjustment": 16100,
+      "brackets": [
+        [
+          48475,
+          1.95
+        ],
+        [
+          244825,
+          2.5
+        ]
+      ]
+    },
+    "OH": {
+      "name": "Ohio",
+      "adjustment": 2400,
+      "brackets": [
+        [
+          26050,
+          2.75
+        ]
+      ]
+    },
+    "OK": {
+      "name": "Oklahoma",
+      "adjustment": 7350,
+      "brackets": [
+        [
+          3750,
+          2.5
+        ],
+        [
+          4900,
+          3.5
+        ],
+        [
+          7200,
+          4.5
+        ]
+      ]
+    },
+    "OR": {
+      "name": "Oregon",
+      "adjustment": 2910,
+      "brackets": [
+        [
+          0,
+          4.75
+        ],
+        [
+          4550,
+          6.75
+        ],
+        [
+          11400,
+          8.75
+        ],
+        [
+          125000,
+          9.9
+        ]
+      ]
+    },
+    "PA": {
+      "name": "Pennsylvania",
+      "adjustment": 0,
+      "brackets": [
+        [
+          0,
+          3.07
+        ]
+      ]
+    },
+    "RI": {
+      "name": "Rhode Island",
+      "adjustment": 16450,
+      "brackets": [
+        [
+          0,
+          3.75
+        ],
+        [
+          82050,
+          4.75
+        ],
+        [
+          186450,
+          5.99
+        ]
+      ]
+    },
+    "SC": {
+      "name": "South Carolina",
+      "adjustment": 15000,
+      "brackets": [
+        [
+          0,
+          1.99
+        ],
+        [
+          30000,
+          5.21
+        ]
+      ]
+    },
+    "SD": {
+      "name": "South Dakota",
+      "adjustment": 0,
+      "brackets": []
+    },
+    "TN": {
+      "name": "Tennessee",
+      "adjustment": 0,
+      "brackets": []
+    },
+    "TX": {
+      "name": "Texas",
+      "adjustment": 0,
+      "brackets": []
+    },
+    "UT": {
+      "name": "Utah",
+      "adjustment": 0,
+      "brackets": [
+        [
+          0,
+          4.45
+        ]
+      ]
+    },
+    "VT": {
+      "name": "Vermont",
+      "adjustment": 12950,
+      "brackets": [
+        [
+          0,
+          3.35
+        ],
+        [
+          49400,
+          6.6
+        ],
+        [
+          119700,
+          7.6
+        ],
+        [
+          249700,
+          8.75
+        ]
+      ]
+    },
+    "VA": {
+      "name": "Virginia",
+      "adjustment": 9680,
+      "brackets": [
+        [
+          0,
+          2
+        ],
+        [
+          3000,
+          3
+        ],
+        [
+          5000,
+          5
+        ],
+        [
+          17000,
+          5.75
+        ]
+      ]
+    },
+    "WA": {
+      "name": "Washington",
+      "adjustment": 0,
+      "brackets": []
+    },
+    "WV": {
+      "name": "West Virginia",
+      "adjustment": 2000,
+      "brackets": [
+        [
+          0,
+          2.11
+        ],
+        [
+          10000,
+          2.81
+        ],
+        [
+          25000,
+          3.16
+        ],
+        [
+          40000,
+          4.22
+        ],
+        [
+          60000,
+          4.58
+        ]
+      ]
+    },
+    "WI": {
+      "name": "Wisconsin",
+      "adjustment": 14660,
+      "brackets": [
+        [
+          0,
+          3.5
+        ],
+        [
+          15110,
+          4.4
+        ],
+        [
+          51950,
+          5.3
+        ],
+        [
+          332720,
+          7.65
+        ]
+      ]
+    },
+    "WY": {
+      "name": "Wyoming",
+      "adjustment": 0,
+      "brackets": []
+    },
+    "DC": {
+      "name": "Washington DC",
+      "adjustment": 16100,
+      "brackets": [
+        [
+          0,
+          4
+        ],
+        [
+          10000,
+          6
+        ],
+        [
+          40000,
+          6.5
+        ],
+        [
+          60000,
+          8.5
+        ],
+        [
+          250000,
+          9.25
+        ],
+        [
+          500000,
+          9.75
+        ],
+        [
+          1000000,
+          10.75
+        ]
+      ]
+    }
+  }
+}
