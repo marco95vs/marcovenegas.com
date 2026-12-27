@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SQL examples | Marco Venegas</title>
+    <meta
+      name="description"
+      content="Explore 18 SQL queries and their results using public evidence and fixed examples. Explore in English or Spanish with Marco Venegas."
+    />
+    <meta property="og:title" content="SQL examples | Marco Venegas" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Explore 18 SQL queries and their results using public evidence and fixed examples. English and Spanish."
+    />
+    <meta property="og:url" content="https://marcovenegas.com/sql/" />
+    <meta
+      property="og:image"
+      content="https://marcovenegas.com/previews/sql.png"
+    />
+    <meta property="og:image:alt" content="Marco Venegas · SQL examples" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%239ec9ff'/%3E%3Ctext x='20' y='30' font-family='Arial' font-weight='bold' font-size='27' text-anchor='middle' fill='%230b1223'%3ES%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        width: min(1180px, 92%);
+        background: #090e1b;
+        color: #f4f7ff;
+        font:
+          16px/1.55 Arial,
+          sans-serif;
+        color-scheme: dark;
+      }
+      main {
+        max-width: 1030px;
+        margin: clamp(28px, 6vw, 74px) auto 60px;
+      }
+      a {
+        color: #9adfff;
+        text-underline-offset: 4px;
+      }
+      h1 {
+        font-size: clamp(36px, 6vw, 68px);
+        line-height: 1.04;
+        letter-spacing: -0.055em;
+        margin: 14px 0;
+      }
+      p {
+        max-width: 68ch;
+        color: #b9c8e0;
+      }
+      label,
+      .tag {
+        display: block;
+        color: #92e1ff;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      .tag {
+        margin-bottom: 6px;
+      }
+      label {
+        margin: 32px 0 8px;
+      }
+      select {
+        width: 100%;
+        padding: 14px 10px;
+        color: white;
+        background: #141f35;
+        border: 1px solid #586b89;
+        border-radius: 12px;
+        font: 600 17px Arial;
+      }
+      button {
+        font: 600 14px Arial;
+        cursor: pointer;
+        background: #97ddff;
+        padding: 9px 16px;
+        border: none;
+        color: #0a1322;
+        border-radius: 24px;
+      }
+      button:hover {
+        background: white;
+      }
+      :focus-visible {
+        outline: 3px solid #b6a3ff;
+        outline-offset: 3px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1.35fr;
+        gap: 18px;
+        margin: 20px 0 32px;
+      }
+      article {
+        padding: clamp(16px, 2vw, 26px);
+        min-width: 0;
+        border-radius: 18px;
+        background: #10192c;
+        border: 1px solid #2a374f;
+      }
+      article:first-child {
+        background: linear-gradient(135deg, #122839, #121b32);
+      }
+      #answer {
+        font-size: clamp(25px, 3vw, 34px);
+        letter-spacing: -0.03em;
+        font-weight: 600;
+        line-height: 1.24;
+        margin: 12px 0 20px;
+        overflow-wrap: anywhere;
+        color: #9de9de;
+      }
+      #answer.url {
+        font-size: 18px;
+      }
+      #meaning {
+        font-size: 17px;
+        line-height: 1.5;
+        color: #e0ecff;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font: 14px/1.65 monospace;
+        color: #d8e5ff;
+        margin-bottom: 0;
+        tab-size: 2;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .links {
+        display: flex;
+        gap: 12px 24px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      h2 {
+        margin: 0;
+        font-size: 22px;
+      }
+      small {
+        color: #b9c8e0;
+      }
+      #desc {
+        font-size: 18px;
+      }
+      #origin {
+        overflow-wrap: anywhere;
+      }
+      #title {
+        font-weight: 600;
+      }
+      @media (max-width: 780px) {
+        .pair {
+          grid-template-columns: 1fr;
+        }
+        select {
+          font-size: 16px;
+        }
+        pre {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script src="/nav.js"></script>
+    <main>
+      <span class="tag" id="kicker"></span>
+      <h1 id="heading"></h1>
+      <p id="desc"></p>
+      <label for="pick" id="label"></label
+      ><select id="pick" disabled></select>
+      <div class="pair">
+        <article aria-live="polite">
+          <span class="tag" id="result"></span>
+          <div id="title"></div>
+          <div id="answer"></div>
+          <p id="meaning"></p>
+          <a id="origin"></a>
+        </article>
+        <article>
+          <div class="row">
+            <h2 id="queryTitle"></h2>
+            <button id="copy"></button>
+          </div>
+          <pre><code id="query"></code></pre>
+        </article>
+      </div>
+      <h2 id="methods"></h2>
+      <p id="process"></p>
+      <div class="links">
+        <a href="/sql/specialties.sql">specialties.sql</a
+        ><a href="/sql/relocation.sql">relocation.sql</a>
+        <a id="wageSQL" href="/sql/wages.sql"></a
+        ><a id="cases" href="/sql/examples.sql"></a
+        ><a id="dataset" href="/pay/wages.json"></a
+        ><a
+          id="repo"
+          href="https://github.com/marco95vs/marcovenegas.com/tree/main/dist/sql"
+          >GitHub ↗</a
+        ><a href="/portfolio-source.zip" id="download" download></a>
+      </div>
+      <p><small id="how"></small></p>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id),
+        put = (id, txt) => (el(id).textContent = txt);
+      let es = new URLSearchParams(location.search).get("lang") === "es",
+        data;
+      const t = (a, b) => (es ? b : a);
+      const bls = (code) =>
+        "https://www.onetonline.org/link/localwages/" + code + ".00?st=CA";
+      const questions = {
+        icu: [
+          "ICU or ER · Do they have separate pay data?",
+          "UCI o urgencias · ¿Tienen sueldos propios?",
+          "Both choices map to one registered nurse wage group for San Diego. Counting the same wage twice would overrepresent nurses.",
+          "Las dos opciones remiten a un mismo grupo de enfermería en San Diego. Contarlo dos veces le daría demasiado peso.",
+          "https://www.onetonline.org/link/localwages/29-1141.03",
+        ],
+        analysts: [
+          "Jobs · Which analyst roles share data?",
+          "Empleo · ¿Qué analistas comparten datos?",
+          "Business analyst and management analyst can use the same BLS group. Count unique codes before computing an average.",
+          "Los analistas de negocios y de gestión pueden compartir una categoría del BLS. Cuenta códigos únicos antes de calcular un promedio.",
+          "/pay/catalog.json",
+        ],
+        state: [
+          "Taxes · How does California compare?",
+          "Impuestos · ¿Cómo se compara California?",
+          "Compare the same $100,000 single salary across all 50 states. Each state has equal weight, including states without tax on wages. This is a simplified estimate.",
+          "Compara un sueldo de $100,000 para una persona soltera en 50 estados. Todos tienen el mismo peso, incluso si no gravan salarios. Es una estimación simplificada.",
+          "/pay/tax.json",
+        ],
+        move: [
+          "Moving · California to Texas",
+          "Mudanza · De California a Texas",
+          "At $100,000 a year, this compares just state income tax. Housing, payroll deductions and city taxes can change how much you keep.",
+          "Para un sueldo de $100,000 solo se compara el impuesto estatal. La vivienda, las deducciones de nómina y los impuestos locales pueden cambiar el resultado.",
+          "/pay/",
+        ],
+        indexrate: [
+          "Renting · What if I invested for 30 years?",
+          "Renta · ¿Y si invirtiera 30 años?",
+          "Compound 30 calendar returns, including dividends. The housing tool uses this historical rate in an optional scenario. Future returns can differ.",
+          "Se acumulan 30 años de rendimientos con dividendos. Vivienda usa esta tasa histórica en un escenario opcional. El rendimiento futuro puede variar.",
+          "/stocks/returns.json",
+        ],
+        cards: [
+          "Credit cards · Why two percentages?",
+          "Tarjetas · ¿Por qué hay dos porcentajes?",
+          "About 82 of 100 adults had cards. About 45% of those cardholders carried a balance. That is roughly 37 of the original 100 adults, matching the published rounded share.",
+          "De cada 100 adultos, unos 82 tenían tarjeta. Cerca del 45% de esos titulares dejó saldo pendiente. Son unos 37 de los 100 adultos, en línea con el dato redondeado.",
+          "/research/benchmarks.json",
+        ],
+        nursing: [
+          "Nurses · How does local pay compare?",
+          "Enfermería · ¿Cómo se compara el sueldo?",
+          "The median for registered nurses in the San Diego metro was $41,970 above the US median. Both figures include all specialties. This comparison leaves out overtime and living costs.",
+          "La mediana de enfermería registrada en la zona de San Diego superó la nacional por $41,970. Incluye todas las especialidades y excluye horas extra y costo de vida.",
+          bls("29-1141"),
+        ],
+        range: [
+          "Drivers · What’s a typical pay range?",
+          "Camioneros · ¿Cuál es el rango típico?",
+          "Half of heavy truck drivers in the San Diego metro earned between the first and last amounts. The middle number is the median.",
+          "La mitad de los conductores de camiones pesados de la zona de San Diego ganó entre la primera y la última cifra. La del centro es la mediana.",
+          bls("53-3032"),
+        ],
+        pay: [
+          "Analysts · Does this area pay more?",
+          "Analistas · ¿Se gana más en esta zona?",
+          "The local median for management analysts was $670 below the national median. The window function keeps the national value alongside each area.",
+          "La mediana local para analistas de gestión fue $670 menor que la nacional. La función de ventana conserva la cifra nacional junto a cada zona.",
+          bls("13-1111"),
+        ],
+        trace: [
+          "Sources · Where did a wage come from?",
+          "Fuentes · ¿De dónde sale el sueldo?",
+          "Each row links to the O*NET table for its occupation and state. Open this example to check the California wages for software developers.",
+          "Cada registro enlaza a la tabla de O*NET por ocupación y estado. Abre este ejemplo para comprobar los sueldos de desarrollo de software en California.",
+          bls("15-1252"),
+        ],
+        coverage: [
+          "Coverage · How many jobs are included?",
+          "Cobertura · ¿Cuántas ocupaciones hay?",
+          "The first count includes each occupation once. The second counts one row per occupation and area. Coverage varies by location.",
+          "El primer número cuenta cada ocupación una sola vez. El segundo cuenta las combinaciones de ocupación y zona. La cobertura varía según el lugar.",
+          "/pay/wages.json",
+        ],
+        home: [
+          "ZIPs · Where can we compare both costs?",
+          "Códigos · ¿Dónde se pueden comparar ambos costos?",
+          "Count ZIPs with both a sale price and a two-bedroom rent benchmark. Neither figure guarantees a listing is available.",
+          "Se cuentan los códigos con precio de venta y referencia de renta de dos recámaras. No indican que haya una vivienda disponible.",
+          "/housing/paired.csv",
+        ],
+        housing: [
+          "Housing · How does compounding work?",
+          "Vivienda · ¿Cómo funciona el crecimiento compuesto?",
+          "The full home and a 20% down payment start at different values. This example isolates growth. The full calculator includes mortgage costs, rent and selling fees.",
+          "La casa y el enganche del 20% parten de montos distintos. Aquí solo se ve el crecimiento. La calculadora completa incluye hipoteca, renta y gastos de venta.",
+          "/housing/",
+        ],
+        commute: [
+          "Driving · How much fuel could I save?",
+          "Autos · ¿Cuánto ahorraría en gasolina?",
+          "Both RAV4 models drive the same distance at the same San Diego fuel price. Purchase prices and repairs are outside this estimate.",
+          "Ambos modelos RAV4 recorren la misma distancia con el mismo precio de gasolina en San Diego. Se excluyen la compra y las reparaciones.",
+          "/commute/data.json",
+        ],
+        loans: [
+          "Loans · When would I finish paying?",
+          "Préstamos · ¿Cuándo terminaría de pagar?",
+          "A $30,000 balance at 7.54% takes 51 monthly payments of up to $700. Each step charges interest on the remaining balance.",
+          "Un saldo de $30,000 al 7.54% requiere 51 pagos mensuales de hasta $700. Cada paso calcula intereses sobre el saldo pendiente.",
+          "/loans/",
+        ],
+        research: [
+          "Credit · What can a higher rate cost?",
+          "Crédito · ¿Cuánto cuesta una tasa mayor?",
+          "Compare the highest and lowest published score groups for a $30,000 new car loan over 60 months. These are group averages, not quotes.",
+          "Se comparan los grupos de puntaje extremos para un auto nuevo financiado con $30,000 a 60 meses. Son promedios de grupo y no ofertas individuales.",
+          "/research/benchmarks.json",
+        ],
+        stocks: [
+          "Stocks · How far did the market fall?",
+          "Bolsa · ¿Cuánto cayó el mercado?",
+          "This is the largest drop from an earlier peak using year-end values. It misses fluctuations within a year.",
+          "Es la mayor caída desde un máximo anterior usando cierres anuales. Se excluyen los movimientos dentro de cada año.",
+          "/stocks/returns.json",
+        ],
+        lab: [
+          "Raise · What’s left after a move?",
+          "Aumento · ¿Cuánto queda al mudarte?",
+          "Start with $5,000 more a year, assume 30% tax on the raise, then subtract $200 in extra rent and $50 in extra monthly travel.",
+          "Supón un aumento anual de $5,000 con un impuesto del 30%. Resta $200 más de renta y $50 más de transporte al mes.",
+          "/lab/",
+        ],
+      };
+      function show() {
+        const key = el("pick").value,
+          q = questions[key],
+          item = data[key];
+        put("title", item.title[+es]);
+        put("query", item.query);
+        put("answer", item.output);
+        el("answer").classList.toggle("url", key === "trace");
+        put("meaning", q[2 + Number(es)]);
+        el("origin").href = q[4] + (es && q[4].endsWith("/") ? "?lang=es" : "");
+        put(
+          "origin",
+          q[4].startsWith("http")
+            ? t("BLS via O*NET · May 2025 ↗", "BLS vía O*NET · Mayo de 2025 ↗")
+            : q[4].endsWith("/")
+              ? t("Try the calculator →", "Probar la calculadora →")
+              : t("Check the data →", "Consultar datos →"),
+        );
+        put("copy", t("Copy SQL", "Copiar SQL"));
+      }
+      function render() {
+        document.documentElement.lang = es ? "es" : "en";
+        document.title =
+          t("SQL examples", "Ejemplos de SQL") + " | Marco Venegas";
+        put(
+          "kicker",
+          t("Behind the numbers · SQLite", "Detrás de las cifras · SQLite"),
+        );
+        put(
+          "heading",
+          t("Where do the numbers come from?", "¿De dónde salen las cifras?"),
+        );
+        put(
+          "desc",
+          t(
+            "Pick a question to see the answer and the SQL that produced it. These examples use fixed inputs so you can check the math.",
+            "Elige una pregunta para ver el resultado y la consulta SQL que lo generó. Los ejemplos usan datos fijos para que puedas comprobar los cálculos.",
+          ),
+        );
+        put("label", t("Choose a question", "Elige una pregunta"));
+        put("result", t("Answer", "Respuesta"));
+        put("queryTitle", t("SQL query", "Consulta SQL"));
+        put(
+          "methods",
+          t("How to check the numbers", "Cómo comprobar las cifras"),
+        );
+        put(
+          "process",
+          t(
+            "The pay examples start with public tables from the US Bureau of Labor Statistics. The site saves the figures by occupation and area. SQL reads the saved data, removes repeated rows for metro areas that cross state lines and links each wage to its source.",
+            "Los ejemplos salariales parten de tablas públicas de la Oficina de Estadísticas Laborales de EE. UU. El sitio conserva las cifras por ocupación y zona. SQL lee los datos, elimina registros repetidos de zonas metropolitanas que cruzan límites estatales y vincula cada salario con su fuente.",
+          ),
+        );
+        put("wageSQL", t("wages.sql", "wages.sql"));
+        put("cases", t("examples.sql", "examples.sql"));
+        put("dataset", t("BLS wage data", "Datos salariales del BLS"));
+        put("download", t("Full source ZIP", "Código completo en ZIP"));
+        put(
+          "how",
+          t(
+            "To reproduce all 18 examples, unzip the source and run python3 analysis.py with Node.js 18+ installed. The script checks every answer against this page.",
+            "Para reproducir los 18 ejemplos, descomprime el ZIP y ejecuta python3 analysis.py con Node.js 18 o posterior. El programa comprueba cada resultado de esta página.",
+          ),
+        );
+        if (data) {
+          const p = el("pick"),
+            val = p.value || location.hash.slice(1);
+          p.replaceChildren(
+            ...Object.entries(questions).map(
+              ([key, v]) => new Option(v[+es], key),
+            ),
+          );
+          p.value = Object.hasOwn(questions, val) ? val : "nursing";
+          p.disabled = false;
+          show();
+        }
+      }
+      el("pick").onchange = () => {
+        history.replaceState(null, "", "#" + el("pick").value);
+        show();
+      };
+      el("copy").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(el("query").textContent);
+          put("copy", t("Copied", "Copiado"));
+        } catch {
+          const selection = getSelection();
+          selection.selectAllChildren(el("query"));
+          put(
+            "copy",
+            t("Selected · copy manually", "Seleccionado · copia el texto"),
+          );
+        }
+      };
+      document.querySelectorAll("#mvbar button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            es = b.lang === "es";
+            render();
+          }),
+      );
+      render();
+      fetch("/sql/examples.json")
+        .then((r) => r.json())
+        .then((d) => {
+          data = d;
+          render();
+        })
+        .catch(() =>
+          put(
+            "desc",
+            t(
+              "Please refresh to load the examples.",
+              "Actualiza para cargar los ejemplos.",
+            ),
+          ),
+        );
+    </script>
+  </body>
+</html>
