@@ -77,26 +77,35 @@ def build():
     db.executescript((DIST / "sql/portfolio.sql").read_text(encoding="utf-8"))
     db.executescript((DIST / "sql/decision_cases.sql").read_text(encoding="utf-8"))
     db.executescript("""
-        CREATE TABLE wage(soc TEXT, region TEXT, p10 INTEGER, p25 INTEGER, median INTEGER,
-          p75 INTEGER, p90 INTEGER, PRIMARY KEY(soc,region),
-          CHECK(p10<=p25 AND p25<=median AND median<=p75 AND p75<=p90));
+        CREATE TEMP TABLE raw_wages(doc TEXT NOT NULL CHECK(json_valid(doc)));
         CREATE TABLE credit_band(floor_score INTEGER PRIMARY KEY, new_apr REAL, used_apr REAL);
     """)
-    for soc, item in read("pay/wages.json")["jobs"].items():
-        regions = {"US":item["us"], **item["states"]}
-        for areas in item["areas"].values():
-            for region,*v in areas:
-                if regions.setdefault(region,v) != v:
-                    raise ValueError((soc,region))
-        db.executemany("INSERT INTO wage VALUES(?,?,?,?,?,?,?)",
-                       [(soc,region,*v) for region,v in regions.items()])
+    db.execute("INSERT INTO raw_wages VALUES (?)", ((DIST/"pay/wages.json").read_text(encoding="utf-8"),))
+    db.executescript((DIST / "sql/wages.sql").read_text(encoding="utf-8"))
     db.executemany("INSERT INTO credit_band VALUES (?,?,?)",
                    [(r["min"],r["newPct"],r["usedPct"]) for r in read("research/benchmarks.json")["auto"]["tiers"]])
+    for table, source, query in (("raw_catalog","pay/catalog.json","specialties"),
+                                 ("raw_tax","pay/tax.json","relocation")):
+        db.execute(f"CREATE TEMP TABLE {table}(doc TEXT NOT NULL CHECK(json_valid(doc)))")
+        db.execute(f"INSERT INTO {table} VALUES (?)", ((DIST/source).read_text(encoding="utf-8"),))
+        db.executescript((DIST/f"sql/{query}.sql").read_text(encoding="utf-8"))
+    db.execute("CREATE TABLE card_survey(population TEXT PRIMARY KEY,card_owners INT,among_owners INT,among_adults INT)")
+    db.execute("INSERT INTO card_survey VALUES(?,?,?,?)",read("research/benchmarks.json")["cards"]["overall"])
     return db
 
 def examples(con):
     # Keep the query and the numbers shown beside it reproducible as one unit.
     labels={
+        "icu":["Specialties / wage groups / annual median","Especialidades / grupos salariales / mediana anual","{} / {} / ${:,.0f}"],
+        "analysts":["Analyst menu options / unique BLS categories","Opciones de analista / categorías únicas del BLS","{} / {}"],
+        "state":["CA income tax / 50-state average","Impuesto de California / promedio de 50 estados","${:,.2f} / ${:,.2f}"],
+        "move":["Annual / monthly state income tax difference","Diferencia estatal anual / mensual","${:,.2f} / ${:,.2f}"],
+        "indexrate":["Annualized S&P 500 return · 1996–2025","Rendimiento anualizado del S&P 500 · 1996–2025","{:.2f}%"],
+        "cards":["Own a card / roll over among owners / estimated and reported shares of all adults","Con tarjeta / con saldo entre titulares / proporciones estimada y publicada de todos los adultos","{}% / {}% / {:.0f}% / {}%"],
+        "nursing":["Registered nurses · San Diego, US and difference","Enfermería registrada · San Diego, EE. UU. y diferencia","${:,.0f} / ${:,.0f} / ${:,.0f}"],
+        "coverage":["Occupations and wage records","Ocupaciones y registros salariales","{:,.0f} / {:,.0f}"],
+        "trace":["Software developers · California source","Desarrollo de software · Fuente de California","{}"],
+        "range":["Truck drivers in San Diego · 25th, 50th and 75th percentiles","Camioneros en San Diego · Percentiles 25, 50 y 75","${:,.0f} / ${:,.0f} / ${:,.0f}"],
         "home":["Sale ZIPs with two-bedroom schedules","ZIP de venta con tablas de dos recámaras","{:,.0f}"],
         "pay":["San Diego analyst median and gap vs US","Mediana de analistas en San Diego y diferencia nacional","${:,.0f} / ${:,.0f}"],
         "housing":["92101 · Home at 3% and down payment at 4% after 30 years","92101 · Casa al 3% y enganche al 4% a 30 años","${:,.0f} / ${:,.0f}"],
@@ -120,6 +129,23 @@ def examples(con):
 if __name__ == "__main__":
     con = build()
     results = examples(con)
+    assert con.execute("SELECT COUNT(*) FROM staged_wage").fetchone() == (5135,)
+    assert con.execute("SELECT COUNT(*) FROM wage_exceptions").fetchone() == (0,)
+    assert con.execute("SELECT COUNT(*) FROM wage_benchmarks").fetchone() == (5123,)
+    assert con.execute("SELECT COUNT(*) FROM occupation").fetchone() == (132,)
+    assert results["nursing"]["output"] == "$139,520 / $97,550 / $41,970"
+    assert results["trace"]["output"] == "https://www.onetonline.org/link/localwages/15-1252.00?st=CA"
+    assert con.execute("SELECT count(*), count(distinct soc) FROM san_diego_jobs").fetchone()==(228,132)
+    assert con.execute("SELECT count(*) FROM relocation").fetchone()==(51,)
+    assert results["indexrate"]["output"]=="10.35%"
+    assert results["icu"]["output"]=="2 / 1 / $139,520"
+    state_js = json.loads(subprocess.check_output(["node","-e","""
+      const T=require('./pay/taxes.js'), d=require('./pay/tax.json');
+      console.log(JSON.stringify(Object.fromEntries(Object.keys(d.states).map(k=>[k,T.calculate(d,k,1e5)]))));
+    """],cwd=DIST))
+    for state, amount, mean in con.execute("SELECT st, annual_tax, state_average FROM relocation"):
+        assert abs(state_js[state]["income"]-amount)<1e-6, state
+        assert abs(state_js[state]["average"]-mean)<1e-6, state
     assert results == read("sql/examples.json")
     print("Verified",len(results),"SQL results and",con.execute("SELECT count(*) FROM wage").fetchone()[0],"wage rows")
     assert con.execute("SELECT sum(zip_count) FROM housing_coverage").fetchone()[0] == 2*41689
