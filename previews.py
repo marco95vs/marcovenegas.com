@@ -11,6 +11,7 @@ cards = {
     "research": ("Credit in context", "Explore loan rates and survey data", "#8ed5f7"),
     "lab": ("What if?", "A raise, a daily habit or three years of waiting", "#f2b7df"),
     "profile": ("Marco Venegas", "Business intelligence and operations analytics", "#92daf5"),
+    "pay": ("Pay by profession", "Your occupation, your market, the national median", "#98e2d5"),
     "resume": ("Experience", "Marco Venegas  /  Bilingual business analyst", "#c4c1ff"),
 }
 
