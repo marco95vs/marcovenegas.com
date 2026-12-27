@@ -1,4 +1,4 @@
-// All tools have the same eight destinations. Each page owns its language controls.
+// All tools have the same nine destinations. Each page owns its language controls.
 (() => {
   const page = location.pathname.split("/")[1].split(".")[0];
   const style = document.createElement("style");
@@ -8,7 +8,7 @@
  #mvbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:76px;height:auto;border:0;border-bottom:1px solid var(--rule);padding:12px 0;margin:0 auto;font:15px/1.3 Arial,Helvetica,sans-serif;color:#f4f6ff}
  #mvbar a{display:flex;align-items:center;color:inherit;text-decoration:none;line-height:1.3;white-space:nowrap}
  #mvbar .mvbrand{gap:11px;font-size:18px;font-weight:600;letter-spacing:-.045em}
- #mvbar .mvpaths{display:flex;gap:clamp(16px,2.65vw,38px);align-items:center}
+ #mvbar .mvpaths{display:flex;gap:clamp(16px,2vw,30px);align-items:center}
  #mvbar .mvpaths a{font-size:15px;color:#bbc4db;min-height:42px;position:relative}
  #mvbar .mvpaths a:hover,#mvbar .mvpaths a[aria-current]{color:#94dbff}
  #mvbar .mvpaths a[aria-current]::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;border-radius:2px;background:linear-gradient(100deg,#81deff,#a893ff)}
@@ -22,7 +22,7 @@
  #mvbar .mvpaths{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:5px}
  #mvbar .mvpaths a{font-size:14px;min-height:43px}
  #mvbar .mvbrand{font-size:17px}#mvbar .mvlang button{height:33px}}
- @media(max-width:630px){#mvbar .mvpaths{display:grid;grid-template-columns:repeat(4,1fr);gap:0}#mvbar .mvpaths a{justify-content:center}#mvbar .mvpaths a:nth-child(5){grid-column:1}#mvbar .mvpaths a[aria-current]{background:#17273e;border-radius:10px}#mvbar .mvpaths a[aria-current]::after{display:none}}
+ @media(max-width:780px){#mvbar .mvpaths{display:grid;grid-template-columns:repeat(3,1fr);gap:0}#mvbar .mvpaths a{justify-content:center}#mvbar .mvpaths a[aria-current]{background:#17273e;border-radius:10px}#mvbar .mvpaths a[aria-current]::after{display:none}}
  @media(max-width:400px){#mvbar .mvpaths a{font-size:13px}}
  @media(max-width:354px){#mvbar .mvpaths{gap:3px}#mvbar .mvpaths a{font-size:12px;letter-spacing:-.02em}}
  `;
@@ -38,6 +38,7 @@
     ["", "Home", "Inicio"],
     ["commute", "Car costs", "Autos"],
     ["housing", "Housing", "Hogar"],
+    ["pay", "Pay", "Salarios"],
     ["loans", "Loans", "Préstamos"],
     ["research", "Credit", "Crédito"],
     ["stocks", "Stocks", "Bolsa"],
@@ -162,10 +163,15 @@ window.MV = (() => {
     else at.after(line);
     const label = () => {
       b.textContent = tr("Copy scenario link", "Copiar enlace del escenario");
-      message.textContent = tr(
-        "Anyone with the link can see these inputs.",
-        "Quien tenga el enlace verá estos datos.",
-      );
+      message.textContent = ["payResult", "digest"].includes(id)
+        ? tr(
+            "Age, education and pay are left out.",
+            "Se omiten la edad, la escolaridad y el sueldo.",
+          )
+        : tr(
+            "Anyone with the link can see these inputs.",
+            "Quien tenga el enlace verá estos datos.",
+          );
     };
     label();
     new MutationObserver(label).observe(document.documentElement, {
