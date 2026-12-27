@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pay by profession | Marco Venegas</title>
+    <meta
+      name="description"
+      content="Compare a salary with local and national BLS wage percentiles. Explore in English or Spanish with Marco Venegas."
+    />
+    <meta property="og:title" content="Pay by profession | Marco Venegas" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Compare a salary with local and national BLS wage percentiles. English and Spanish."
+    />
+    <meta property="og:url" content="https://marcovenegas.com/pay/" />
+    <meta
+      property="og:image"
+      content="https://marcovenegas.com/previews/pay.png"
+    />
+    <meta property="og:image:alt" content="Marco Venegas · Pay by profession" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2398e2d5'/%3E%3Ctext x='20' y='30' font-family='Arial' font-weight='bold' font-size='27' text-anchor='middle' fill='%230b1223'%3E%24%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        width: min(1140px, 92%);
+        background: #090e1b;
+        color: #f0f6ff;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+      }
+      h1 {
+        font-size: clamp(38px, 5vw, 64px);
+        letter-spacing: -0.05em;
+        line-height: 1.1;
+        margin: 12px 0;
+      }
+      header {
+        margin: 42px 0 24px;
+      }
+      header p {
+        color: #c5d5ef;
+        max-width: 70ch;
+      }
+      .payRow {
+        display: grid;
+        grid-template-columns: 32% minmax(0, 1fr);
+        align-items: start;
+        gap: 20px;
+      }
+      .payRow .mvBox {
+        grid-column: auto;
+        margin: 0;
+      }
+      .payRow .mvFields {
+        grid-template-columns: 1fr;
+      }
+      .payRow button {
+        margin-top: 10px;
+      }
+      #salaryStatus {
+        color: #ffbbac;
+      }
+      @media (max-width: 820px) {
+        .payRow {
+          grid-template-columns: 1fr;
+        }
+        .payRow .mvFields {
+          grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(230px, 100%), 1fr)
+          );
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <link rel="stylesheet" href="/insights.css" />
+    <script src="/nav.js"></script>
+    <script src="/metrics.js"></script>
+    <script src="/insights.js"></script>
+    <main>
+      <header>
+        <span class="mvEyebrow">BLS · OEWS / 05.2025</span>
+        <h1 id="payTitle">How does your pay compare?</h1>
+        <p id="payIntro"></p>
+      </header>
+      <div class="payRow">
+        <section class="mvBox">
+          <h2 id="payInputs">Your comparison</h2>
+          <div class="mvFields">
+            <label
+              ><span id="zipTitle">ZIP</span
+              ><input
+                id="zip"
+                value="92101"
+                inputmode="numeric"
+                maxlength="5"
+                autocomplete="off"
+            /></label>
+            <label
+              ><span id="jobTitle">Profession</span
+              ><select id="job"></select
+            ></label>
+            <label
+              ><span id="salaryTitle"></span
+              ><input
+                id="salary"
+                type="number"
+                step="any"
+                min="0"
+                max="10000000"
+                value="100000"
+            /></label>
+            <label
+              ><span id="ageTitle"></span
+              ><input
+                type="number"
+                id="age"
+                min="16"
+                max="100"
+                placeholder="16–100"
+                autocomplete="off"
+            /></label>
+            <label
+              ><span id="degreeTitle"></span
+              ><select id="degree"></select
+            ></label>
+          </div>
+          <p id="salaryStatus" role="status"></p>
+          <small id="privacy"></small
+          ><button id="printPay" class="mvchip"></button>
+        </section>
+        <section class="mvBox" id="payResult" aria-live="polite"></section>
+      </div>
+    </main>
+    <script src="/commute/model.js"></script>
+    <script src="/pay/app.js"></script>
+  </body>
+</html>
