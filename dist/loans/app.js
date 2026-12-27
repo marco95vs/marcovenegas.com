@@ -42,10 +42,20 @@ function language(l) {
     "What does borrowing cost you?",
     "¿Cuánto te cuesta pedir prestado?",
   );
-  $("#intro").textContent = t(
-    "Explore how interest rates change your payments and long-term savings.",
-    "Descubre cómo las tasas de interés cambian tus pagos y ahorros a largo plazo.",
-  );
+  $("#intro").textContent = [
+    t(
+      "Enter the same loan amount and term for two offers. Change the annual rates to compare monthly payments and total interest.",
+      "Usa el mismo monto y plazo para dos ofertas. Cambia las tasas anuales para comparar las mensualidades y los intereses totales.",
+    ),
+    t(
+      "Would you pay in full today or take a loan and invest the cash? Try a lower return to see if the answer changes.",
+      "¿Pagarías de contado o pedirías un préstamo para invertir el dinero? Prueba un rendimiento menor para ver si cambia el resultado.",
+    ),
+    t(
+      "Compare paying off the balance today with investing the same amount and making monthly payments. Investment returns can vary.",
+      "Compara liquidar la deuda hoy con invertir ese mismo monto y pagar la deuda en mensualidades. El rendimiento puede variar.",
+    ),
+  ][m];
   $(".tabs").innerHTML = [
     t("Compare rates", "Comparar tasas"),
     t("Cash vs. financing", "Contado o crédito"),
@@ -72,8 +82,12 @@ function language(l) {
       t("Debt balance", "Saldo de la deuda"),
     ][m],
     t("Term in months", "Plazo en meses"),
-    m ? t("Loan rate", "Tasa anual") : t("Rate A", "Tasa A"),
-    m ? t("Annual return", "Rendimiento anual") : t("Rate B", "Tasa B"),
+    m
+      ? t("Loan rate", "Tasa anual")
+      : t("Offer A · annual rate", "Oferta A · tasa anual"),
+    m
+      ? t("Annual return", "Rendimiento anual")
+      : t("Offer B · annual rate", "Oferta B · tasa anual"),
   ];
   function field(i) {
     return (
@@ -129,7 +143,7 @@ function language(l) {
         ' <a href="https://fred.stlouisfed.org/series/RIFLPBCIANM60NM" target="_blank" rel="noopener">FRED</a>') +
     "</div>";
   bindTip();
-  $("summary").textContent = t("How the math works", "Cómo se calcula");
+  $("main summary").textContent = t("How the math works", "Cómo se calcula");
   $("#method").innerHTML =
     "<p>" +
     t(
@@ -197,8 +211,8 @@ function update() {
         m === 1 ? t("Finance", "Financiar") : t("Invest now", "Invertir hoy"),
       ]
     : [
-        t("Rate A", "Tasa A") + " · " + a + "%",
-        t("Rate B", "Tasa B") + " · " + b + "%",
+        t("Offer A · annual rate", "Oferta A · tasa anual") + " · " + a + "%",
+        t("Offer B · annual rate", "Oferta B · tasa anual") + " · " + b + "%",
       ];
   let title =
     Math.abs(diff) < 0.005
