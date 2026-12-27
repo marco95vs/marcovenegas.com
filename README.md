@@ -6,6 +6,7 @@ How far can a lower energy rate or a better loan offer move a household budget? 
 
 | Try it | Key question | Evidence |
 | --- | --- | --- |
+| [Pay](https://marcovenegas.com/pay/) | How does an offer compare with the middle half of a profession? | [Wage data](dist/pay/wages.json), [selection rules](dist/metrics.js), [SQL](dist/sql/examples.sql) |
 | [Commute](https://marcovenegas.com/commute/) | At what charging price would a hybrid cost less to drive? | [Inputs and sources](dist/commute/data.json), [cost model](dist/commute/model.js), [tests](test.js) |
 | [Rent or buy](https://marcovenegas.com/housing/) | What monthly rent makes buying and renting break even? | [ZIP evidence](dist/housing/paired.csv), [cash flows](dist/housing/model.js), [tests](test.js) |
 | [Loans](https://marcovenegas.com/loans/) | How much does the rate change total interest? | [SQL reconciliation](audit.sql), [amortization](dist/model.js), [Excel checks](verify.py) |
@@ -13,7 +14,38 @@ How far can a lower energy rate or a better loan offer move a household budget? 
 | [Stocks](https://marcovenegas.com/stocks/) | How did a lump sum grow over 1–100 calendar years? | [Returns](dist/stocks/returns.json), [compounding](dist/stocks/model.js), [SQL](dist/sql/portfolio.sql) |
 | [Scenarios](https://marcovenegas.com/lab/) | How much of a raise survives a move? What is the cost of waiting? | [Four models](dist/lab/model.js), [SQL comparison](dist/sql/decision_cases.sql) |
 
-**Start here** · [Take the tour](https://marcovenegas.com/#tour), then [change the route](https://marcovenegas.com/commute/). For a code review, follow the inputs into [the SQL cases](dist/sql/decision_cases.sql) and [regression tests](test.js). [Printable résumé](https://marcovenegas.com/resume/) · [LinkedIn](https://www.linkedin.com/in/marcovenegas95) · [Email](mailto:marco95vs@gmail.com).
+**Start here** · [When does buying beat renting?](https://marcovenegas.com/housing/) · [See a San Diego nursing salary comparison](https://marcovenegas.com/pay/#s?zip=92101&job=29-1141)
+
+## A decision in 60 seconds
+
+At ZIP 92101, would you buy a $694,642 home or rent for $4,090 including utilities? With the example 7.21% fixed loan, 20% down, 3% home growth and 4% investment return, the buyer first catches up at year 18. At year seven the renter leads by $82,427. By year 30 the buyer leads by $508,396. Shortening the stay changes the decision. Match the properties and check actual HOA dues, insurance and assessments before relying on a result.
+
+| Year 30, nominal USD | Amount |
+| --- | ---: |
+| Market value before sale | $1,686,078 |
+| Sale proceeds after 5% costs and remaining loan | $1,601,775 |
+| Down payment alone compounded today | $450,600 |
+| Buyer including side investments | $1,718,216 |
+| Renter including the initial cash and monthly savings | $1,209,820 |
+
+The first three rows isolate different assets. Only the last two compare equal budgets. Break-even is the first nonnegative end-of-year difference in the first 30 years. A lead can reverse. The monthly income shares use gross household income. Time to save rounds up to the next whole month and ignores interest, closing costs and price changes. Sensitivity changes one input at a time by one percentage point or five years within the allowed bounds.
+
+[Regional price history](dist/housing/history.js) records cumulative Q2 2016 to Q2 2026 FHFA HPI changes as reported by [ZIP Appreciation](https://zipappreciation.com/zip/921) for 109 prefixes, 50 states, DC and the US. Each prefix builds its own source URL and each state entry includes the source prefix. Annualize with (1 + total change) raised to one tenth, minus one. Use the matching ZIP3 in the same state or the state series. The default assumption stays at 3% until edited. Extrapolating a past decade is a hypothetical sensitivity test. It cannot predict a parcel's resale price.
+
+## Pay report and geographic limits
+
+[Pay by profession](https://marcovenegas.com/pay/) · [Salarios en español](https://marcovenegas.com/pay/?lang=es) · [National and local percentiles](dist/pay/wages.json)
+
+The extract includes 15 occupations and 602 distinct occupation and geography rows. [BLS May 2025 OEWS](https://www.bls.gov/oes/2025/may/oes_tec.htm) annual wage percentiles come from [O*NET local wages](https://www.onetonline.org/link/localwages/13-1111.00?st=CA). The source template uses the SOC code and state. The middle half runs from P25 to P75. Exact means are unavailable in these extracts. Missing or top-coded metro observations are excluded. For ZIPs mapped to a metro, the state and principal city select an approximate wage area. Otherwise use the state or US value, labeled at the point of comparison. Coverage varies by occupation. The occupation is a proxy selected by job duties. RN estimates include different specialties. Regular wages can include incentives, and exclude overtime and premium pay.
+
+[Q3 2026 age groups](https://www.bls.gov/news.release/wkyeng.t03.htm) and [2025 educational attainment](https://www.bls.gov/emp/tables/unemployment-earnings-education.htm) report separate national weekly medians for full-time workers. Education applies to ages 25+ and excludes October 2025. These distributions are never combined into an individual offer recommendation. The home report divides a partial annualized rent and commute budget by gross annual wages. The occupation link excludes age, pay and education. Other tools include user-entered financial inputs in a URL fragment only when the visitor chooses to share.
+
+## Additional measures
+
+- Each [SQL example](dist/sql/examples.sql) runs in SQLite against public observations or labeled fixed inputs. The [paired results](dist/sql/examples.json) are built by release.py and recomputed by analysis.py. Every interactive tool displays a query beside its result, separate from live edits.
+- The commute tool filters by model year, alphabetical make and model. Annual energy divided by annual miles gives cost per mile. Simple payback divides the user-entered premium by annual energy savings against the gas option. No positive savings means no payback for a positive premium. Energy sensitivity uses ±20%. Ownership costs beyond energy are excluded.
+- Extra loan principal is paid monthly with the installment. Interest accrues on the outstanding balance. The final payment is capped at the remaining payoff. The credit tool compares interest across national APR bands and computes total reported balances divided by limits. [CFPB utilization guidance](https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-and-keep-a-good-credit-score-en-318/) is a reference.
+- [US CPI-U, all items, unadjusted](https://fred.stlouisfed.org/series/CPIAUCNS) December levels for 1925–2025 deflate total growth before annualization. The annual drawdown uses each closing balance divided by the highest prior balance including initial capital, minus one. Recovery counts from the deepest low to the first year-end back at that peak. This frequency can miss deeper intrayear declines.
 
 ## SQL portfolio
 
@@ -50,7 +82,7 @@ Compound growth multiplies all annual factors, takes the nth root and subtracts 
 
 ## Rent or buy for seven years?
 
-[Run the comparison](https://marcovenegas.com/housing/) · [Versión en español](https://marcovenegas.com/housing/?lang=es) · [Download the paired ZIP data](https://marcovenegas.com/housing/paired.csv)
+[Run the seven-year comparison](https://marcovenegas.com/housing/#s?zip=92101&years=7) · [Versión en español](https://marcovenegas.com/housing/?lang=es) · [Download the paired ZIP data](https://marcovenegas.com/housing/paired.csv)
 
 **Question.** What rent would leave the same ending balance as buying, making the payments and selling after seven years? ZIP 92101 is a worked example. The housing types differ across sources, so replace both inputs with comparable properties before interpreting a result.
 
@@ -188,6 +220,8 @@ The [scenario lab](https://marcovenegas.com/lab/) uses editable examples. A rais
 The five answers in the [quiz](https://marcovenegas.com/lab/#quiz) stay in page memory. The copy button writes calculator inputs into the link fragment. Anyone receiving the link can read those inputs. Use hypothetical values. The website includes no tracking scripts. The [preview generator](previews.py) needs Pillow and DejaVu Sans. Running it once builds all nine social images. The release script also generates missing previews before packaging.
 
 ## En español
+
+En [Salarios](https://marcovenegas.com/pay/?lang=es), la mediana y los percentiles provienen del BLS. La edad y los estudios dan contexto nacional por separado. En [Vivienda](https://marcovenegas.com/housing/?lang=es), el ejemplo de 92101 alcanza el equilibrio en el año 18. La comparación a 30 años distingue la inversión del enganche del escenario con presupuestos iguales.
 
 En [Bolsa](https://marcovenegas.com/stocks/?lang=es) puedes comparar el crecimiento de una inversión y la media anual de 92 series. En [Simula](https://marcovenegas.com/lab/?lang=es) puedes estimar cuánto te queda de un aumento después de impuestos y gastos. El mapa ofrece 156 ejemplos. Hay 7,257 referencias de renta por ZIP y 140 precios de venta locales. Para otras zonas se indica cuándo se usa el prefijo o el estado. Los [casos de SQL](dist/sql/portfolio.sql) muestran el cálculo de medianas por zona, los cambios de costo según la tarifa eléctrica y el rendimiento compuesto.
 
