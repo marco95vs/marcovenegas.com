@@ -1,0 +1,2286 @@
+{
+  "13-1111": {
+    "names": [
+      "Management analyst",
+      "Analista de gestión"
+    ],
+    "options": [
+      [
+        "13-1111",
+        "Management analyst",
+        "Analista de gestión"
+      ],
+      [
+        "13-1111",
+        "Workforce planning",
+        "Planificación de personal"
+      ],
+      [
+        "13-1111",
+        "Process analysis",
+        "Análisis de procesos"
+      ]
+    ]
+  },
+  "13-1082": {
+    "names": [
+      "Project management specialist",
+      "Especialista en gestión de proyectos"
+    ],
+    "options": [
+      [
+        "13-1082",
+        "Project management specialist",
+        "Especialista en gestión de proyectos"
+      ]
+    ]
+  },
+  "13-1081": {
+    "names": [
+      "Logistician",
+      "Especialista en logística"
+    ],
+    "options": [
+      [
+        "13-1081",
+        "Logistician",
+        "Especialista en logística"
+      ],
+      [
+        "13-1081",
+        "Transportation planning",
+        "Planificación del transporte"
+      ],
+      [
+        "13-1081",
+        "Inventory planning",
+        "Gestión de inventarios"
+      ]
+    ]
+  },
+  "13-2051": {
+    "names": [
+      "Financial or investment analyst",
+      "Analista financiero o de inversiones"
+    ],
+    "options": [
+      [
+        "13-2051",
+        "Financial or investment analyst",
+        "Analista financiero o de inversiones"
+      ],
+      [
+        "13-2051",
+        "Financial planning and analysis",
+        "Planeación y análisis financiero"
+      ],
+      [
+        "13-2051",
+        "Investment research",
+        "Análisis de inversiones"
+      ]
+    ]
+  },
+  "13-2011": {
+    "names": [
+      "Accountant or auditor",
+      "Contador o auditor"
+    ],
+    "options": [
+      [
+        "13-2011",
+        "Accountant or auditor",
+        "Contador o auditor"
+      ],
+      [
+        "13-2011",
+        "Audit",
+        "Auditoría"
+      ],
+      [
+        "13-2011",
+        "Tax accounting",
+        "Contabilidad fiscal"
+      ],
+      [
+        "13-2011",
+        "Cost accounting",
+        "Contabilidad de costos"
+      ]
+    ]
+  },
+  "13-1161": {
+    "names": [
+      "Market research analyst",
+      "Analista de mercados"
+    ],
+    "options": [
+      [
+        "13-1161",
+        "Market research analyst",
+        "Analista de mercados"
+      ]
+    ]
+  },
+  "15-1211": {
+    "names": [
+      "Computer systems analyst",
+      "Analista de sistemas"
+    ],
+    "options": [
+      [
+        "15-1211",
+        "Computer systems analyst",
+        "Analista de sistemas"
+      ]
+    ]
+  },
+  "15-2031": {
+    "names": [
+      "Operations research analyst",
+      "Analista de investigación operativa"
+    ],
+    "options": [
+      [
+        "15-2031",
+        "Operations research analyst",
+        "Analista de investigación operativa"
+      ]
+    ]
+  },
+  "15-2051": {
+    "names": [
+      "Data scientist",
+      "Científico de datos"
+    ],
+    "options": [
+      [
+        "15-2051",
+        "Data scientist",
+        "Científico de datos"
+      ]
+    ]
+  },
+  "11-9111": {
+    "names": [
+      "Healthcare services manager",
+      "Gerente de servicios de salud"
+    ],
+    "options": [
+      [
+        "11-9111",
+        "Healthcare services manager",
+        "Gerente de servicios de salud"
+      ]
+    ]
+  },
+  "29-1141": {
+    "names": [
+      "Registered nurse (RN)",
+      "Enfermero profesional (RN)"
+    ],
+    "options": [
+      [
+        "29-1141",
+        "All registered nurses",
+        "Toda la enfermería registrada"
+      ],
+      [
+        "29-1141",
+        "ICU · Intensive care",
+        "UCI · Cuidados intensivos"
+      ],
+      [
+        "29-1141",
+        "ER · Emergency room",
+        "Urgencias · ER"
+      ],
+      [
+        "29-1141",
+        "Pediatrics",
+        "Pediatría"
+      ],
+      [
+        "29-1141",
+        "Operating room",
+        "Quirófano"
+      ],
+      [
+        "29-1141",
+        "Labor and delivery",
+        "Trabajo de parto y parto"
+      ],
+      [
+        "29-1141",
+        "Medical and surgical care",
+        "Medicina y cirugía"
+      ],
+      [
+        "29-1141",
+        "Oncology",
+        "Oncología"
+      ],
+      [
+        "29-1141",
+        "Telemetry",
+        "Telemetría"
+      ],
+      [
+        "29-1141",
+        "Home health",
+        "Atención a domicilio"
+      ],
+      [
+        "29-1141",
+        "Neonatal intensive care",
+        "Cuidados intensivos neonatales"
+      ],
+      [
+        "29-1141",
+        "Travel nursing",
+        "Enfermería de viaje"
+      ]
+    ]
+  },
+  "29-1171": {
+    "names": [
+      "Nurse practitioner (NP)",
+      "Enfermero de práctica avanzada (NP)"
+    ],
+    "options": [
+      [
+        "29-1171",
+        "Nurse practitioner (NP)",
+        "Enfermero de práctica avanzada (NP)"
+      ],
+      [
+        "29-1171",
+        "Family care",
+        "Medicina familiar"
+      ],
+      [
+        "29-1171",
+        "Acute care",
+        "Atención aguda"
+      ],
+      [
+        "29-1171",
+        "Psychiatry",
+        "Psiquiatría"
+      ]
+    ]
+  },
+  "29-1151": {
+    "names": [
+      "Nurse anesthetist (CRNA)",
+      "Enfermero anestesista (CRNA)"
+    ],
+    "options": [
+      [
+        "29-1151",
+        "Nurse anesthetist (CRNA)",
+        "Enfermero anestesista (CRNA)"
+      ]
+    ]
+  },
+  "29-1161": {
+    "names": [
+      "Nurse midwife",
+      "Enfermero obstétrico"
+    ],
+    "options": [
+      [
+        "29-1161",
+        "Nurse midwife",
+        "Enfermero obstétrico"
+      ]
+    ]
+  },
+  "29-2061": {
+    "names": [
+      "Licensed practical or vocational nurse (LPN/LVN)",
+      "Enfermero con licencia (LPN/LVN)"
+    ],
+    "options": [
+      [
+        "29-2061",
+        "Licensed practical or vocational nurse (LPN/LVN)",
+        "Enfermero con licencia (LPN/LVN)"
+      ]
+    ]
+  },
+  "15-1252": {
+    "names": [
+      "Software developer",
+      "Desarrollador de software"
+    ],
+    "options": [
+      [
+        "15-1252",
+        "Software developer",
+        "Desarrollador de software"
+      ],
+      [
+        "15-1252",
+        "Front end",
+        "Interfaz de usuario"
+      ],
+      [
+        "15-1252",
+        "Back end",
+        "Servidor"
+      ],
+      [
+        "15-1252",
+        "Mobile apps",
+        "Aplicaciones móviles"
+      ]
+    ]
+  },
+  "15-1254": {
+    "names": [
+      "Web developer",
+      "Desarrollador web"
+    ],
+    "options": [
+      [
+        "15-1254",
+        "Web developer",
+        "Desarrollador web"
+      ]
+    ]
+  },
+  "15-1255": {
+    "names": [
+      "Digital interface designer",
+      "Diseñador de interfaces digitales"
+    ],
+    "options": [
+      [
+        "15-1255",
+        "Digital interface designer",
+        "Diseñador de interfaces digitales"
+      ]
+    ]
+  },
+  "15-1212": {
+    "names": [
+      "Information security analyst",
+      "Analista de seguridad informática"
+    ],
+    "options": [
+      [
+        "15-1212",
+        "Information security analyst",
+        "Analista de seguridad informática"
+      ]
+    ]
+  },
+  "15-1232": {
+    "names": [
+      "Computer support specialist",
+      "Especialista en soporte informático"
+    ],
+    "options": [
+      [
+        "15-1232",
+        "Computer support specialist",
+        "Especialista en soporte informático"
+      ]
+    ]
+  },
+  "15-1244": {
+    "names": [
+      "Network and systems administrator",
+      "Administrador de redes y sistemas"
+    ],
+    "options": [
+      [
+        "15-1244",
+        "Network and systems administrator",
+        "Administrador de redes y sistemas"
+      ]
+    ]
+  },
+  "15-1242": {
+    "names": [
+      "Database administrator",
+      "Administrador de bases de datos"
+    ],
+    "options": [
+      [
+        "15-1242",
+        "Database administrator",
+        "Administrador de bases de datos"
+      ]
+    ]
+  },
+  "15-1253": {
+    "names": [
+      "Software quality assurance analyst or tester",
+      "Analista de calidad de software"
+    ],
+    "options": [
+      [
+        "15-1253",
+        "Software quality assurance analyst or tester",
+        "Analista de calidad de software"
+      ]
+    ]
+  },
+  "15-2041": {
+    "names": [
+      "Statistician",
+      "Estadístico"
+    ],
+    "options": [
+      [
+        "15-2041",
+        "Statistician",
+        "Estadístico"
+      ]
+    ]
+  },
+  "15-2011": {
+    "names": [
+      "Actuary",
+      "Actuario"
+    ],
+    "options": [
+      [
+        "15-2011",
+        "Actuary",
+        "Actuario"
+      ]
+    ]
+  },
+  "11-3021": {
+    "names": [
+      "IT manager",
+      "Gerente de sistemas informáticos"
+    ],
+    "options": [
+      [
+        "11-3021",
+        "IT manager",
+        "Gerente de sistemas informáticos"
+      ]
+    ]
+  },
+  "13-1071": {
+    "names": [
+      "Human resources specialist",
+      "Especialista en recursos humanos"
+    ],
+    "options": [
+      [
+        "13-1071",
+        "Human resources specialist",
+        "Especialista en recursos humanos"
+      ],
+      [
+        "13-1071",
+        "Recruiting",
+        "Reclutamiento"
+      ],
+      [
+        "13-1071",
+        "Employee relations",
+        "Relaciones laborales"
+      ]
+    ]
+  },
+  "13-1151": {
+    "names": [
+      "Training and development specialist",
+      "Especialista en capacitación"
+    ],
+    "options": [
+      [
+        "13-1151",
+        "Training and development specialist",
+        "Especialista en capacitación"
+      ]
+    ]
+  },
+  "13-1023": {
+    "names": [
+      "Purchasing agent",
+      "Agente de compras"
+    ],
+    "options": [
+      [
+        "13-1023",
+        "Purchasing agent",
+        "Agente de compras"
+      ]
+    ]
+  },
+  "13-1051": {
+    "names": [
+      "Cost estimator",
+      "Estimador de costos"
+    ],
+    "options": [
+      [
+        "13-1051",
+        "Cost estimator",
+        "Estimador de costos"
+      ]
+    ]
+  },
+  "13-2072": {
+    "names": [
+      "Loan officer",
+      "Oficial de crédito"
+    ],
+    "options": [
+      [
+        "13-2072",
+        "Loan officer",
+        "Oficial de crédito"
+      ]
+    ]
+  },
+  "13-2052": {
+    "names": [
+      "Personal financial advisor",
+      "Asesor financiero personal"
+    ],
+    "options": [
+      [
+        "13-2052",
+        "Personal financial advisor",
+        "Asesor financiero personal"
+      ]
+    ]
+  },
+  "13-2053": {
+    "names": [
+      "Insurance underwriter",
+      "Suscriptor de seguros"
+    ],
+    "options": [
+      [
+        "13-2053",
+        "Insurance underwriter",
+        "Suscriptor de seguros"
+      ]
+    ]
+  },
+  "13-2031": {
+    "names": [
+      "Budget analyst",
+      "Analista de presupuestos"
+    ],
+    "options": [
+      [
+        "13-2031",
+        "Budget analyst",
+        "Analista de presupuestos"
+      ]
+    ]
+  },
+  "13-2041": {
+    "names": [
+      "Credit analyst",
+      "Analista de crédito"
+    ],
+    "options": [
+      [
+        "13-2041",
+        "Credit analyst",
+        "Analista de crédito"
+      ]
+    ]
+  },
+  "11-3031": {
+    "names": [
+      "Financial manager",
+      "Gerente financiero"
+    ],
+    "options": [
+      [
+        "11-3031",
+        "Financial manager",
+        "Gerente financiero"
+      ]
+    ]
+  },
+  "11-2021": {
+    "names": [
+      "Marketing manager",
+      "Gerente de marketing"
+    ],
+    "options": [
+      [
+        "11-2021",
+        "Marketing manager",
+        "Gerente de marketing"
+      ]
+    ]
+  },
+  "11-2022": {
+    "names": [
+      "Sales manager",
+      "Gerente de ventas"
+    ],
+    "options": [
+      [
+        "11-2022",
+        "Sales manager",
+        "Gerente de ventas"
+      ]
+    ]
+  },
+  "11-1021": {
+    "names": [
+      "General or operations manager",
+      "Gerente general o de operaciones"
+    ],
+    "options": [
+      [
+        "11-1021",
+        "General or operations manager",
+        "Gerente general o de operaciones"
+      ]
+    ]
+  },
+  "11-3071": {
+    "names": [
+      "Transportation, storage or distribution manager",
+      "Gerente de transporte, almacén o distribución"
+    ],
+    "options": [
+      [
+        "11-3071",
+        "Transportation, storage or distribution manager",
+        "Gerente de transporte, almacén o distribución"
+      ]
+    ]
+  },
+  "11-3121": {
+    "names": [
+      "Human resources manager",
+      "Gerente de recursos humanos"
+    ],
+    "options": [
+      [
+        "11-3121",
+        "Human resources manager",
+        "Gerente de recursos humanos"
+      ]
+    ]
+  },
+  "11-9021": {
+    "names": [
+      "Construction manager",
+      "Gerente de construcción"
+    ],
+    "options": [
+      [
+        "11-9021",
+        "Construction manager",
+        "Gerente de construcción"
+      ]
+    ]
+  },
+  "43-3031": {
+    "names": [
+      "Bookkeeping or accounting clerk",
+      "Auxiliar contable"
+    ],
+    "options": [
+      [
+        "43-3031",
+        "Bookkeeping or accounting clerk",
+        "Auxiliar contable"
+      ]
+    ]
+  },
+  "43-3051": {
+    "names": [
+      "Payroll clerk",
+      "Auxiliar de nómina"
+    ],
+    "options": [
+      [
+        "43-3051",
+        "Payroll clerk",
+        "Auxiliar de nómina"
+      ]
+    ]
+  },
+  "43-4051": {
+    "names": [
+      "Customer service representative",
+      "Representante de atención al cliente"
+    ],
+    "options": [
+      [
+        "43-4051",
+        "Customer service representative",
+        "Representante de atención al cliente"
+      ]
+    ]
+  },
+  "43-6014": {
+    "names": [
+      "Administrative assistant",
+      "Asistente administrativo"
+    ],
+    "options": [
+      [
+        "43-6014",
+        "Administrative assistant",
+        "Asistente administrativo"
+      ]
+    ]
+  },
+  "43-6011": {
+    "names": [
+      "Executive assistant",
+      "Asistente ejecutivo"
+    ],
+    "options": [
+      [
+        "43-6011",
+        "Executive assistant",
+        "Asistente ejecutivo"
+      ]
+    ]
+  },
+  "43-4171": {
+    "names": [
+      "Receptionist",
+      "Recepcionista"
+    ],
+    "options": [
+      [
+        "43-4171",
+        "Receptionist",
+        "Recepcionista"
+      ]
+    ]
+  },
+  "43-9061": {
+    "names": [
+      "General office clerk",
+      "Auxiliar de oficina"
+    ],
+    "options": [
+      [
+        "43-9061",
+        "General office clerk",
+        "Auxiliar de oficina"
+      ]
+    ]
+  },
+  "43-6013": {
+    "names": [
+      "Medical secretary or administrative assistant",
+      "Secretario o asistente administrativo médico"
+    ],
+    "options": [
+      [
+        "43-6013",
+        "Medical secretary or administrative assistant",
+        "Secretario o asistente administrativo médico"
+      ]
+    ]
+  },
+  "43-5011": {
+    "names": [
+      "Cargo and freight agent",
+      "Agente de carga y transporte"
+    ],
+    "options": [
+      [
+        "43-5011",
+        "Cargo and freight agent",
+        "Agente de carga y transporte"
+      ]
+    ]
+  },
+  "43-5071": {
+    "names": [
+      "Shipping, receiving or inventory clerk",
+      "Auxiliar de envíos, recepción o inventario"
+    ],
+    "options": [
+      [
+        "43-5071",
+        "Shipping, receiving or inventory clerk",
+        "Auxiliar de envíos, recepción o inventario"
+      ]
+    ]
+  },
+  "53-3032": {
+    "names": [
+      "Heavy truck or tractor-trailer driver",
+      "Conductor de camión pesado"
+    ],
+    "options": [
+      [
+        "53-3032",
+        "Heavy truck or tractor-trailer driver",
+        "Conductor de camión pesado"
+      ]
+    ]
+  },
+  "53-3033": {
+    "names": [
+      "Light truck driver",
+      "Conductor de camión ligero"
+    ],
+    "options": [
+      [
+        "53-3033",
+        "Light truck driver",
+        "Conductor de camión ligero"
+      ]
+    ]
+  },
+  "53-7051": {
+    "names": [
+      "Forklift operator",
+      "Operador de montacargas"
+    ],
+    "options": [
+      [
+        "53-7051",
+        "Forklift operator",
+        "Operador de montacargas"
+      ]
+    ]
+  },
+  "53-7062": {
+    "names": [
+      "Freight and material mover",
+      "Trabajador de carga y materiales"
+    ],
+    "options": [
+      [
+        "53-7062",
+        "Freight and material mover",
+        "Trabajador de carga y materiales"
+      ]
+    ]
+  },
+  "53-7065": {
+    "names": [
+      "Stocker or order filler",
+      "Surtidor de pedidos o mercancía"
+    ],
+    "options": [
+      [
+        "53-7065",
+        "Stocker or order filler",
+        "Surtidor de pedidos o mercancía"
+      ]
+    ]
+  },
+  "53-2011": {
+    "names": [
+      "Airline pilot",
+      "Piloto de aerolínea"
+    ],
+    "options": [
+      [
+        "53-2011",
+        "Airline pilot",
+        "Piloto de aerolínea"
+      ]
+    ]
+  },
+  "53-2031": {
+    "names": [
+      "Flight attendant",
+      "Auxiliar de vuelo"
+    ],
+    "options": [
+      [
+        "53-2031",
+        "Flight attendant",
+        "Auxiliar de vuelo"
+      ]
+    ]
+  },
+  "29-1071": {
+    "names": [
+      "Physician assistant (PA)",
+      "Asistente médico certificado (PA)"
+    ],
+    "options": [
+      [
+        "29-1071",
+        "Physician assistant (PA)",
+        "Asistente médico certificado (PA)"
+      ]
+    ]
+  },
+  "29-1051": {
+    "names": [
+      "Pharmacist",
+      "Farmacéutico"
+    ],
+    "options": [
+      [
+        "29-1051",
+        "Pharmacist",
+        "Farmacéutico"
+      ]
+    ]
+  },
+  "29-2052": {
+    "names": [
+      "Pharmacy technician",
+      "Técnico de farmacia"
+    ],
+    "options": [
+      [
+        "29-2052",
+        "Pharmacy technician",
+        "Técnico de farmacia"
+      ]
+    ]
+  },
+  "29-1123": {
+    "names": [
+      "Physical therapist",
+      "Fisioterapeuta"
+    ],
+    "options": [
+      [
+        "29-1123",
+        "Physical therapist",
+        "Fisioterapeuta"
+      ]
+    ]
+  },
+  "29-1122": {
+    "names": [
+      "Occupational therapist",
+      "Terapeuta ocupacional"
+    ],
+    "options": [
+      [
+        "29-1122",
+        "Occupational therapist",
+        "Terapeuta ocupacional"
+      ]
+    ]
+  },
+  "29-1127": {
+    "names": [
+      "Speech-language pathologist",
+      "Terapeuta del lenguaje"
+    ],
+    "options": [
+      [
+        "29-1127",
+        "Speech-language pathologist",
+        "Terapeuta del lenguaje"
+      ]
+    ]
+  },
+  "29-1126": {
+    "names": [
+      "Respiratory therapist",
+      "Terapeuta respiratorio"
+    ],
+    "options": [
+      [
+        "29-1126",
+        "Respiratory therapist",
+        "Terapeuta respiratorio"
+      ]
+    ]
+  },
+  "29-1292": {
+    "names": [
+      "Dental hygienist",
+      "Higienista dental"
+    ],
+    "options": [
+      [
+        "29-1292",
+        "Dental hygienist",
+        "Higienista dental"
+      ]
+    ]
+  },
+  "29-1021": {
+    "names": [
+      "General dentist",
+      "Dentista general"
+    ],
+    "options": [
+      [
+        "29-1021",
+        "General dentist",
+        "Dentista general"
+      ]
+    ]
+  },
+  "29-1221": {
+    "names": [
+      "Pediatrician",
+      "Pediatra"
+    ],
+    "options": [
+      [
+        "29-1221",
+        "Pediatrician",
+        "Pediatra"
+      ]
+    ]
+  },
+  "29-1215": {
+    "names": [
+      "Family medicine physician",
+      "Médico de familia"
+    ],
+    "options": [
+      [
+        "29-1215",
+        "Family medicine physician",
+        "Médico de familia"
+      ]
+    ]
+  },
+  "29-2032": {
+    "names": [
+      "Diagnostic medical sonographer",
+      "Ecografista médico"
+    ],
+    "options": [
+      [
+        "29-2032",
+        "Diagnostic medical sonographer",
+        "Ecografista médico"
+      ]
+    ]
+  },
+  "29-2034": {
+    "names": [
+      "Radiologic technologist",
+      "Técnico en radiología"
+    ],
+    "options": [
+      [
+        "29-2034",
+        "Radiologic technologist",
+        "Técnico en radiología"
+      ]
+    ]
+  },
+  "29-2072": {
+    "names": [
+      "Medical records specialist",
+      "Especialista en expedientes médicos"
+    ],
+    "options": [
+      [
+        "29-2072",
+        "Medical records specialist",
+        "Especialista en expedientes médicos"
+      ]
+    ]
+  },
+  "29-2042": {
+    "names": [
+      "Emergency medical technician",
+      "Técnico en emergencias médicas"
+    ],
+    "options": [
+      [
+        "29-2042",
+        "Emergency medical technician",
+        "Técnico en emergencias médicas"
+      ]
+    ]
+  },
+  "29-2043": {
+    "names": [
+      "Paramedic",
+      "Paramédico"
+    ],
+    "options": [
+      [
+        "29-2043",
+        "Paramedic",
+        "Paramédico"
+      ]
+    ]
+  },
+  "29-9092": {
+    "names": [
+      "Genetic counselor",
+      "Asesor genético"
+    ],
+    "options": [
+      [
+        "29-9092",
+        "Genetic counselor",
+        "Asesor genético"
+      ]
+    ]
+  },
+  "29-1131": {
+    "names": [
+      "Veterinarian",
+      "Veterinario"
+    ],
+    "options": [
+      [
+        "29-1131",
+        "Veterinarian",
+        "Veterinario"
+      ]
+    ]
+  },
+  "29-2056": {
+    "names": [
+      "Veterinary technician",
+      "Técnico veterinario"
+    ],
+    "options": [
+      [
+        "29-2056",
+        "Veterinary technician",
+        "Técnico veterinario"
+      ]
+    ]
+  },
+  "31-9092": {
+    "names": [
+      "Medical assistant",
+      "Auxiliar médico"
+    ],
+    "options": [
+      [
+        "31-9092",
+        "Medical assistant",
+        "Auxiliar médico"
+      ]
+    ]
+  },
+  "31-1131": {
+    "names": [
+      "Nursing assistant (CNA)",
+      "Auxiliar de enfermería (CNA)"
+    ],
+    "options": [
+      [
+        "31-1131",
+        "Nursing assistant (CNA)",
+        "Auxiliar de enfermería (CNA)"
+      ]
+    ]
+  },
+  "31-9091": {
+    "names": [
+      "Dental assistant",
+      "Asistente dental"
+    ],
+    "options": [
+      [
+        "31-9091",
+        "Dental assistant",
+        "Asistente dental"
+      ]
+    ]
+  },
+  "31-9097": {
+    "names": [
+      "Phlebotomist",
+      "Flebotomista"
+    ],
+    "options": [
+      [
+        "31-9097",
+        "Phlebotomist",
+        "Flebotomista"
+      ]
+    ]
+  },
+  "31-2021": {
+    "names": [
+      "Physical therapist assistant",
+      "Asistente de fisioterapia"
+    ],
+    "options": [
+      [
+        "31-2021",
+        "Physical therapist assistant",
+        "Asistente de fisioterapia"
+      ]
+    ]
+  },
+  "21-1022": {
+    "names": [
+      "Healthcare social worker",
+      "Trabajador social de salud"
+    ],
+    "options": [
+      [
+        "21-1022",
+        "Healthcare social worker",
+        "Trabajador social de salud"
+      ]
+    ]
+  },
+  "21-1014": {
+    "names": [
+      "Mental health counselor",
+      "Consejero de salud mental"
+    ],
+    "options": [
+      [
+        "21-1014",
+        "Mental health counselor",
+        "Consejero de salud mental"
+      ]
+    ]
+  },
+  "21-1012": {
+    "names": [
+      "School or career counselor",
+      "Orientador escolar o profesional"
+    ],
+    "options": [
+      [
+        "21-1012",
+        "School or career counselor",
+        "Orientador escolar o profesional"
+      ]
+    ]
+  },
+  "25-2021": {
+    "names": [
+      "Elementary school teacher",
+      "Maestro de primaria"
+    ],
+    "options": [
+      [
+        "25-2021",
+        "Elementary school teacher",
+        "Maestro de primaria"
+      ]
+    ]
+  },
+  "25-2031": {
+    "names": [
+      "High school teacher",
+      "Profesor de bachillerato"
+    ],
+    "options": [
+      [
+        "25-2031",
+        "High school teacher",
+        "Profesor de bachillerato"
+      ]
+    ]
+  },
+  "25-2022": {
+    "names": [
+      "Middle school teacher",
+      "Maestro de secundaria"
+    ],
+    "options": [
+      [
+        "25-2022",
+        "Middle school teacher",
+        "Maestro de secundaria"
+      ]
+    ]
+  },
+  "25-2011": {
+    "names": [
+      "Preschool teacher",
+      "Maestro de preescolar"
+    ],
+    "options": [
+      [
+        "25-2011",
+        "Preschool teacher",
+        "Maestro de preescolar"
+      ]
+    ]
+  },
+  "25-4022": {
+    "names": [
+      "Librarian",
+      "Bibliotecario"
+    ],
+    "options": [
+      [
+        "25-4022",
+        "Librarian",
+        "Bibliotecario"
+      ]
+    ]
+  },
+  "23-1011": {
+    "names": [
+      "Lawyer",
+      "Abogado"
+    ],
+    "options": [
+      [
+        "23-1011",
+        "Lawyer",
+        "Abogado"
+      ],
+      [
+        "23-1011",
+        "Employment law",
+        "Derecho laboral"
+      ],
+      [
+        "23-1011",
+        "Corporate law",
+        "Derecho corporativo"
+      ]
+    ]
+  },
+  "23-2011": {
+    "names": [
+      "Paralegal or legal assistant",
+      "Asistente legal"
+    ],
+    "options": [
+      [
+        "23-2011",
+        "Paralegal or legal assistant",
+        "Asistente legal"
+      ]
+    ]
+  },
+  "27-3091": {
+    "names": [
+      "Interpreter or translator",
+      "Intérprete o traductor"
+    ],
+    "options": [
+      [
+        "27-3091",
+        "Interpreter or translator",
+        "Intérprete o traductor"
+      ]
+    ]
+  },
+  "27-1024": {
+    "names": [
+      "Graphic designer",
+      "Diseñador gráfico"
+    ],
+    "options": [
+      [
+        "27-1024",
+        "Graphic designer",
+        "Diseñador gráfico"
+      ]
+    ]
+  },
+  "27-3042": {
+    "names": [
+      "Technical writer",
+      "Redactor técnico"
+    ],
+    "options": [
+      [
+        "27-3042",
+        "Technical writer",
+        "Redactor técnico"
+      ]
+    ]
+  },
+  "17-2051": {
+    "names": [
+      "Civil engineer",
+      "Ingeniero civil"
+    ],
+    "options": [
+      [
+        "17-2051",
+        "Civil engineer",
+        "Ingeniero civil"
+      ]
+    ]
+  },
+  "17-2141": {
+    "names": [
+      "Mechanical engineer",
+      "Ingeniero mecánico"
+    ],
+    "options": [
+      [
+        "17-2141",
+        "Mechanical engineer",
+        "Ingeniero mecánico"
+      ]
+    ]
+  },
+  "17-2071": {
+    "names": [
+      "Electrical engineer",
+      "Ingeniero eléctrico"
+    ],
+    "options": [
+      [
+        "17-2071",
+        "Electrical engineer",
+        "Ingeniero eléctrico"
+      ]
+    ]
+  },
+  "17-2112": {
+    "names": [
+      "Industrial engineer",
+      "Ingeniero industrial"
+    ],
+    "options": [
+      [
+        "17-2112",
+        "Industrial engineer",
+        "Ingeniero industrial"
+      ]
+    ]
+  },
+  "17-2011": {
+    "names": [
+      "Aerospace engineer",
+      "Ingeniero aeroespacial"
+    ],
+    "options": [
+      [
+        "17-2011",
+        "Aerospace engineer",
+        "Ingeniero aeroespacial"
+      ]
+    ]
+  },
+  "19-3011": {
+    "names": [
+      "Economist",
+      "Economista"
+    ],
+    "options": [
+      [
+        "19-3011",
+        "Economist",
+        "Economista"
+      ]
+    ]
+  },
+  "19-3033": {
+    "names": [
+      "Clinical or counseling psychologist",
+      "Psicólogo clínico"
+    ],
+    "options": [
+      [
+        "19-3033",
+        "Clinical or counseling psychologist",
+        "Psicólogo clínico"
+      ]
+    ]
+  },
+  "19-1042": {
+    "names": [
+      "Medical scientist",
+      "Científico médico"
+    ],
+    "options": [
+      [
+        "19-1042",
+        "Medical scientist",
+        "Científico médico"
+      ]
+    ]
+  },
+  "33-3051": {
+    "names": [
+      "Police officer",
+      "Policía"
+    ],
+    "options": [
+      [
+        "33-3051",
+        "Police officer",
+        "Policía"
+      ]
+    ]
+  },
+  "33-2011": {
+    "names": [
+      "Firefighter",
+      "Bombero"
+    ],
+    "options": [
+      [
+        "33-2011",
+        "Firefighter",
+        "Bombero"
+      ]
+    ]
+  },
+  "33-9032": {
+    "names": [
+      "Security guard",
+      "Guardia de seguridad"
+    ],
+    "options": [
+      [
+        "33-9032",
+        "Security guard",
+        "Guardia de seguridad"
+      ]
+    ]
+  },
+  "47-2111": {
+    "names": [
+      "Electrician",
+      "Electricista"
+    ],
+    "options": [
+      [
+        "47-2111",
+        "Electrician",
+        "Electricista"
+      ],
+      [
+        "47-2111",
+        "Residential",
+        "Residencial"
+      ],
+      [
+        "47-2111",
+        "Commercial",
+        "Comercial"
+      ]
+    ]
+  },
+  "47-2152": {
+    "names": [
+      "Plumber or pipefitter",
+      "Plomero o instalador de tuberías"
+    ],
+    "options": [
+      [
+        "47-2152",
+        "Plumber or pipefitter",
+        "Plomero o instalador de tuberías"
+      ]
+    ]
+  },
+  "47-2031": {
+    "names": [
+      "Carpenter",
+      "Carpintero"
+    ],
+    "options": [
+      [
+        "47-2031",
+        "Carpenter",
+        "Carpintero"
+      ]
+    ]
+  },
+  "47-2061": {
+    "names": [
+      "Construction laborer",
+      "Obrero de construcción"
+    ],
+    "options": [
+      [
+        "47-2061",
+        "Construction laborer",
+        "Obrero de construcción"
+      ]
+    ]
+  },
+  "49-3023": {
+    "names": [
+      "Automotive technician or mechanic",
+      "Mecánico automotriz"
+    ],
+    "options": [
+      [
+        "49-3023",
+        "Automotive technician or mechanic",
+        "Mecánico automotriz"
+      ]
+    ]
+  },
+  "49-9021": {
+    "names": [
+      "Heating and air conditioning technician",
+      "Técnico de calefacción y aire acondicionado"
+    ],
+    "options": [
+      [
+        "49-9021",
+        "Heating and air conditioning technician",
+        "Técnico de calefacción y aire acondicionado"
+      ]
+    ]
+  },
+  "49-9071": {
+    "names": [
+      "General maintenance worker",
+      "Trabajador de mantenimiento"
+    ],
+    "options": [
+      [
+        "49-9071",
+        "General maintenance worker",
+        "Trabajador de mantenimiento"
+      ]
+    ]
+  },
+  "51-4121": {
+    "names": [
+      "Welder",
+      "Soldador"
+    ],
+    "options": [
+      [
+        "51-4121",
+        "Welder",
+        "Soldador"
+      ]
+    ]
+  },
+  "51-4041": {
+    "names": [
+      "Machinist",
+      "Maquinista"
+    ],
+    "options": [
+      [
+        "51-4041",
+        "Machinist",
+        "Maquinista"
+      ]
+    ]
+  },
+  "51-9061": {
+    "names": [
+      "Quality inspector",
+      "Inspector de calidad"
+    ],
+    "options": [
+      [
+        "51-9061",
+        "Quality inspector",
+        "Inspector de calidad"
+      ]
+    ]
+  },
+  "41-2031": {
+    "names": [
+      "Retail salesperson",
+      "Vendedor de tienda"
+    ],
+    "options": [
+      [
+        "41-2031",
+        "Retail salesperson",
+        "Vendedor de tienda"
+      ]
+    ]
+  },
+  "41-2011": {
+    "names": [
+      "Cashier",
+      "Cajero"
+    ],
+    "options": [
+      [
+        "41-2011",
+        "Cashier",
+        "Cajero"
+      ]
+    ]
+  },
+  "41-3091": {
+    "names": [
+      "Services sales representative",
+      "Representante de ventas de servicios"
+    ],
+    "options": [
+      [
+        "41-3091",
+        "Services sales representative",
+        "Representante de ventas de servicios"
+      ]
+    ]
+  },
+  "41-9022": {
+    "names": [
+      "Real estate sales agent",
+      "Agente de bienes raíces"
+    ],
+    "options": [
+      [
+        "41-9022",
+        "Real estate sales agent",
+        "Agente de bienes raíces"
+      ]
+    ]
+  },
+  "41-3021": {
+    "names": [
+      "Insurance sales agent",
+      "Agente de seguros"
+    ],
+    "options": [
+      [
+        "41-3021",
+        "Insurance sales agent",
+        "Agente de seguros"
+      ]
+    ]
+  },
+  "35-3031": {
+    "names": [
+      "Restaurant server",
+      "Mesero"
+    ],
+    "options": [
+      [
+        "35-3031",
+        "Restaurant server",
+        "Mesero"
+      ]
+    ]
+  },
+  "35-3011": {
+    "names": [
+      "Bartender",
+      "Cantinero"
+    ],
+    "options": [
+      [
+        "35-3011",
+        "Bartender",
+        "Cantinero"
+      ]
+    ]
+  },
+  "35-2014": {
+    "names": [
+      "Restaurant cook",
+      "Cocinero de restaurante"
+    ],
+    "options": [
+      [
+        "35-2014",
+        "Restaurant cook",
+        "Cocinero de restaurante"
+      ]
+    ]
+  },
+  "35-1011": {
+    "names": [
+      "Chef or head cook",
+      "Chef o jefe de cocina"
+    ],
+    "options": [
+      [
+        "35-1011",
+        "Chef or head cook",
+        "Chef o jefe de cocina"
+      ]
+    ]
+  },
+  "35-3023": {
+    "names": [
+      "Fast food or counter worker",
+      "Empleado de comida rápida o mostrador"
+    ],
+    "options": [
+      [
+        "35-3023",
+        "Fast food or counter worker",
+        "Empleado de comida rápida o mostrador"
+      ]
+    ]
+  },
+  "37-2011": {
+    "names": [
+      "Janitor or building cleaner",
+      "Conserje o trabajador de limpieza"
+    ],
+    "options": [
+      [
+        "37-2011",
+        "Janitor or building cleaner",
+        "Conserje o trabajador de limpieza"
+      ]
+    ]
+  },
+  "37-2012": {
+    "names": [
+      "Housekeeper",
+      "Personal de limpieza doméstica"
+    ],
+    "options": [
+      [
+        "37-2012",
+        "Housekeeper",
+        "Personal de limpieza doméstica"
+      ]
+    ]
+  },
+  "39-5012": {
+    "names": [
+      "Hairstylist or cosmetologist",
+      "Estilista o cosmetólogo"
+    ],
+    "options": [
+      [
+        "39-5012",
+        "Hairstylist or cosmetologist",
+        "Estilista o cosmetólogo"
+      ]
+    ]
+  },
+  "39-9011": {
+    "names": [
+      "Childcare worker",
+      "Cuidador infantil"
+    ],
+    "options": [
+      [
+        "39-9011",
+        "Childcare worker",
+        "Cuidador infantil"
+      ]
+    ]
+  },
+  "39-9031": {
+    "names": [
+      "Fitness trainer",
+      "Entrenador físico"
+    ],
+    "options": [
+      [
+        "39-9031",
+        "Fitness trainer",
+        "Entrenador físico"
+      ]
+    ]
+  },
+  "analyst": {
+    "names": [
+      "Analyst",
+      "Analista"
+    ],
+    "options": [
+      [
+        "13-1111",
+        "Business analyst",
+        "Analista de negocios"
+      ],
+      [
+        "15-2031",
+        "Data analyst · operations",
+        "Analista de datos · operaciones"
+      ],
+      [
+        "15-2051",
+        "Data analyst · business intelligence",
+        "Analista de datos · inteligencia de negocios"
+      ],
+      [
+        "13-2051",
+        "Financial or investment analyst",
+        "Analista financiero o de inversiones"
+      ],
+      [
+        "13-2031",
+        "Budget analyst",
+        "Analista de presupuestos"
+      ],
+      [
+        "13-2041",
+        "Credit analyst",
+        "Analista de crédito"
+      ],
+      [
+        "15-1211",
+        "Computer systems analyst",
+        "Analista de sistemas"
+      ],
+      [
+        "13-1161",
+        "Market research analyst",
+        "Analista de mercados"
+      ],
+      [
+        "15-1212",
+        "Information security analyst",
+        "Analista de seguridad informática"
+      ],
+      [
+        "15-1253",
+        "Software quality assurance analyst or tester",
+        "Analista de calidad de software"
+      ],
+      [
+        "13-1111",
+        "Management analyst",
+        "Analista de gestión"
+      ]
+    ]
+  },
+  "business": {
+    "names": [
+      "Business analyst",
+      "Analista de negocios"
+    ],
+    "options": [
+      [
+        "13-1111",
+        "Process improvement",
+        "Mejora de procesos"
+      ],
+      [
+        "15-1211",
+        "Business systems",
+        "Sistemas de negocio"
+      ],
+      [
+        "13-1081",
+        "Supply chain",
+        "Cadena de suministro"
+      ],
+      [
+        "15-2051",
+        "Business intelligence",
+        "Inteligencia de negocios"
+      ],
+      [
+        "13-2051",
+        "Finance",
+        "Finanzas"
+      ]
+    ]
+  },
+  "data": {
+    "names": [
+      "Data analyst",
+      "Analista de datos"
+    ],
+    "options": [
+      [
+        "15-2031",
+        "Operations and forecasting",
+        "Operaciones y pronósticos"
+      ],
+      [
+        "15-2051",
+        "Business intelligence",
+        "Inteligencia de negocios"
+      ],
+      [
+        "15-2041",
+        "Statistics",
+        "Estadística"
+      ],
+      [
+        "13-1161",
+        "Marketing research",
+        "Investigación de mercados"
+      ]
+    ]
+  },
+  "nurse": {
+    "names": [
+      "Nurse",
+      "Enfermería"
+    ],
+    "options": [
+      [
+        "29-1141",
+        "Registered nurse (RN)",
+        "Enfermero profesional (RN)"
+      ],
+      [
+        "29-1171",
+        "Nurse practitioner (NP)",
+        "Enfermero de práctica avanzada (NP)"
+      ],
+      [
+        "29-1151",
+        "Nurse anesthetist (CRNA)",
+        "Enfermero anestesista (CRNA)"
+      ],
+      [
+        "29-1161",
+        "Nurse midwife",
+        "Enfermero obstétrico"
+      ],
+      [
+        "29-2061",
+        "Licensed practical or vocational nurse (LPN/LVN)",
+        "Enfermero con licencia (LPN/LVN)"
+      ],
+      [
+        "29-1141",
+        "ICU · Intensive care",
+        "UCI · Cuidados intensivos"
+      ],
+      [
+        "29-1141",
+        "ER · Emergency room",
+        "Urgencias · ER"
+      ],
+      [
+        "29-1141",
+        "Pediatrics",
+        "Pediatría"
+      ],
+      [
+        "29-1141",
+        "Operating room",
+        "Quirófano"
+      ],
+      [
+        "29-1141",
+        "Labor and delivery",
+        "Trabajo de parto y parto"
+      ],
+      [
+        "29-1141",
+        "Medical and surgical care",
+        "Medicina y cirugía"
+      ],
+      [
+        "29-1141",
+        "Oncology",
+        "Oncología"
+      ],
+      [
+        "29-1141",
+        "Telemetry",
+        "Telemetría"
+      ],
+      [
+        "29-1141",
+        "Home health",
+        "Atención a domicilio"
+      ],
+      [
+        "29-1141",
+        "Neonatal intensive care",
+        "Cuidados intensivos neonatales"
+      ],
+      [
+        "29-1141",
+        "Travel nursing",
+        "Enfermería de viaje"
+      ]
+    ]
+  },
+  "teaching": {
+    "names": [
+      "Teacher",
+      "Docente"
+    ],
+    "options": [
+      [
+        "25-2021",
+        "Elementary school teacher",
+        "Maestro de primaria"
+      ],
+      [
+        "25-2011",
+        "Preschool teacher",
+        "Maestro de preescolar"
+      ],
+      [
+        "25-2022",
+        "Middle school teacher",
+        "Maestro de secundaria"
+      ],
+      [
+        "25-2031",
+        "High school teacher",
+        "Profesor de bachillerato"
+      ]
+    ]
+  },
+  "eng": {
+    "names": [
+      "Engineer",
+      "Ingeniería"
+    ],
+    "options": [
+      [
+        "17-2051",
+        "Civil engineer",
+        "Ingeniero civil"
+      ],
+      [
+        "17-2141",
+        "Mechanical engineer",
+        "Ingeniero mecánico"
+      ],
+      [
+        "17-2071",
+        "Electrical engineer",
+        "Ingeniero eléctrico"
+      ],
+      [
+        "17-2112",
+        "Industrial engineer",
+        "Ingeniero industrial"
+      ],
+      [
+        "17-2011",
+        "Aerospace engineer",
+        "Ingeniero aeroespacial"
+      ]
+    ]
+  },
+  "driver": {
+    "names": [
+      "Truck driver",
+      "Conductor de camión"
+    ],
+    "options": [
+      [
+        "53-3032",
+        "Heavy truck or tractor-trailer driver",
+        "Conductor de camión pesado"
+      ],
+      [
+        "53-3033",
+        "Light truck driver",
+        "Conductor de camión ligero"
+      ]
+    ]
+  },
+  "clinician": {
+    "names": [
+      "Physician",
+      "Médico"
+    ],
+    "options": [
+      [
+        "29-1215",
+        "Family medicine physician",
+        "Médico de familia"
+      ],
+      [
+        "29-1221",
+        "Pediatrician",
+        "Pediatra"
+      ]
+    ]
+  },
+  "dev": {
+    "names": [
+      "Developer",
+      "Desarrollador"
+    ],
+    "options": [
+      [
+        "15-1252",
+        "Software developer",
+        "Desarrollador de software"
+      ],
+      [
+        "15-1254",
+        "Web developer",
+        "Desarrollador web"
+      ]
+    ]
+  },
+  "mgr": {
+    "names": [
+      "Manager",
+      "Gerencia"
+    ],
+    "options": [
+      [
+        "11-1021",
+        "General or operations manager",
+        "Gerente general o de operaciones"
+      ],
+      [
+        "11-9111",
+        "Healthcare services manager",
+        "Gerente de servicios de salud"
+      ],
+      [
+        "11-3021",
+        "IT manager",
+        "Gerente de sistemas informáticos"
+      ],
+      [
+        "11-3031",
+        "Financial manager",
+        "Gerente financiero"
+      ],
+      [
+        "11-2021",
+        "Marketing manager",
+        "Gerente de marketing"
+      ],
+      [
+        "11-2022",
+        "Sales manager",
+        "Gerente de ventas"
+      ],
+      [
+        "11-3071",
+        "Transportation, storage or distribution manager",
+        "Gerente de transporte, almacén o distribución"
+      ],
+      [
+        "11-3121",
+        "Human resources manager",
+        "Gerente de recursos humanos"
+      ],
+      [
+        "11-9021",
+        "Construction manager",
+        "Gerente de construcción"
+      ]
+    ]
+  },
+  "therapy": {
+    "names": [
+      "Therapist",
+      "Terapeuta"
+    ],
+    "options": [
+      [
+        "29-1122",
+        "Occupational therapist",
+        "Terapeuta ocupacional"
+      ],
+      [
+        "29-1123",
+        "Physical therapist",
+        "Fisioterapeuta"
+      ],
+      [
+        "29-1127",
+        "Speech-language pathologist",
+        "Terapeuta del lenguaje"
+      ],
+      [
+        "29-1126",
+        "Respiratory therapist",
+        "Terapeuta respiratorio"
+      ]
+    ]
+  }
+}
