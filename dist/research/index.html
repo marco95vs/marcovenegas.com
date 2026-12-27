@@ -513,10 +513,11 @@
           How do rates vary by credit score?
         </h1>
         <p
-          data-es="Compara las tasas promedio de dos rangos de puntaje con el mismo monto y plazo. No necesitas dar tu puntaje."
+          data-es="Elige un auto nuevo o usado y dos rangos de puntaje. Compara cuánto pagarías de más en intereses con la tasa más alta. No necesitas dar tu puntaje."
         >
-          Compare the average rates for two score bands on the same loan amount
-          and term. No personal score needed.
+          Choose a new or used car and two credit score ranges. See how much
+          extra interest the higher rate could cost. You can try it without
+          sharing your score.
         </p>
         <div class="grid">
           <div class="inputs">
@@ -598,7 +599,16 @@
             </button>
           </div>
         </div>
-        <h2 data-es="¿Quién dejó saldo pendiente?">Who carried a balance?</h2>
+        <h2 data-es="¿Cuántas personas dejaron parte de su tarjeta sin pagar?">
+          How many people left part of their card bill unpaid?
+        </h2>
+        <p
+          data-es="Imagina que tu estado de cuenta es de $500 y pagas $400 a tiempo. Los $100 restantes pasan al siguiente mes y pueden generar intereses. La encuesta preguntó si esto ocurrió al menos una vez en el último año."
+        >
+          Say your statement is $500 and you pay $400 on time. The other $100
+          rolls into the next month and may cost you interest. The survey asked
+          whether that happened at least once last year.
+        </p>
         <div class="grid">
           <figure>
             <figcaption id="group"></figcaption>
@@ -620,13 +630,13 @@
               <div>
                 <strong id="owners" class="green"></strong
                 ><span data-es="de los titulares dejaron saldo"
-                  >of cardholders carried a balance</span
+                  >of cardholders rolled over a balance</span
                 >
               </div>
               <div>
                 <strong id="adults" class="warm"></strong
                 ><span data-es="de los adultos dejaron saldo"
-                  >of adults carried a balance</span
+                  >of all adults rolled over a balance</span
                 >
               </div>
             </div>
@@ -689,8 +699,8 @@
           <details>
             <summary>Behind the analysis</summary>
             <p>
-              <b>What surprised me</b> · For $30,000 over five years, the 9.71%
-              and 6.15% new-car rate bands differ by $3,063.61 in interest.
+              <b>What surprised me</b> · For $30,000 over five years, the 16.11%
+              and 4.41% new-car rate bands differ by $10,393.95 in interest.
             </p>
             <p>
               <b>What I got wrong</b> · A percentage is easy to misread if the
@@ -715,8 +725,8 @@
             <summary>Detrás del análisis</summary>
             <p>
               <b>Lo que me sorprendió</b> · En un crédito de $30,000 a cinco
-              años para un auto nuevo, la diferencia entre las tasas del 9.71% y
-              el 6.15% suma $3,063.61 en intereses.
+              años para un auto nuevo, la diferencia entre las tasas del 16.11%
+              y el 4.41% suma $10,393.95 en intereses.
             </p>
             <p>
               <b>Lo que corregí</b> · Un porcentaje cambia de sentido si cambia
@@ -808,8 +818,8 @@
           return;
         }
         const delta = payments[a] - payments[b],
-          high = delta > 0 ? "A" : "B",
-          low = delta > 0 ? "B" : "A";
+          high = band(tiers[delta > 0 ? a : b]),
+          low = band(tiers[delta > 0 ? b : a]);
         $("total").textContent = money(delta * n);
         $("effect").textContent =
           delta === 0
@@ -818,7 +828,7 @@
                 "Ambos rangos tienen la misma tasa. Selecciona otro para comparar.",
               )
             : t(
-                "Band " +
+                "A score of " +
                   high +
                   " costs " +
                   money(delta) +
@@ -827,11 +837,11 @@
                   " over " +
                   n +
                   " months.",
-                "El rango " +
+                "Un puntaje de " +
                   high +
                   " cuesta " +
                   money(delta) +
-                  " más al mes que el " +
+                  " más al mes que un puntaje de " +
                   low +
                   " durante " +
                   n +
@@ -874,38 +884,22 @@
           });
           $("pairs").append(pair);
         }
-        const [name, owned, holders, all] = rows.reduce((x, y) =>
-          x[2] - x[3] > y[2] - y[3] ? x : y,
-        );
-        const group = income
-          ? t(
-              "families earning " + name.replace("< ", "less than "),
-              "familias con ingresos de " + name.replace("< ", "menos de "),
-            )
-          : t("adults aged " + name, "adultos de " + name + " años");
+        const [, own, cardholders, adults] = c.overall;
         $("insight").textContent = t(
-          "The largest gap is " +
-            (holders - all) +
-            " percentage points. Among adults in " +
-            (income ? group : "the " + name + " age group") +
-            ", " +
-            owned +
-            "% had a card. A balance was carried by " +
-            holders +
-            "% of cardholders and " +
-            all +
-            "% of all adults in that group.",
-          "La mayor diferencia es de " +
-            (holders - all) +
-            " puntos porcentuales. Entre " +
-            (income ? "adultos de " + group : group) +
-            ", el " +
-            owned +
-            "% tenía tarjeta. El " +
-            holders +
-            "% de los titulares y el " +
-            all +
-            "% de todos los adultos del grupo dejaron saldo pendiente.",
+          "Why two percentages? Out of 100 adults, about " +
+            own +
+            " had a card and " +
+            adults +
+            " rolled a balance into another month. Looking only at people with a card, that’s about " +
+            cardholders +
+            " in 100. To avoid purchase interest, check your grace period and pay the full statement balance by the due date.",
+          "¿Por qué hay dos porcentajes? De cada 100 adultos, unos " +
+            own +
+            " tenían tarjeta y " +
+            adults +
+            " dejaron saldo para el mes siguiente. Si contamos solo a quienes tenían tarjeta, fueron unos " +
+            cardholders +
+            " de cada 100. Para evitar intereses en compras, revisa el período de gracia y paga el saldo total del estado de cuenta antes de la fecha límite.",
         );
       }
       function toggle(id, selected, refresh) {
@@ -981,8 +975,8 @@
           row.insertCell().innerHTML = "<span></span><i><b></b></i>";
           for (let i = 0; i < 3; i++) row.insertCell();
         }
-        $("first").selectedIndex = 2;
-        $("second").selectedIndex = 3;
+        $("first").selectedIndex = 0;
+        $("second").selectedIndex = data.auto.tiers.length - 1;
         used = MV.saved.get("used") === "1";
         income = MV.saved.get("income") === "1";
         MV.restore(["amount", "months", "first", "second"]);
