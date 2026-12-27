@@ -573,7 +573,7 @@ function setRoute(on) {
 function translate() {
   document.documentElement.lang = es ? "es" : "en";
   document.title =
-    t("Compare commuting costs", "Comparar costos de traslado") +
+    t("Commuting costs", "Costo del traslado") +
     " | Marco Venegas";
   for (const [n, en] of words) n.textContent = es ? n.dataset.es : en;
   $("references").innerHTML = [
