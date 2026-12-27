@@ -76,11 +76,52 @@ def build():
                        ((ticker, start+i, v) for i, v in enumerate(series)))
     db.executescript((DIST / "sql/portfolio.sql").read_text(encoding="utf-8"))
     db.executescript((DIST / "sql/decision_cases.sql").read_text(encoding="utf-8"))
+    db.executescript("""
+        CREATE TABLE wage(soc TEXT, region TEXT, p10 INTEGER, p25 INTEGER, median INTEGER,
+          p75 INTEGER, p90 INTEGER, PRIMARY KEY(soc,region),
+          CHECK(p10<=p25 AND p25<=median AND median<=p75 AND p75<=p90));
+        CREATE TABLE credit_band(floor_score INTEGER PRIMARY KEY, new_apr REAL, used_apr REAL);
+    """)
+    for soc, item in read("pay/wages.json")["jobs"].items():
+        regions = {"US":item["us"], **item["states"]}
+        for areas in item["areas"].values():
+            for region,*v in areas:
+                if regions.setdefault(region,v) != v:
+                    raise ValueError((soc,region))
+        db.executemany("INSERT INTO wage VALUES(?,?,?,?,?,?,?)",
+                       [(soc,region,*v) for region,v in regions.items()])
+    db.executemany("INSERT INTO credit_band VALUES (?,?,?)",
+                   [(r["min"],r["newPct"],r["usedPct"]) for r in read("research/benchmarks.json")["auto"]["tiers"]])
     return db
+
+def examples(con):
+    # Keep the query and the numbers shown beside it reproducible as one unit.
+    labels={
+        "home":["Sale ZIPs with two-bedroom schedules","ZIP de venta con tablas de dos recámaras","{:,.0f}"],
+        "pay":["San Diego analyst median and gap vs US","Mediana de analistas en San Diego y diferencia nacional","${:,.0f} / ${:,.0f}"],
+        "housing":["92101 · Home at 3% and down payment at 4% after 30 years","92101 · Casa al 3% y enganche al 4% a 30 años","${:,.0f} / ${:,.0f}"],
+        "commute":["2025 RAV4 hybrid savings over 10,000 miles","Ahorro del RAV4 híbrido 2025 en 10,000 millas","${:,.2f}"],
+        "loans":["Months and interest at $700 per month","Meses e interés con pagos de $700","{:.0f} / ${:,.2f}"],
+        "research":["New auto interest spread across score bands","Diferencia de intereses por puntaje, auto nuevo","${:,.2f}"],
+        "stocks":["S&P 500 worst year-end drop, 1926–2025","Peor caída al cierre del S&P 500, 1926–2025","{:.2f}%"],
+        "lab":["Monthly gain after a move","Ganancia mensual después de la mudanza","${:,.2f}"]
+    }
+    out={}
+    for part in (DIST/"sql/examples.sql").read_text().split("-- @")[1:]:
+        key,sql=part.strip().split("\n",1)
+        row,=con.execute(sql).fetchall()
+        en,es,fmt=labels[key]
+        out[key]=dict(query=sql,title=[en,es],output=fmt.format(*row).replace("$-","−$"))
+    assert set(out)==set(labels)
+    return out
+
 
 
 if __name__ == "__main__":
     con = build()
+    results = examples(con)
+    assert results == read("sql/examples.json")
+    print("Verified",len(results),"SQL results and",con.execute("SELECT count(*) FROM wage").fetchone()[0],"wage rows")
     assert con.execute("SELECT sum(zip_count) FROM housing_coverage").fetchone()[0] == 2*41689
     assert con.execute("SELECT count(*) FROM investment_windows WHERE symbol='V'").fetchone()[0] == 5
     assert con.execute("SELECT count(*) FROM quality_exceptions").fetchone()[0] == 0
