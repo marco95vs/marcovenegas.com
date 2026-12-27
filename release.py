@@ -16,7 +16,8 @@ dist/resume/index.html dist/commute/years.json dist/housing/rents0.json dist/hou
 dist/sql/decision_cases.sql dist/sql/examples.sql dist/sql/examples.json
 dist/metrics.js dist/insights.css dist/insights.js dist/details.js
 dist/housing/case.js dist/housing/history.js dist/stocks/cpi.js
-dist/pay/index.html dist/pay/wages.json dist/pay/app.js
+dist/pay/index.html dist/pay/wages.json dist/pay/app.js dist/pay/search.js dist/pay/catalog.json dist/pay/tax.json dist/pay/taxes.js dist/pay/takehome.js
+dist/sql/specialties.sql dist/sql/relocation.sql dist/sql/index.html dist/sql/wages.sql
 README.md audit.sql test.js verify.py release.py analysis.py
 dist/sql/portfolio.sql dist/stocks/index.html dist/stocks/returns.json dist/stocks/model.js dist/stocks/app.js
 dist/index.html dist/model.js dist/nav.js
@@ -67,7 +68,7 @@ def paired():
 
 
 def archive():
-    cards = ["home","commute","housing","stocks","loans","research","lab","profile","resume","pay"]
+    cards = ["home","commute","housing","stocks","loans","research","lab","profile","resume","pay","sql"]
     images = ["dist/previews/" + name + ".png" for name in cards]
     if not all((ROOT / image).is_file() for image in images):
         from previews import render
