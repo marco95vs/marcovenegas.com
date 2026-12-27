@@ -62,5 +62,85 @@
       "Ganancia mensual después de la mudanza"
     ],
     "output": "$41.67"
+  },
+  "nursing": {
+    "query": "SELECT median, us_median, gap_usd\nFROM wage_benchmarks\nWHERE soc = '29-1141'\n  AND region = 'San Diego-Chula Vista-Carlsbad, CA';",
+    "title": [
+      "Registered nurses · San Diego, US and difference",
+      "Enfermería registrada · San Diego, EE. UU. y diferencia"
+    ],
+    "output": "$139,520 / $97,550 / $41,970"
+  },
+  "coverage": {
+    "query": "SELECT COUNT(DISTINCT soc), COUNT(*)\nFROM wage_benchmarks;",
+    "title": [
+      "Occupations and wage records",
+      "Ocupaciones y registros salariales"
+    ],
+    "output": "132 / 5,123"
+  },
+  "trace": {
+    "query": "SELECT source_url\nFROM wage_benchmarks\nWHERE soc = '15-1252' AND region = 'CA';",
+    "title": [
+      "Software developers · California source",
+      "Desarrollo de software · Fuente de California"
+    ],
+    "output": "https://www.onetonline.org/link/localwages/15-1252.00?st=CA"
+  },
+  "range": {
+    "query": "SELECT p25, median, p75\nFROM wage_benchmarks\nWHERE soc = '53-3032'\n  AND region = 'San Diego-Chula Vista-Carlsbad, CA';",
+    "title": [
+      "Truck drivers in San Diego · 25th, 50th and 75th percentiles",
+      "Camioneros en San Diego · Percentiles 25, 50 y 75"
+    ],
+    "output": "$48,370 / $59,780 / $69,650"
+  },
+  "icu": {
+    "query": "SELECT COUNT(*), COUNT(DISTINCT soc), MAX(median)\nFROM san_diego_jobs\nWHERE profession='29-1141' AND option_number IN (1,2);",
+    "title": [
+      "Specialties / wage groups / annual median",
+      "Especialidades / grupos salariales / mediana anual"
+    ],
+    "output": "2 / 1 / $139,520"
+  },
+  "analysts": {
+    "query": "SELECT COUNT(*), COUNT(DISTINCT soc)\nFROM san_diego_jobs\nWHERE profession='analyst';",
+    "title": [
+      "Analyst menu options / unique BLS categories",
+      "Opciones de analista / categorías únicas del BLS"
+    ],
+    "output": "11 / 10"
+  },
+  "state": {
+    "query": "SELECT annual_tax, state_average\nFROM relocation WHERE st='CA';",
+    "title": [
+      "CA income tax / 50-state average",
+      "Impuesto de California / promedio de 50 estados"
+    ],
+    "output": "$4,910.86 / $3,334.26"
+  },
+  "move": {
+    "query": "SELECT a.annual_tax-b.annual_tax,\n       (a.annual_tax-b.annual_tax)/12.0\nFROM relocation a CROSS JOIN relocation b\nWHERE a.st='CA' AND b.st='TX';",
+    "title": [
+      "Annual / monthly state income tax difference",
+      "Diferencia estatal anual / mensual"
+    ],
+    "output": "$4,910.86 / $409.24"
+  },
+  "indexrate": {
+    "query": "SELECT 100*(exp(avg(ln(1+pct/100.0)))-1)\nFROM annual_return\nWHERE symbol='SP500' AND yr BETWEEN 1996 AND 2025\nHAVING COUNT(*)=30;",
+    "title": [
+      "Annualized S&P 500 return · 1996–2025",
+      "Rendimiento anualizado del S&P 500 · 1996–2025"
+    ],
+    "output": "10.35%"
+  },
+  "cards": {
+    "query": "SELECT card_owners, among_owners,\n       round(card_owners*among_owners/100.0), among_adults\nFROM card_survey WHERE population='US';",
+    "title": [
+      "Own a card / roll over among owners / estimated and reported shares of all adults",
+      "Con tarjeta / con saldo entre titulares / proporciones estimada y publicada de todos los adultos"
+    ],
+    "output": "82% / 45% / 37% / 37%"
   }
 }
