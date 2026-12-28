@@ -205,22 +205,17 @@ function panels(selected) {
     })
     .join("");
   const box = $("conclusion");
-  const gap = current.length === 2 ? current[0].cagr - current[1].cagr : 0;
+  const initial = $("amount").valueAsNumber;
   MV.take(
     "summaries",
     current.length === 2
-      ? Math.abs(gap) < 0.005
-        ? t(
-            "The annualized returns differ by less than 0.005 percentage points.",
-            "La diferencia anualizada es menor a 0.005 puntos porcentuales.",
-          )
-        : label(current[gap > 0 ? 0 : 1].symbol) +
-          t(" led by ", " superó a la otra opción por ") +
-          Math.abs(gap).toFixed(2) +
-          t(" percentage points a year.", " puntos porcentuales al año.")
+      ? t(
+          `If you had put ${usd(initial)} into each in January ${endYear - n + 1}, you’d have ended ${endYear} with ${usd(current[0].value)} in ${label(current[0].symbol)} and ${usd(current[1].value)} in ${label(current[1].symbol)}. Dividends are reinvested.`,
+          `Si hubieras invertido ${usd(initial)} en cada opción en enero de ${endYear - n + 1}, habrías terminado ${endYear} con ${usd(current[0].value)} en ${label(current[0].symbol)} y ${usd(current[1].value)} en ${label(current[1].symbol)}. Se reinvierten los dividendos.`,
+        )
       : t(
-          "At least one selection lacks a full history for these dates.",
-          "Falta el historial completo de al menos una opción para estas fechas.",
+          "Choose fewer years to get a full history for both investments.",
+          "Elige menos años para comparar dos historiales completos.",
         ),
   );
   box.innerHTML =
