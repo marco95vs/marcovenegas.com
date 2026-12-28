@@ -444,7 +444,7 @@
           headline =
             amount < 0
               ? tr(
-                  "The new expenses exceed your raise each month.",
+                  "Your monthly budget falls by this much after the move.",
                   "Los gastos adicionales superan tu aumento mensual.",
                 )
               : amount === 0
@@ -457,14 +457,32 @@
                     "Esto te queda cada mes tras la mudanza.",
                   );
           rows = [
-            [tr("After-tax raise", "Aumento neto anual"), r.net],
+            [
+              tr("Monthly raise before tax", "Aumento mensual bruto"),
+              a[0] / 12,
+            ],
+            [
+              tr("Extra tax per month", "Impuesto mensual adicional"),
+              -(a[0] - r.net) / 12,
+            ],
+            [
+              tr("Rent change · monthly effect", "Efecto de la renta al mes"),
+              -a[2],
+            ],
+            [
+              tr(
+                "Commute change · monthly effect",
+                "Efecto del traslado al mes",
+              ),
+              -a[3],
+            ],
             [tr("Annual change", "Cambio anual"), r.annual],
           ];
           note =
             r.threshold >= 0
               ? tr(
-                  "Break-even rent increase per month is ",
-                  "El aumento mensual de renta que agota el beneficio es ",
+                  "After commuting costs, your raise covers a rent increase of up to ",
+                  "Tras pagar el traslado, tu aumento cubre una subida de renta mensual de hasta ",
                 ) +
                 money(r.threshold) +
                 "."
@@ -495,8 +513,8 @@
             [tr("Payment savings / mo", "Ahorro en el pago mensual"), r.car],
           ];
           note = tr(
-            "A smaller payment can cost more overall if the loan runs longer.",
-            "Una mensualidad menor puede salir más cara si se extiende el plazo.",
+            `Cutting coffee saves ${money(r.coffee * 12)} a year. ${r.car >= 0 ? `The lower car payment saves ${money(r.car * 12)} a year.` : `The new car payment costs ${money(-r.car * 12)} more a year.`} Check the term too. More payments can cost more overall.`,
+            `Recortar el café ahorra ${money(r.coffee * 12)} al año. ${r.car >= 0 ? `La nueva mensualidad ahorra ${money(r.car * 12)} al año.` : `La nueva mensualidad cuesta ${money(-r.car * 12)} más al año.`} Revisa el plazo. Más pagos pueden aumentar el costo total.`,
           );
         } else {
           const r = mode === 2 ? choices.wait(...a) : choices.purchase(...a);
@@ -526,19 +544,23 @@
           note =
             mode === 2
               ? tr(
-                  "These are scenarios. Neither return is guaranteed.",
-                  "Son escenarios. Ningún rendimiento está garantizado.",
+                  `Both start with ${money(a[0])}. Try a market loss to see when keeping the money in savings wins.`,
+                  `Ambas opciones empiezan con ${money(a[0])}. Prueba una pérdida para ver cuándo conviene dejar el dinero en ahorros.`,
                 )
               : tr(
-                  "The difference is the extra cash or shortfall at purchase. A negative reserve implies additional funding.",
-                  "La diferencia es el sobrante o faltante al comprar. Una reserva negativa requiere fondos adicionales.",
+                  r.delta > 0
+                    ? `If you wait, you would need another ${money(r.delta)} to buy the same home.`
+                    : `If you wait, you would have ${money(-r.delta)} left after buying the same home.`,
+                  r.delta > 0
+                    ? `Si esperas, necesitarías ${money(r.delta)} más para comprar la misma casa.`
+                    : `Si esperas, te quedarían ${money(-r.delta)} tras comprar la misma casa.`,
                 );
         }
         ans.innerHTML =
           '<p id="title">' +
           headline +
           '</p><div id="big">' +
-          money(amount) +
+          money(Math.abs(amount)) +
           "</div>" +
           rows
             .map(
@@ -546,7 +568,7 @@
                 '<div class="row"><span>' +
                 a +
                 "</span><b>" +
-                money(b) +
+                money(Math.abs(b) < 0.005 ? 0 : b) +
                 "</b></div>",
             )
             .join("") +
