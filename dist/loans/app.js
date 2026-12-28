@@ -38,22 +38,23 @@ function language(l) {
   $("#home").href = es ? "/?lang=es" : "/";
   document.title =
     t("Loan comparison", "Comparador de préstamos") + " | Marco Venegas";
-  $("h1").textContent = t(
-    "What does borrowing cost you?",
-    "¿Cuánto te cuesta pedir prestado?",
-  );
+  $("h1").textContent = [
+    t("Which loan costs less?", "¿Qué préstamo cuesta menos?"),
+    t("Pay cash or finance a car?", "¿Comprar un auto de contado o a crédito?"),
+    t("Pay off your debt or invest?", "¿Liquidar tu deuda o invertir?"),
+  ][m];
   $("#intro").textContent = [
     t(
-      "Enter the same loan amount and term for two offers. Change the annual rates to compare monthly payments and total interest.",
-      "Usa el mismo monto y plazo para dos ofertas. Cambia las tasas anuales para comparar las mensualidades y los intereses totales.",
+      "Try two offers for the same car. Enter the rates and see the monthly payment and the full cost of each loan.",
+      "Compara dos ofertas para el mismo auto. Ingresa las tasas para ver la mensualidad y el costo total de cada crédito.",
     ),
     t(
-      "Would you pay in full today or take a loan and invest the cash? Try a lower return to see if the answer changes.",
-      "¿Pagarías de contado o pedirías un préstamo para invertir el dinero? Prueba un rendimiento menor para ver si cambia el resultado.",
+      "You have enough saved to buy the car today. Would you invest the money you save each month, or borrow and invest your savings all at once?",
+      "Tienes suficiente para comprar el auto hoy. ¿Invertirías la mensualidad que te ahorras o pedirías un crédito para invertir todo tu dinero desde hoy?",
     ),
     t(
-      "Compare paying off the balance today with investing the same amount and making monthly payments. Investment returns can vary.",
-      "Compara liquidar la deuda hoy con invertir ese mismo monto y pagar la deuda en mensualidades. El rendimiento puede variar.",
+      "Imagine you have enough cash to clear your debt. Compare investing each payment you avoid with keeping the loan and investing your cash today.",
+      "Imagina que tienes suficiente para liquidar tu deuda. Compara invertir cada pago que te ahorras con conservar el crédito e invertir todo el dinero hoy.",
     ),
   ][m];
   $(".tabs").innerHTML = [
@@ -86,7 +87,7 @@ function language(l) {
       ? t("Loan rate", "Tasa anual")
       : t("Offer A · annual rate", "Oferta A · tasa anual"),
     m
-      ? t("Annual return", "Rendimiento anual")
+      ? t("Assumed return", "Rendimiento anual")
       : t("Offer B · annual rate", "Oferta B · tasa anual"),
   ];
   function field(i) {
@@ -133,8 +134,8 @@ function language(l) {
     "</div><div class=note>" +
     (m
       ? t(
-          "Annual rates, compounded monthly. Investment returns are hypothetical and can be negative.",
-          "Tasas anuales con capitalización mensual. El rendimiento es hipotético y puede ser negativo.",
+          "The return is what you think your investment might earn in a year. Both rates are divided by 12 each month. You can lose money.",
+          "El rendimiento es lo que crees que podrías ganar al año. Ambas tasas se dividen entre 12 cada mes. Puedes perder dinero.",
         )
       : t(
           "<b>Market reference</b><br>7.54% annual rate for 60-month new-car loans at US commercial banks, August 2026. Rate B is illustrative.",
@@ -143,7 +144,10 @@ function language(l) {
         ' <a href="https://fred.stlouisfed.org/series/RIFLPBCIANM60NM" target="_blank" rel="noopener">FRED</a>') +
     "</div>";
   bindTip();
-  $("main summary").textContent = t("How the math works", "Cómo se calcula");
+  $("#method").parentElement.querySelector("summary").textContent = t(
+    "How the math works",
+    "Cómo se calcula",
+  );
   $("#method").innerHTML =
     "<p>" +
     t(
@@ -208,37 +212,44 @@ function update() {
         m === 1
           ? t("Pay cash", "Al contado")
           : t("Pay off debt", "Liquidar deuda"),
-        m === 1 ? t("Finance", "Financiar") : t("Invest now", "Invertir hoy"),
+        m === 1
+          ? t("Finance", "Financiar")
+          : t("Keep the loan", "Conservar el crédito"),
       ]
     : [
-        t("Offer A · annual rate", "Oferta A · tasa anual") + " · " + a + "%",
-        t("Offer B · annual rate", "Oferta B · tasa anual") + " · " + b + "%",
+        t("Offer A", "Oferta A") + " · " + a + "%",
+        t("Offer B", "Oferta B") + " · " + b + "%",
       ];
-  let title =
-    Math.abs(diff) < 0.005
-      ? t("Both scenarios are equal", "Ambos escenarios son iguales")
-      : m
-        ? names[win] + t(" · Projected advantage", " · Ventaja estimada")
-        : names[win] + t(" saves you", " te ahorra");
-  let subtitle =
-    Math.abs(diff) < 0.005
+  const tie = Math.abs(diff) < 0.005;
+  const period = n === 1 ? t("1 month", "1 mes") : n + t(" months", " meses");
+  const title = tie
+    ? t("Both options tie", "Ambas opciones empatan")
+    : m
+      ? t("More in your account if you ", "Más en tu cuenta si ") +
+        (win === 0
+          ? m === 1
+            ? t("pay cash", "pagas de contado")
+            : t("pay off the debt", "liquidas la deuda")
+          : m === 1
+            ? t("finance", "financias")
+            : t("keep the loan", "conservas el crédito"))
+      : names[win] + t(" saves you in total", " te ahorra en total");
+  const subtitle = m
+    ? m === 1
       ? t(
-          "No difference to the nearest cent.",
-          "Sin diferencia al redondear a centavos.",
+          `After ${period}, you own the same car either way. The loan is fully paid off.`,
+          `Después de ${period}, tienes el mismo auto y no debes nada en ninguno de los dos casos.`,
         )
-      : m
-        ? t(
-            "Projected investment difference after " +
-              n +
-              " months, once the loan is paid off.",
-            "Diferencia estimada entre inversiones al liquidar el préstamo en " +
-              n +
-              " meses.",
-          )
-        : t(
-            money(Math.abs(A - B)) + " less each month for " + n + " months",
-            money(Math.abs(A - B)) + " menos al mes durante " + n + " meses",
-          );
+      : t(
+          `After ${period}, the debt is gone either way. Compare the money left invested.`,
+          `Después de ${period}, la deuda queda liquidada en ambos casos. Compara el saldo invertido.`,
+        )
+    : tie
+      ? t("Same payment and total interest.", "Mismo pago e interés total.")
+      : t(
+          `You pay ${money(Math.abs(A - B))} less each month for ${period}.`,
+          `Pagas ${money(Math.abs(A - B))} menos al mes durante ${period}.`,
+        );
   let metric = m
     ? t("Investments minus remaining debt", "Inversión menos deuda pendiente")
     : t("Cumulative interest", "Interés acumulado");
@@ -271,53 +282,73 @@ function update() {
         [t("Total interest", "Interés total"), u, v],
         [t("Total paid", "Pago total"), p + u, p + v, "em"],
       ];
-  let note = m
-    ? t(
-        "Both options start with " +
-          money(p) +
-          " and the same monthly budget of " +
-          money(A) +
-          ". Pay now and invest that monthly amount, or invest the lump sum today and use the monthly budget for loan payments. The ending balance is money in investments. " +
-          (m === 1
-            ? "Both options leave you owning the same item. Its value is excluded."
-            : ""),
-        "Ambas opciones parten de " +
-          money(p) +
-          " y un presupuesto mensual de " +
-          money(A) +
-          ". Paga hoy e invierte esa cantidad cada mes, o invierte el capital hoy y usa el presupuesto mensual para pagar el crédito. El saldo final es el dinero invertido. " +
-          (m === 1
-            ? "En ambos casos conservas el mismo bien. Su valor se excluye."
-            : ""),
+  const pathCard = (name, total, now, monthly, growth) =>
+    `<div><strong>${name}</strong><span>${t("Balance after ", "Saldo después de ") + period}</span><b>${money(total)}</b><span>${now}</span><span>${monthly}</span><span>${growth}</span></div>`;
+  let flow = "";
+  if (m) {
+    const balance = (base, final) =>
+      t(`You put in ${money(base)}. `, `Aportas ${money(base)}. `) +
+      (Math.abs(final - base) < 0.005
+        ? t("No gain or loss.", "No hay ganancia ni pérdida.")
+        : final > base
+          ? t(
+              `Growth adds ${money(final - base)}.`,
+              `Ganas ${money(final - base)}.`,
+            )
+          : t(
+              `You lose ${money(base - final)}.`,
+              `Pierdes ${money(base - final)}.`,
+            ));
+    const choices = [0, a, Math.min(100, +(a + 2).toFixed(2))].filter(
+      (v, i, x) => x.indexOf(v) === i,
+    );
+    const buttons = choices
+      .map(
+        (rate) =>
+          `<button type="button" class="mvchip" data-yield="${rate}" aria-pressed="${b === rate}">${rate === a ? t("Tie at ", "Empate al ") : rate === 0 ? t("No growth · ", "Sin ganancias · ") : t("Try ", "Probar ")}${rate}%</button>`,
       )
-    : "";
-  const topNote =
-    Math.abs(diff) < 0.005
-      ? t(
-          "Both options end at the same amount.",
-          "Ambas opciones terminan con el mismo monto.",
-        )
-      : m
+      .join("");
+    const now =
+      m === 1
         ? t(
-            "The projected balance is higher with this choice — ",
-            "El saldo estimado es mayor con esta opción — ",
-          ) +
-          names[win] +
-          "."
-        : names[win] +
-          t(" reduces your payment by ", " reduce tu pago en ") +
-          money(Math.abs(A - B)) +
-          t(" per month.", " al mes.");
+            `Spend ${money(p)} on the car today.`,
+            `Pagas ${money(p)} por el auto hoy.`,
+          )
+        : t(`Pay off ${money(p)} today.`, `Liquidas ${money(p)} hoy.`);
+    const gainDiff = y - p - (x - n * A);
+    const why = tie
+      ? t(
+          "The extra investment earnings exactly cover the loan interest.",
+          "La ganancia adicional cubre los intereses del crédito.",
+        )
+      : gainDiff >= 0
+        ? t(
+            `Investing the lump sum earns ${money(gainDiff)} more in growth, but the loan costs ${money(u)} in interest.`,
+            `Invertir todo hoy genera ${money(gainDiff)} más de ganancia, pero pagas ${money(u)} de intereses.`,
+          )
+        : t(
+            `Investing all at once performs ${money(-gainDiff)} worse on growth alone. The loan also costs ${money(u)} in interest.`,
+            `La inversión inicial rinde ${money(-gainDiff)} menos. Además, el crédito cuesta ${money(u)} en intereses.`,
+          );
+    flow = `<p class="cashIntro">${t(`Start with ${money(p)} today and ${money(A)} to use each month. Here’s what stays invested after ${period}.`, `Empiezas con ${money(p)} y dispones de ${money(A)} al mes. Esto queda invertido después de ${period}.`)}</p>
+    <div class="flowPair">${pathCard(names[0], x, now, t(`Invest ${money(A)} each month instead of making a payment.`, `Inviertes ${money(A)} al mes al evitar la mensualidad.`), balance(n * A, x))}
+    ${pathCard(names[1], y, t(`Invest all ${money(p)} today.`, `Inviertes los ${money(p)} hoy.`), t(`Pay ${money(A)} to the lender each month. No extra deposits.`, `Pagas ${money(A)} al mes por el crédito. No inviertes más.`), balance(p, y))}</div>
+    <p class="cashWhy">${why}</p><p class="cashTest">${t("What if the return changes?", "¿Y si cambia el rendimiento?")}</p><div class="planSwitch">${buttons}</div>
+    <p class="cashFine">${t(`At a ${a}% annual return the two plans tie before taxes and fees. The loan rate is fixed. The return is uncertain.`, `Con un rendimiento anual del ${a}%, hay empate antes de impuestos y comisiones. La tasa del crédito es fija. El rendimiento puede variar.`)}</p>`;
+  } else {
+    flow = `<div class="flowPair">${[A, B].map((q, i) => `<div><strong>${names[i]}</strong><b>${money(q)}${t("/mo", "/mes")}</b><span>${t("Interest", "Intereses")} · ${money(i ? v : u)}</span><span>${t("Total paid", "Pago total")} · ${money(p + (i ? v : u))}</span></div>`).join("")}</div>`;
+  }
+  const detailsOpen = $("#costRows")?.open && !animate;
   $("#results").innerHTML =
-    "<p class=mvTake>" +
-    topNote +
-    "</p><div class=hero aria-live=polite><div>" +
+    "<div class=hero aria-live=polite><div>" +
     title +
     "</div><b>" +
-    money(Math.abs(diff)) +
+    money(tie ? 0 : Math.abs(diff)) +
     "</b><span>" +
     subtitle +
-    "</span></div><div class=chart><div class=row><h2>" +
+    "</span></div>" +
+    flow +
+    "<div class=chart><div class=row><h2>" +
     metric +
     '</h2><button class=link onclick="downloadCSV()">' +
     t("Export CSV", "Exportar CSV") +
@@ -327,7 +358,20 @@ function update() {
     metric +
     '" aria-valuemin="0" aria-valuemax="' +
     n +
-    '"></svg><div hidden class=peek></div></div><table><tr><th>USD</th><th>' +
+    '"></svg><div hidden class=peek></div></div>' +
+    (m
+      ? '<p class="cashFine">' +
+        t(
+          "The chart starts at $0 because the starting investment and loan cancel each other out. As you pay down the loan, more of that investment is yours.",
+          "La gráfica empieza en $0 porque la deuda inicial es igual a la inversión. Al pagar el crédito, aumenta el saldo neto.",
+        ) +
+        "</p>"
+      : "") +
+    '<details id="costRows"' +
+    (detailsOpen ? " open" : "") +
+    "><summary>" +
+    t("See all payments and balances", "Ver pagos y saldos") +
+    '</summary><div class="cashTable"><table><tr><th>USD</th><th>' +
     dot(0) +
     names[0] +
     "</th><th>" +
@@ -348,9 +392,17 @@ function update() {
           "</td></tr>",
       )
       .join("") +
-    "</table>" +
-    (note ? "<p class=explain>" + note + "</p>" : "") +
-    "</div>";
+    "</table></div></details></div>";
+  for (const button of document.querySelectorAll("[data-yield]")) {
+    button.onclick = () => {
+      const rate = button.dataset.yield;
+      $("#f3").value = rate;
+      update();
+      document
+        .querySelector('[data-yield="' + rate + '"]')
+        ?.focus({ preventScroll: true });
+    };
+  }
   const decision = document.createElement("div");
   decision.className = "verdict";
   decision.innerHTML =
@@ -415,8 +467,34 @@ function update() {
       m
         ? t("Annual return %", "Rendimiento anual %")
         : t("Rate B %", "Tasa B %"),
+      ...(m
+        ? [
+            t("Monthly plan deposits", "Aportaciones del plan mensual"),
+            t("Lump sum deposited", "Inversión inicial"),
+            t("Monthly plan growth", "Rendimiento del plan mensual"),
+            t("Lump sum growth", "Rendimiento de inversión inicial"),
+            t("Debt remaining", "Deuda pendiente"),
+          ]
+        : []),
     ],
-    ...rows.map(([i, x, y]) => [i, x.toFixed(2), y.toFixed(2), p, n, a, b]),
+    ...rows.map(([i, x, y]) => [
+      i,
+      x.toFixed(2),
+      y.toFixed(2),
+      p,
+      n,
+      a,
+      b,
+      ...(m
+        ? [
+            (i * A).toFixed(2),
+            p.toFixed(2),
+            (x - i * A).toFixed(2),
+            (p * (1 + b / 1200) ** i - p).toFixed(2),
+            Math.max(0, p * (1 + b / 1200) ** i - y).toFixed(2),
+          ]
+        : []),
+    ]),
   ]
     .map((r) => r.join(","))
     .join("\r\n");
