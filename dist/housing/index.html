@@ -604,10 +604,24 @@
     <section
       class="mvBox"
       id="choiceGuide"
-      aria-live="polite"
       style="margin: 0 auto 18px; max-width: 1140px"
       hidden
-    ></section>
+    >
+      <div id="planName" class="mvEyebrow"></div>
+      <h2 id="planWin" aria-live="polite"></h2>
+      <div id="planSwitch" class="planSwitch">
+        <button type="button" id="fixedPlan" class="mvchip"></button>
+        <button type="button" id="indexPlan" class="mvchip"></button>
+      </div>
+      <p id="returnCaption"></p>
+      <div id="planCards" class="flowPair"></div>
+      <p id="flowFirst"></p>
+      <div class="planSwitch">
+        <a class="mvchip" id="editPlan" href="#inputs"></a>
+        <a class="mvchip" id="mathPlan" href="#compare"></a>
+        <button type="button" id="sampleHome" class="mvchip"></button>
+      </div>
+    </section>
     <a id="jump" href="#bill"></a>
     <main>
       <div id="inputs">
@@ -690,6 +704,10 @@
           <p id="strategy" class="note"></p>
           <figure id="graph"></figure>
           <div class="rule" id="totals"></div>
+          <details>
+            <summary id="savingTitle"></summary>
+            <div id="savingDetail"></div>
+          </details>
           <p id="equity" class="note"></p>
           <div id="compare"></div>
           <details>
@@ -707,7 +725,10 @@
           </div>
         </section>
       </div>
-      <section class="mvBox" id="houseCase"></section>
+      <details class="mvBox" id="advancedHome" style="grid-column: 1/-1">
+        <summary id="studyTitle"></summary>
+        <div id="houseCase"></div>
+      </details>
       <section class="caseNotes">
         <div lang="en">
           <details>
@@ -871,8 +892,8 @@
           ],
           [
             "roi",
-            "Investment return (%)",
-            "Rendimiento de inversión (%)",
+            "Steady annual return (%)",
+            "Rendimiento anual fijo (%)",
             4,
             -50,
             40,
@@ -912,8 +933,8 @@
         document.title = $("title").textContent + " | Marco Venegas";
         put(
           "intro",
-          "Compare two similar homes, one to rent and one to buy. Enter how long you’d stay to see which option could leave you with more money after a sale.",
-          "Compara dos viviendas similares, una en renta y otra en venta. Indica cuántos años vivirías ahí para ver con qué opción podrías quedarte con más dinero al vender.",
+          "If you rent, invest the cash you would have spent to buy. Each month, the person with the smaller housing bill invests the difference. Who ends up with more?",
+          "Si rentas, invierte el dinero que usarías para comprar. Cada mes, quien gaste menos en vivienda invierte la diferencia. ¿Quién termina con más dinero?",
         );
         put("reset", "Reset", "Reiniciar");
         put("market", "Where would you live?", "¿Dónde vivirías?");
@@ -1001,8 +1022,8 @@
         );
         put(
           "returns",
-          "Growth and return rates are annual. Each side invests any monthly savings. Try 0% return to model keeping cash. Returns can be negative.",
-          "Las tasas de crecimiento y rendimiento son anuales. Cada opción invierte el ahorro mensual. Usa 0% para simular guardar efectivo. Puede haber pérdidas.",
+          "All rates are annual. Editing the return switches to a steady rate. Try 0% to keep the savings in cash.",
+          "Las tasas son anuales. Editar el rendimiento activa la tasa fija. Usa 0% para guardar el ahorro en efectivo.",
         );
         put(
           "warning",
@@ -1028,6 +1049,15 @@
         const s = data.sources;
         $("notes").innerHTML =
           "<ul><li>" +
+          link(
+            "https://www.slickcharts.com/sp500/returns",
+            "S&P 500 · 1996–2025",
+          ) +
+          t(
+            " · The historical example repeats one year at a time starting in 1996. Each annual total return becomes 12 equal compounded monthly returns. Future returns will differ. Fees and investment taxes are excluded.",
+            " · El ejemplo reproduce cada año a partir de 1996. El rendimiento anual con dividendos se reparte en 12 tasas mensuales compuestas iguales. No es una predicción. Se excluyen comisiones e impuestos sobre inversiones.",
+          ) +
+          "</li><li>" +
           link(s.hud, "HUD Small Area FMR") +
           t(
             " · FY 2027 gross rent includes ordinary tenant-paid utilities. The default is two bedrooms. For 6,944 ZIPs, choose a studio through four bedrooms. A program benchmark can differ from asking rent. The sale figure covers all home types. Compare similar listings before deciding.",
@@ -1390,7 +1420,7 @@
         $("choiceGuide").hidden = !valid;
         $("ok").hidden = $("forecast").hidden = !valid;
         $("bad").hidden = valid;
-        $("houseCase").hidden = $("localGrowth").hidden = !valid;
+        $("advancedHome").hidden = $("localGrowth").hidden = !valid;
         if (!valid) {
           const field = invalid[0];
           const msg = state
@@ -1409,29 +1439,16 @@
             t("Check ", "Revisa ") + (state ? field[1] : "ZIP");
           return;
         }
-        const r = housing(a),
+        const replay = useIndex && marketSeries ? marketSeries : null;
+        const r = housing(a, replay),
           f = r.first,
           e = r.end;
-        snapshot = { a, r, z };
-        caseStudy(a, r, z, state, data, render);
-        MV.take(
-          "lead",
-          Math.abs(e.difference) < 0.5
-            ? t(
-                "The projected balances are equal.",
-                "Los saldos estimados son iguales.",
-              )
-            : (e.difference > 0
-                ? t("Buying", "Comprar")
-                : t("Renting", "Rentar")) +
-                t(" leaves you with ", " te deja ") +
-                money(Math.abs(e.difference)) +
-                t(" more after ", " más después de ") +
-                a.years +
-                t(
-                  a.years === 1 ? " year." : " years.",
-                  a.years === 1 ? " año." : " años.",
-                ),
+        snapshot = { a, r, z, replay };
+        caseStudy(a, r, z, state, data, render, replay);
+        put(
+          "studyTitle",
+          "More details on income, saving for a down payment and market assumptions",
+          "Más sobre ingresos, ahorro para el enganche y supuestos del mercado",
         );
         const gap = f.own - f.rent,
           month = gap > 0 ? t("Renting", "Rentar") : t("Buying", "Comprar");
@@ -1485,6 +1502,12 @@
               "Incluye tus seguros y servicios.",
             );
         $("explain").textContent =
+          (r.principal
+            ? t(
+                `The mortgage payment is ${money(r.pi)}. Taxes, insurance, utilities and other bills add ${money(f.own - r.pi)}. `,
+                `La mensualidad de la hipoteca es de ${money(r.pi)}. El predial, los seguros, los servicios y otros gastos suman ${money(f.own - r.pi)}. `,
+              )
+            : t("This is a cash purchase. ", "Esta compra es de contado. ")) +
           (!data.hoaDuesAndCount[z] && a.hoa === 0
             ? t(
                 "No local HOA estimate. Assumes $0 dues. ",
@@ -1537,33 +1560,179 @@
           );
         $("then").textContent =
           t("If you sell in year ", "Si vendes en el año ") + e.year;
-        const leader =
-          e.difference > 0 ? t("Buying", "Comprar") : t("Renting", "Rentar");
-        $("lead").innerHTML =
-          Math.abs(e.difference) < 0.5
-            ? t("Same ending balance", "Mismo saldo final")
-            : leader +
-              t(" leaves you with ", " te deja ") +
-              "<b>" +
-              money(Math.abs(e.difference)) +
-              "</b>" +
-              t(" more", " más");
-        $("strategy").textContent =
-          t("The renter invests ", "El inquilino invierte ") +
-          money(r.start) +
+        const period =
+          a.years +
           t(
-            " upfront. Whoever spends less each month invests the difference at ",
-            " al inicio. Quien gaste menos cada mes invierte la diferencia al ",
+            a.years === 1 ? " year" : " years",
+            a.years === 1 ? " año" : " años",
+          );
+        const win =
+          e.difference > 0
+            ? t("Buying", "Comprar")
+            : t("Renting and investing", "Rentar e invertir");
+        const headline =
+          Math.abs(e.difference) < 0.5
+            ? t("Both options finish even.", "Las dos opciones empatan.")
+            : t(
+                `${win} leaves you with ${money(Math.abs(e.difference))} more.`,
+                `${win} te deja ${money(Math.abs(e.difference))} más.`,
+              );
+        const nowGap =
+          Math.abs(gap) < 0.5
+            ? t(
+                "You spend the same in month one.",
+                "El gasto es igual el primer mes.",
+              )
+            : (gap > 0
+                ? t("The renter invests ", "Quien renta invierte ")
+                : t("The buyer invests ", "Quien compra invierte ")) +
+              money(Math.abs(gap)) +
+              t(" in month one.", " el primer mes.");
+        const yearSpan = a.years === 1 ? "1996" : "1996–" + (1995 + a.years);
+        const steady = t("Steady ", "Tasa fija del ") + a.roi + "%";
+        const fundLabel = replay ? "S&P 500 · " + yearSpan : steady;
+        $("planName").textContent =
+          "ZIP " +
+          z +
+          " · " +
+          t("After ", "Después de ") +
+          period +
+          " · " +
+          t("If you sell", "Si vendes");
+        $("planWin").textContent = headline;
+        $("fixedPlan").textContent = steady;
+        $("fixedPlan").setAttribute("aria-pressed", String(!replay));
+        $("indexPlan").textContent = "S&P 500 · " + yearSpan;
+        $("indexPlan").setAttribute("aria-pressed", String(!!replay));
+        $("indexPlan").disabled = !marketSeries;
+        $("returnCaption").textContent = replay
+          ? t(
+              "Uses each year's actual index return with dividends, spread evenly across that year. Future returns will differ.",
+              "Usa el rendimiento real del índice con dividendos de cada año, distribuido uniformemente durante ese año. Los rendimientos futuros serán distintos.",
+            )
+          : t(
+              "Both sides earn the same assumed annual rate. Switch to the S&P 500 to try historical gains and losses.",
+              "Ambas inversiones usan la misma tasa anual supuesta. Elige el S&P 500 para probar ganancias y pérdidas históricas.",
+            );
+        if (!marketSeries)
+          $("returnCaption").textContent =
+            marketSeries === undefined
+              ? t(
+                  "Loading the index. Showing the steady return for now.",
+                  "Cargando el índice. Por ahora se muestra la tasa fija.",
+                )
+              : t(
+                  "Using your fixed rate. Index data is unavailable.",
+                  "Se usa tu tasa fija. No hay datos del índice disponibles.",
+                );
+        const card = (label, amount, body) =>
+          `<div><strong>${label}</strong><b>${money(amount)}</b><span>${body}</span></div>`;
+        $("planCards").innerHTML =
+          card(
+            t("Rent and invest", "Rentar e invertir"),
+            e.rentFund,
+            t(
+              `Investing ${money(r.start)} upfront leaves ${money(e.upfrontFund)}. Monthly savings add ${money(e.fromMonthly)}, including returns.`,
+              `Los ${money(r.start)} iniciales se convierten en ${money(e.upfrontFund)}. El ahorro mensual suma ${money(e.fromMonthly)}, con rendimientos.`,
+            ),
           ) +
-          a.roi +
-          t("% per year.", "% anual.");
+          card(
+            t("Buy and sell", "Comprar y vender"),
+            e.owner,
+            t(
+              `${money(e.equity)} after selling and paying off the loan, plus ${money(e.buyFund)} from monthly savings.`,
+              `${money(e.equity)} al vender y liquidar la hipoteca, más ${money(e.buyFund)} de los ahorros mensuales.`,
+            ),
+          );
+        $("flowFirst").textContent =
+          t(
+            `Monthly bills start at ${money(f.rent)} to rent or ${money(f.own)} to own, including a ${money(r.pi)} mortgage payment. `,
+            `El primer mes cuesta ${money(f.rent)} al rentar o ${money(f.own)} al comprar, con un pago hipotecario de ${money(r.pi)}. `,
+          ) + nowGap;
+        put("editPlan", "Edit the numbers", "Cambiar cifras");
+        put(
+          "mathPlan",
+          "Find the break-even point",
+          "Ver el punto de equilibrio",
+        );
+        put(
+          "sampleHome",
+          "Try $2,400 rent vs. a $400,000 home · $0 HOA",
+          "Probar renta de $2,400 y casa de $400,000 · sin HOA",
+        );
+        $("lead").textContent = t(
+          "Where the money goes",
+          "¿A dónde va el dinero?",
+        );
+        $("strategy").textContent =
+          t(
+            `The buyer spends ${money(r.start)} on the down payment and closing. The renter invests it. Each month, whoever spends less on housing invests the difference. `,
+            `Quien compra usa ${money(r.start)} para el enganche y el cierre. Quien renta invierte ese dinero. Cada mes, quien gasta menos en vivienda invierte la diferencia. `,
+          ) +
+          fundLabel +
+          ".";
         plot(r);
         $("totals").innerHTML =
-          item(t("Renter’s investments", "Inversión al rentar"), e.rentFund) +
           item(
-            t("Sale proceeds + investments", "Venta neta e inversión"),
-            e.owner,
-          );
+            t("Rent · upfront cash invested", "Renta · inversión inicial"),
+            r.start,
+          ) +
+          item(
+            t("Monthly deposits", "Aportaciones mensuales") +
+              " (" +
+              e.renterMonths +
+              t(" months)", " meses)"),
+            e.renterDeposits,
+          ) +
+          item(
+            t("Investment gain or loss", "Ganancia o pérdida"),
+            e.rentReturn,
+          ) +
+          item(t("Renter ends with", "Total al rentar"), e.rentFund, true) +
+          '<div class="rule"></div>' +
+          item(t("Buy · cash from selling", "Compra · venta neta"), e.equity) +
+          item(
+            t("Monthly deposits", "Aportaciones mensuales") +
+              " (" +
+              e.buyerMonths +
+              t(" months)", " meses)"),
+            e.buyerDeposits,
+          ) +
+          item(
+            t("Investment gain or loss", "Ganancia o pérdida"),
+            e.buyReturn,
+          ) +
+          item(t("Buyer ends with", "Total al comprar"), e.owner, true);
+        put(
+          "savingTitle",
+          "How much did the monthly savings grow?",
+          "¿Cuánto crecieron los ahorros mensuales?",
+        );
+        $("savingDetail").innerHTML =
+          item(
+            t("Renter deposits", "Aportaciones al rentar"),
+            e.renterDeposits,
+          ) +
+          item(
+            t("Renter deposits with returns", "Con rendimiento al rentar"),
+            e.fromMonthly,
+            true,
+          ) +
+          item(
+            t("Buyer deposits", "Aportaciones al comprar"),
+            e.buyerDeposits,
+          ) +
+          item(
+            t("Buyer deposits with returns", "Con rendimiento al comprar"),
+            e.buyFund,
+            true,
+          ) +
+          '<p class="note">' +
+          t(
+            "Only monthly savings are included here. Deposits are made at month-end. The renter’s initial investment is shown separately above.",
+            "Aquí solo se incluye el ahorro mensual. Las aportaciones se hacen al final del mes. Arriba se muestra por separado la inversión inicial al rentar.",
+          ) +
+          "</p>";
         const first = r.years.find((y) => y.difference >= 0.5);
         $("equity").textContent =
           (e.equity < 0
@@ -1578,114 +1747,64 @@
                 "Comprar lleva la delantera por primera vez al cierre del año ",
               ) +
               first.year +
-              "."
+              (e.difference < -0.5
+                ? t(
+                    ", but renting pulls ahead by the end.",
+                    ", pero al final lleva ventaja rentar.",
+                  )
+                : ".")
             : t(
                 "Buying never leads at a year-end in this period.",
                 "Comprar no lleva ventaja al cierre de ningún año del período.",
               ));
-        const delta = e.difference;
-        const netLabel = (diff) =>
-          Math.abs(diff) < 0.5
-            ? t("The two paths tie.", "Las dos opciones empatan.")
-            : (diff > 0
-                ? t("If you buy, you could have ", "Si compras, podrías tener ")
-                : t(
-                    "If you rent and invest, you could have ",
-                    "Si rentas e inviertes, podrías tener ",
-                  )) +
-              money(Math.abs(diff)) +
-              t(" more.", " más.");
-        const threshold = (end) =>
-          end.breakEvenRent > 0
+        const limit = housing.mortgageLimit(a, replay);
+        const rentAdvice =
+          e.breakEvenRent > 0
             ? t(
-                "If your starting monthly rent with utilities is below ",
-                "Si tu renta mensual inicial con servicios es menor de ",
-              ) +
-              "<b>" +
-              money(end.breakEvenRent) +
-              "</b>" +
-              t(
-                ", renting and investing comes out ahead in this example. Above that amount, buying leaves more.",
-                ", conviene rentar e invertir. Por encima de ese monto, conviene comprar.",
+                `Below about <b>${money(e.breakEvenRent)}/month</b> in starting rent including utilities, renting and investing wins. Above it, buying wins. Your rent is ${money(a.rent)}.`,
+                `Con una renta inicial con servicios menor de <b>${money(e.breakEvenRent)} al mes</b>, conviene rentar e invertir. Por encima conviene comprar. Tu renta es de ${money(a.rent)}.`,
               )
             : t(
-                "Buying leads even at zero rent, or ties at the boundary.",
-                "Comprar lleva ventaja incluso con renta cero, o empata en el límite.",
+                "Even with free rent, buying finishes ahead or tied.",
+                "Aun con renta gratis, comprar termina con ventaja o empata.",
               );
-        const period =
-          a.years + (a.years === 1 ? t(" year", " año") : t(" years", " años"));
-        const compareIndex = marketSeries
-          ? housing.indexCase(a, marketSeries)
-          : null;
-        const wasOpen = $("choiceGuide").querySelector("details")?.open;
-        $("choiceGuide").innerHTML =
-          '<div class="mvEyebrow">' +
-          t("Your plan · ", "Tu plan · ") +
-          period +
-          " · " +
-          t("Starting rent ", "Renta inicial ") +
-          money(a.rent) +
-          '</div><h2 style="margin:9px 0;color:#97eddd">' +
-          netLabel(delta) +
-          "</h2><p>" +
-          threshold(e) +
+        const paymentAdvice = {
+          cash: t(
+            "With no mortgage, there is no loan payment to compare.",
+            "Al pagar de contado no hay hipoteca que comparar.",
+          ),
+          below: t(
+            "Renting wins even with a 0% mortgage.",
+            "Rentar gana incluso con una hipoteca al 0%.",
+          ),
+          above: t(
+            "Buying wins throughout the tested mortgage rates (0–50%).",
+            "Comprar gana con todas las tasas probadas (0–50%).",
+          ),
+          within:
+            limit.status === "within"
+              ? t(
+                  `At your rent, buying wins below about <b>${money(limit.payment)}/month</b> in principal and interest (${limit.rate.toFixed(2)}% rate, ${money(limit.allIn)} with other bills in month one). Above it, renting wins. Your mortgage is ${money(r.pi)}.`,
+                  `Con tu renta, conviene comprar si la hipoteca es menor de <b>${money(limit.payment)} al mes</b> en capital e intereses (tasa del ${limit.rate.toFixed(2)}%, ${money(limit.allIn)} con otros gastos el primer mes). Por encima conviene rentar. Tu pago es de ${money(r.pi)}.`,
+                )
+              : "",
+        }[limit.status];
+        $("compare").innerHTML =
+          "<h3>" +
+          t(
+            "When do the two choices tie?",
+            "¿Cuándo empatan las dos opciones?",
+          ) +
+          "</h3><p>" +
+          rentAdvice +
           "</p><p>" +
-          t("The renter invests the ", "Quien renta invierte el enganche de ") +
-          money(r.down) +
-          t(" down payment plus ", " más ") +
-          money(r.start - r.down) +
+          paymentAdvice +
+          '</p><p class="note">' +
           t(
-            " in closing costs. Each month, whoever spends less invests the difference at ",
-            " de gastos de compra. Cada mes, quien gasta menos invierte la diferencia al ",
+            "Each estimate changes just one thing, either rent or the mortgage rate. Both include other housing bills in the calculation. Repairs and investment taxes are excluded.",
+            "Cada estimación cambia solo la renta o la tasa hipotecaria. Ambas incluyen los demás gastos de vivienda. Se excluyen las reparaciones y los impuestos sobre inversiones.",
           ) +
-          a.roi +
-          t(
-            "% a year. Repairs are excluded, which favors buying.",
-            "% anual. Se excluyen las reparaciones, lo que favorece la compra.",
-          ) +
-          "</p>" +
-          (compareIndex
-            ? '<details class="payMore"><summary>' +
-              t(
-                "What if investments matched the S&P 500?",
-                "¿Y si la inversión igualara al S&P 500?",
-              ) +
-              "</summary><p>" +
-              (2026 - a.years) +
-              "–2025 · " +
-              compareIndex.rate.toFixed(2) +
-              t(
-                "% a year with dividends reinvested. ",
-                "% anual con dividendos reinvertidos. ",
-              ) +
-              netLabel(compareIndex.end.difference) +
-              "</p><p>" +
-              threshold(compareIndex.end) +
-              "</p><p>" +
-              t("Renting", "Rentar") +
-              " · " +
-              money(compareIndex.end.rentFund) +
-              " &nbsp; / &nbsp; " +
-              t("Buying after sale", "Comprar y vender") +
-              " · " +
-              money(compareIndex.end.owner) +
-              "</p><small>" +
-              t(
-                "This repeats a past annualized return at a steady rate. Actual returns fluctuate. It is a scenario, not a forecast. ",
-                "Se repite un rendimiento anualizado histórico a una tasa constante. Los rendimientos fluctúan. Es un escenario hipotético. ",
-              ) +
-              link("https://www.slickcharts.com/sp500/returns", "S&P 500") +
-              "</small></details>"
-            : "") +
-          '<a class="mvchip" style="margin-top:12px" href="#inputs">' +
-          t(
-            "Change rent, price or years ↓",
-            "Cambiar renta, precio o plazo ↓",
-          ) +
-          "</a>";
-        if (wasOpen && compareIndex)
-          $("choiceGuide").querySelector("details").open = true;
-        $("compare").innerHTML = threshold(e);
+          "</p>";
         $("history").innerHTML =
           "<table><thead><tr>" +
           (es
@@ -1744,8 +1863,8 @@
                 t(" leaves you with ", " te deja ") +
                 money(lead) +
                 t(
-                  " more after selling and investing the savings. ",
-                  " más tras vender e invertir el ahorro. ",
+                  " more once the buyer sells. ",
+                  " más una vez que el propietario vende. ",
                 ) +
                 (buy
                   ? t(
@@ -1787,14 +1906,24 @@
       }).observe($("graph"));
       $("csv").onclick = () => {
         if (!snapshot) return;
-        const { a, r, z } = snapshot;
+        const { a, r, z, replay } = snapshot;
         const l = document.createElement("a");
         l.download = "housing-" + z + ".csv";
         l.href = URL.createObjectURL(
           new Blob(
             [
               "\ufeff" +
-                housing.csv({ a, r, z, state, defaults, data, es, bedrooms }),
+                housing.csv({
+                  a,
+                  r,
+                  z,
+                  state,
+                  defaults,
+                  data,
+                  es,
+                  bedrooms,
+                  replay,
+                }),
             ],
             {
               type: "text/csv;charset=utf-8;",
@@ -1820,16 +1949,42 @@
             translate();
           }),
       );
-      let marketSeries;
+      let marketSeries,
+        useIndex = MV.saved.get("market") === "sp";
+      $("fixedPlan").onclick = () => {
+        useIndex = false;
+        render();
+      };
+      $("indexPlan").onclick = () => {
+        useIndex = !!marketSeries;
+        render();
+      };
+      $("sampleHome").onclick = () => {
+        $("reset").click();
+        $("rent").value = 2400;
+        $("price").value = 400000;
+        $("hoa").value = 0;
+        bedrooms = null;
+        useIndex = marketSeries !== null;
+        render();
+      };
       translate();
       fetch("/stocks/returns.json")
         .then((r) => r.json())
         .then((d) => {
-          marketSeries = d.rows.find((row) => row[0] === "SP500")[3];
+          const row = d.rows.find((row) => row[0] === "SP500");
+          const annual = row[3].slice(1996 - row[2], 2026 - row[2]);
+          if (
+            annual.length !== 30 ||
+            annual.some((v) => !Number.isFinite(v) || v <= -100)
+          )
+            throw Error("Index data");
+          marketSeries = annual;
           if (snapshot) render();
         })
         .catch(() => {
           marketSeries = null;
+          if (snapshot) render();
         });
       Promise.all([
         housing.load(),
@@ -1849,9 +2004,11 @@
           for (const id of ["years", ...all.map((f) => f[0])])
             $(id).oninput = () => {
               if (id === "rent") bedrooms = null;
+              if (id === "roi") useIndex = false;
               render();
             };
           $("reset").onclick = () => {
+            useIndex = false;
             for (const [id, en, sp, v] of all) $(id).value = v;
             $("zip").value = "92101";
             $("years").value = 30;
@@ -1879,6 +2036,7 @@
                   zip: $("zip").value,
                   bedrooms: bedrooms ?? "custom",
                   ...snapshot.a,
+                  market: snapshot.replay ? "sp" : "fixed",
                   ...MV.collect(["grossPay", "monthlySave", "setAside"]),
                 }
               : null,
