@@ -363,23 +363,26 @@ function calculate() {
     tied = annual.filter((v) => money(v) === money(min)).length > 1;
   const best = tied ? t("Tie", "Empate") : names[winner],
     savings = annual[0] - min;
+  const nextCost = [...annual].sort((a, b) => a - b)[1];
   MV.take(
     "winner",
-    tied
+    !mileage
       ? t(
-          "Two or more vehicles share the lowest cost.",
-          "Dos o más autos comparten el menor costo.",
+          "Add miles to compare a trip.",
+          "Agrega millas para comparar tu viaje.",
         )
-      : rows[winner].model +
-          t(
-            " has the lowest energy bill at ",
-            " tiene el menor gasto de energía con ",
-          ) +
-          money(min / 12) +
-          t(" per month.", " al mes."),
+      : tied
+        ? t(
+            "Several cars tie for the lowest energy bill.",
+            "Varios autos empatan en el menor gasto de energía.",
+          )
+        : t(
+            `For ${config.days} commute days a week, the ${rows[winner].model} costs ${money(rows[winner].costs[1])} a week in fuel or charging. That’s ${money((nextCost - min) / 12)} less per month than the next cheapest car.`,
+            `Con ${config.days} días de traslado por semana, el ${rows[winner].model} gasta ${money(rows[winner].costs[1])} por semana en gasolina o recarga. Ahorras ${money((nextCost - min) / 12)} al mes frente al segundo más económico.`,
+          ),
   );
   $("winner").textContent =
-    best + t(" · Lowest annual cost", " · Menor costo anual");
+    best + t(" · Annual energy bill", " · Gasto anual de energía");
   $("yearCost").textContent = money(min);
   $("peek").textContent = best + " · " + money(min) + t("/yr", "/año");
   $("lead").textContent = !mileage
@@ -573,8 +576,7 @@ function setRoute(on) {
 function translate() {
   document.documentElement.lang = es ? "es" : "en";
   document.title =
-    t("Commuting costs", "Costo del traslado") +
-    " | Marco Venegas";
+    t("Commuting costs", "Costo del traslado") + " | Marco Venegas";
   for (const [n, en] of words) n.textContent = es ? n.dataset.es : en;
   $("references").innerHTML = [
     src("gas", t("AAA states", "AAA estados")),
