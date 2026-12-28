@@ -162,11 +162,9 @@
       "</small></a>";
     get("summary").textContent =
       t(
-        "Rent plus fuel or charging comes to about ",
-        "La renta y la energía para traslados suman unos ",
+        `Budget about ${money(h.rent + low)} a month for these two bills. That’s ${money(h.rent)} for rent and utilities plus ${money(low)} for the ${names[best].toLowerCase()} car’s energy. `,
+        `Calcula unos ${money(h.rent + low)} al mes para estos dos gastos. Son ${money(h.rent)} de renta y servicios más ${money(low)} de energía para el auto ${best === 0 ? "de gasolina" : names[best].toLowerCase()}. `,
       ) +
-      money(h.rent + low) +
-      t(" a month in this example. ", " al mes en este ejemplo. ") +
       (h.rentTier === "State"
         ? t(
             "Local rent is missing, so we used the 2020–24 statewide median for homes of all sizes. ",
@@ -184,8 +182,8 @@
               "La renta es la referencia de dos recámaras para este código postal. ",
             )) +
       t(
-        "Driving assumes a 40-mile round trip, 250 days a year, in the car with the lowest energy cost of the three.",
-        "El traslado supone 40 millas de ida y vuelta, 250 días al año, en el auto que menos gasta en energía de los tres.",
+        "We used the lowest of three energy bills for 40 miles a day, 250 days a year. Try your own route below.",
+        "Usamos el menor costo de energía de tres autos para 40 millas diarias, 250 días por año. Prueba tu propia ruta.",
       );
     get("stats").innerHTML = [
       card(
@@ -215,11 +213,11 @@
       ),
       card(
         "housing",
-        t("Mortgage / month", "Hipoteca al mes"),
+        t("Loan payment only", "Solo la hipoteca"),
         money(principal),
         t(
-          "Principal and interest only · 20% down, 30 years at ",
-          "Solo capital e interés · 20% de enganche, 30 años al ",
+          "Before tax, insurance and HOA · 20% down, 30 years at ",
+          "Sin predial, seguros ni HOA · 20% de enganche, 30 años al ",
         ) +
           home.mortgage.percent +
           "%",
@@ -245,8 +243,12 @@
         "S&P 500 · 2016–2025",
         history.cagr.toFixed(2) + "%",
         t(
-          "Annualized with dividends · US benchmark, same everywhere",
-          "Anualizado con dividendos · referencia nacional, igual en todas las zonas",
+          "Annualized with dividends. $10,000 grew to " +
+            money(history.value) +
+            ".",
+          "Anualizado con dividendos. $10,000 crecieron a " +
+            money(history.value) +
+            ".",
         ),
       ),
     ].join("");
