@@ -791,12 +791,13 @@
             ? ""
             : a === b
               ? t(
-                  "Choose different ranges to compare payments.",
-                  "Compara dos rangos distintos para ver la diferencia.",
+                  "Choose two different score ranges.",
+                  "Elige dos rangos de puntaje distintos.",
                 )
-              : t("The lower rate saves ", "La tasa menor ahorra ") +
-                money(Math.abs(payments[a] - payments[b])) +
-                t(" per month.", " al mes."),
+              : t(
+                  `Same ${money(p)} loan. One payment is ${money(Math.max(payments[a], payments[b]))} a month, the other is ${money(Math.min(payments[a], payments[b]))}.`,
+                  `Mismo crédito de ${money(p)}. Un pago es de ${money(Math.max(payments[a], payments[b]))} al mes y el otro de ${money(Math.min(payments[a], payments[b]))}.`,
+                ),
         );
         tiers.forEach((r, i) => {
           const row = rows[i];
@@ -824,28 +825,12 @@
         $("effect").textContent =
           delta === 0
             ? t(
-                "Both bands have the same rate. Choose another band to compare.",
-                "Ambos rangos tienen la misma tasa. Selecciona otro para comparar.",
+                "Choose another band to compare.",
+                "Elige otro rango para comparar.",
               )
             : t(
-                "A score of " +
-                  high +
-                  " costs " +
-                  money(delta) +
-                  " more per month than " +
-                  low +
-                  " over " +
-                  n +
-                  " months.",
-                "Un puntaje de " +
-                  high +
-                  " cuesta " +
-                  money(delta) +
-                  " más al mes que un puntaje de " +
-                  low +
-                  " durante " +
-                  n +
-                  " meses.",
+                `Using the average rate for ${low} instead of ${high} saves ${money(delta)} each month for ${n} months. Compare real quotes for the same loan term.`,
+                `Con la tasa promedio de ${low} en lugar de ${high}, ahorras ${money(delta)} al mes durante ${n} meses. Compara ofertas reales con el mismo plazo.`,
               );
       }
       function renderCards() {
