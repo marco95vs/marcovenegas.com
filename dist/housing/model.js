@@ -1,6 +1,13 @@
 // The renter invests the down payment and closing cash. Each month the
 // cheaper path invests the difference so both households use the same budget.
-function housing(a) {
+function housing(a, replay = null) {
+  // Replay starts at the same calendar year even when the stay is shortened.
+  if (
+    replay &&
+    (replay.length < a.years ||
+      replay.slice(0, a.years).some((x) => !Number.isFinite(x) || x <= -100))
+  )
+    throw Error("Incomplete annual returns");
   const months = a.term * 12,
     down = (a.price * a.down) / 100,
     principal = a.price - down;
@@ -20,10 +27,18 @@ function housing(a) {
     first,
     totalInterest = 0,
     rentWeight = 0,
+    buyerDeposits = 0,
+    renterDeposits = 0,
+    upfrontFund = start,
+    buyerMonths = 0,
+    renterMonths = 0,
+    growth = 1,
     years = [];
-  const growth = Math.pow(1 + a.roi / 100, 1 / 12);
+
   for (let n = 1; n <= a.years * 12; n++) {
     const y = Math.floor((n - 1) / 12);
+    if ((n - 1) % 12 === 0)
+      growth = (1 + (replay ? replay[y] : a.roi) / 100) ** (1 / 12);
     const carry = (1 + a.inflation / 100) ** y;
     const interest = balance * rate;
     totalInterest += interest;
@@ -45,6 +60,11 @@ function housing(a) {
     // Every additional dollar of starting gross rent shifts the difference by
     // the same amount whether the renter invests less or the buyer invests more.
     rentWeight = rentWeight * growth + (1 + a.rentGrowth / 100) ** y;
+    if (own - rent > 1e-6) renterMonths++;
+    if (rent - own > 1e-6) buyerMonths++;
+    upfrontFund *= growth;
+    renterDeposits += Math.max(0, own - rent);
+    buyerDeposits += Math.max(0, rent - own);
     rentFund = rentFund * growth + Math.max(0, own - rent);
     buyFund = buyFund * growth + Math.max(0, rent - own);
     if (n % 12 === 0) {
@@ -62,6 +82,15 @@ function housing(a) {
         owner,
         rentFund,
         difference: owner - rentFund,
+        upfrontFund,
+        renterDeposits,
+        buyerDeposits,
+        renterMonths,
+        buyerMonths,
+        fromMonthly: rentFund - upfrontFund,
+        rentReturn: rentFund - start - renterDeposits,
+        buyReturn: buyFund - buyerDeposits,
+        annualReturn: replay ? replay[y] : a.roi,
         breakEvenRent: a.rent - (owner - rentFund) / rentWeight,
         interest: totalInterest,
       });
@@ -69,6 +98,34 @@ function housing(a) {
   }
   return { down, start, principal, pi, first, years, end: years.at(-1) };
 }
+// Hold price, term, cash to close and rent fixed. Recompute amortization,
+// PMI, the payoff at sale and both portfolios for every candidate rate.
+// PMI can switch off a month later at a threshold, so return a boundary
+// rather than promising exact equality at the cents displayed.
+housing.mortgageLimit = function (a, replay = null) {
+  if (a.down === 100) return { status: "cash" };
+  const at = (rate) => housing({ ...a, rate }, replay);
+  let low = 0,
+    high = 50;
+  const floor = at(low),
+    ceiling = at(high);
+  if (floor.end.difference < -1e-5)
+    return { status: "below", payment: floor.pi };
+  if (ceiling.end.difference > 1e-5)
+    return { status: "above", payment: ceiling.pi };
+  for (let i = 0; i < 45; i++) {
+    const mid = (low + high) / 2;
+    if (at(mid).end.difference >= 0) low = mid;
+    else high = mid;
+  }
+  const b = at((low + high) / 2);
+  return {
+    status: "within",
+    rate: (low + high) / 2,
+    payment: b.pi,
+    allIn: b.first.own,
+  };
+};
 // Repeat a historical annualized total return as a constant hypothetical rate.
 // Monthly cash flows use the same budget and the same rate on either side.
 housing.indexCase = function (a, series) {
@@ -183,6 +240,7 @@ housing.csv = function ({
   data,
   es = false,
   bedrooms = 2,
+  replay = null,
 }) {
   const sizes = data.sizes?.[z];
   const chosen =
@@ -191,6 +249,7 @@ housing.csv = function ({
     bedrooms >= 0 &&
     bedrooms <= 4 &&
     sizes.values[bedrooms] === a.rent;
+  const limit = housing.mortgageLimit(a, replay);
   const rows = [
     ["ZIP", "US " + z],
     ["state", state],
@@ -246,7 +305,20 @@ housing.csv = function ({
     ["one_time_percent_fields", "down / closing / sale"],
     ["term_and_years", "years"],
     ["assumption", "value"],
-    ...Object.entries(a),
+    ...Object.entries(a).filter(([k]) => !replay || k !== "roi"),
+    ["return_mode", replay ? "SP500_1996_onward" : "fixed"],
+    ...(replay
+      ? [["index_source", "https://www.slickcharts.com/sp500/returns"]]
+      : []),
+    ["mortgage_limit_status", limit.status],
+    [
+      "mortgage_PI_threshold",
+      limit.status === "within" ? limit.payment.toFixed(2) : "",
+    ],
+    [
+      "mortgage_rate_threshold_pct",
+      limit.status === "within" ? limit.rate.toFixed(5) : "",
+    ],
     ["upfront_USD", r.start.toFixed(2)],
     ["first_principal", r.first.paid.toFixed(2)],
     ["first_interest", r.first.interest.toFixed(2)],
@@ -272,6 +344,13 @@ housing.csv = function ({
       "net_sale",
       "buyer_investment",
       "owner_total",
+      "annual_portfolio_return_pct",
+      "upfront_investment_now",
+      "rent_monthly_deposits",
+      "rent_monthly_deposits_now",
+      "rent_investment_gain",
+      "buyer_monthly_deposits",
+      "buyer_investment_gain",
       "renter_total",
       "buy_minus_rent",
       "cumulative_interest",
@@ -286,6 +365,13 @@ housing.csv = function ({
         p.equity,
         p.buyFund,
         p.owner,
+        p.annualReturn,
+        p.upfrontFund,
+        p.renterDeposits,
+        p.fromMonthly,
+        p.rentReturn,
+        p.buyerDeposits,
+        p.buyReturn,
         p.rentFund,
         p.difference,
         p.interest,
@@ -295,6 +381,24 @@ housing.csv = function ({
   ];
   if (es) {
     const labels = {
+      annual_portfolio_return_pct: "rendimiento_anual_pct",
+      upfront_investment_now: "valor_inversión_inicial",
+      rent_monthly_deposits: "aportaciones_mensuales_inquilino",
+      rent_monthly_deposits_now: "valor_aportaciones_inquilino",
+      rent_investment_gain: "ganancia_inquilino",
+      buyer_monthly_deposits: "aportaciones_mensuales_comprador",
+      buyer_investment_gain: "ganancia_comprador",
+      return_mode: "tipo_de_rendimiento",
+      SP500_1996_onward: "SP500_desde_1996",
+      index_source: "fuente_índice",
+      fixed: "fijo",
+      mortgage_limit_status: "estado_del_límite",
+      mortgage_PI_threshold: "límite_capital_intereses",
+      mortgage_rate_threshold_pct: "tasa_límite_pct",
+      cash: "de_contado",
+      above: "superior",
+      below: "inferior",
+      within: "dentro",
       state: "estado",
       reference_date: "fecha_de_revisión",
       rent_reference: "fuente_renta",
@@ -377,7 +481,7 @@ housing.csv = function ({
       monthly_fields:
         "renta con servicios, seguro inquilino, HOA, seguro hogar, servicios y cargos",
       annual_percent_fields:
-        "tasa, predial, mantenimiento, PMI, rendimiento, inflación, crecimiento renta y plusvalía",
+        "tasa, predial, PMI, rendimiento, inflación, crecimiento renta y plusvalía",
       one_time_percent_fields: "enganche, cierre y venta",
       term_and_years: "años",
     };
