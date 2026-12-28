@@ -1,4 +1,4 @@
-function caseStudy(a, r, z, state, d, refresh) {
+function caseStudy(a, r, z, state, d, refresh, replay) {
   const { t, el, usd, pct, num, table, tiles, link, controls } = Insights;
   const hist = Metrics.history(z, state, appreciation);
   const fmt = (x) => usd(x);
@@ -59,9 +59,16 @@ function caseStudy(a, r, z, state, d, refresh) {
   );
   if (!inputs) return;
   const [income, save, already] = inputs;
-  const m = Metrics.compareHouse(housing, a, save, already),
+  const m = Metrics.compareHouse(
+      (input) => housing(input, replay),
+      a,
+      save,
+      already,
+    ),
     end = m.end,
     ref = d.stateReference[state];
+  if (replay)
+    m.deposit = r.down * replay.reduce((v, x) => v * (1 + x / 100), 1);
   const what = (n) =>
     n === null
       ? t("None in 30 years", "No en 30 años")
@@ -206,11 +213,15 @@ function caseStudy(a, r, z, state, d, refresh) {
     "</h3><p>" +
     t("Invest just the down payment of ", "Invierte solo el enganche de ") +
     fmt(r.down) +
-    t(" today at ", " hoy al ") +
-    pct(a.roi) +
+    (replay
+      ? t(
+          " using S&P 500 returns from 1996 to 2025. ",
+          " con los rendimientos del S&P 500 de 1996 a 2025. ",
+        )
+      : t(" at ", " al ") + pct(a.roi) + t(" a year. ", " anual. ")) +
     t(
-      " a year and leave it untouched. Compare that investment with the entire home before debt and sale costs.",
-      " anual sin retirar ni aportar dinero. Compáralo con el valor total de la casa antes de deudas y costos de venta.",
+      "These figures exclude monthly savings, debt and selling costs.",
+      "Estas cifras excluyen el ahorro mensual, la deuda y los gastos de venta.",
     ) +
     "</p>" +
     table(
