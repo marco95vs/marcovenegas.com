@@ -34,7 +34,22 @@ The first three rows isolate different assets. Only the last two compare equal b
 
 [Regional price history](dist/housing/history.js) records cumulative Q2 2016 to Q2 2026 FHFA HPI changes as reported by [ZIP Appreciation](https://zipappreciation.com/zip/921) for 109 prefixes, 50 states, DC and the US. Each prefix builds its own source URL and each state entry includes the source prefix. Annualize with (1 + total change) raised to one tenth, minus one. Use the matching ZIP3 in the same state or the state series. The default assumption stays at 3% until edited. Extrapolating a past decade is a hypothetical sensitivity test. It cannot predict a parcel's resale price.
 
-The alternative [S&P 500 scenario](https://marcovenegas.com/housing/) compounds the last N calendar returns through 2025 from [Slickcharts](https://www.slickcharts.com/sp500/returns). It applies the resulting annualized rate to both sides at a steady monthly equivalent. For 1996–2025 this is 10.35% with dividends. It is a sensitivity check. Actual timing of returns, taxes and fees could change the outcome. With 30 years at ZIP 92101 the starting rent threshold is $3,072 at 4% versus $5,049 at the historical rate. Monthly rent includes utilities and excludes renters insurance, which the model adds separately.
+### What if you invest the monthly savings?
+
+In the [92101 example](https://marcovenegas.com/housing/#s?zip=92101&market=sp), the first rent bill with utilities and insurance is $4,110. Owning costs $5,579 including the mortgage and other bills. The renter can invest $1,469 that first month, plus the $159,768 that the buyer needs upfront. As bills change, the household with lower costs invests the monthly difference. Both use the same budget.
+
+| After 30 years, in nominal dollars | Steady 4% | S&P 500 example |
+| --- | ---: | ---: |
+| Renter’s investments | $889,070 | $4,527,437 |
+| Buyer’s net sale proceeds and investments | $1,903,897 | $2,174,642 |
+| Starting monthly rent at a tie, including utilities, before insurance | $3,072 | $4,834 |
+| Monthly mortgage payment at a tie, principal and interest only | $5,257 | $2,762 |
+
+Each threshold holds the other bill fixed. For the mortgage threshold, the model varies the annual interest rate from 0% to 50% by bisection and recalculates the amortization, mortgage insurance, investments and payoff at sale. Mortgage insurance can change in whole months, so the boundary is approximate. A cash purchase has no loan threshold.
+
+The S&P 500 example uses [calendar-year total returns with dividends](https://www.slickcharts.com/sp500/returns) in order, starting in 1996 and ending in 2025 for a 30-year stay. Shorter stays use the same start. The monthly growth factor is the twelfth root of each year's growth factor. Deposits arrive at month-end. This preserves annual changes while smoothing movements within each year. The housing bills are scenarios with today’s inputs. The calculation does not reconstruct historical home prices or forecast investment returns. Investment taxes, fees and home repairs are excluded.
+
+In that replay, the renter invests $137,504 of monthly savings over 168 months. Those deposits alone grow to $1,457,801. The rest comes from investing the upfront cash. The buyer also gets to invest once renting becomes more expensive. The CSV separates the deposits, growth, net sale and balances. The [regression tests](test.js) also check a constant 10.35% annualized rate to show why a single average produces a different answer when cash flows change.
 
 ## Pay report and geographic limits
 
@@ -162,7 +177,7 @@ The [data file](dist/housing/data.json) includes dated observations, definitions
 
 1. Both paths receive the same starting cash and monthly budget. Renters invest the buyer's down payment and closing costs at the start. Whoever spends less invests the difference at month-end. The example uses an effective annual return of 4%, converted to a monthly factor using the twelfth root.
 2. The [model](dist/housing/model.js) applies fixed mortgage payments with a nominal annual rate divided by 12. Initial property tax uses the purchase price. Operating expenses and renters insurance rise 2% per year. Gross rent and home value each grow 3% per year. Maintenance and repairs are excluded, which favors buying. The PMI scenario assumes successful cancellation when opening principal reaches 80% of the purchase price. Actual eligibility varies.
-3. At each year-end, subtract remaining debt and selling expenses from the assumed sale price and add the owner's investments. Compare that sum to the renter's invested balance. Principal reduces the outstanding debt once. Both investments are valued before tax. Deposits, moving expenses, deductions, refinancing, liquidity constraints and unexpected repairs are outside the model.
+3. At each year-end, subtract remaining debt and selling expenses from the assumed sale price and add the owner's investments. Compare that sum to the renter's invested balance. Principal reduces the outstanding debt once. Both investments are valued before tax. Rental security deposits, moving expenses, deductions, refinancing, liquidity constraints and unexpected repairs are outside the model.
 4. To solve for break-even rent, accumulate one extra dollar of starting rent, increased once a year with gross rent, at the same monthly investment factor. Subtract the signed owner advantage divided by this accumulated weight from the entered gross rent. The result holds even when the cheaper path changes. The CSV floors negative rent thresholds at zero. The [tests](test.js) rerun the model at the computed threshold and check equality across multiple holding periods and returns.
 
 
@@ -202,7 +217,7 @@ The [Board of Governors' G.19 series via FRED](https://fred.stlouisfed.org/serie
 ## Three views of the same decision
 
 - **Compare rates** holds principal and term constant. The chart accumulates monthly interest charges.
-- **Cash vs. financing** holds starting cash and monthly spending capacity constant. Buy now and invest the avoided payments at month-end, or invest the lump sum immediately and pay the loan from monthly income. With a 7.54% loan and an assumed 5% nominal annual return, the projected balances are $40,919.86 and $38,500.76. The $2,419.10 difference is the estimated investment advantage of paying cash. The purchase costs are $30,000 and $36,102.53. Both paths end with the same asset.
+- **[Cash vs. financing](https://marcovenegas.com/loans/#cash)** starts with $30,000 and a monthly budget of $601.71 for five years. Pay cash for the car and invest $601.71 at each month-end. Or invest $30,000 on day one and send each monthly payment to the lender. With a 7.54% loan and an assumed 5% nominal annual return, the projected balances are $40,919.86 and $38,500.76. The $2,419.10 difference is the estimated investment advantage of paying cash. The purchase costs are $30,000 and $36,102.53. Both paths end with the same asset.
 - **Debt vs. investing** applies that same budget comparison to an existing fixed-payment debt. If loan and investment rates are equal, the modeled net balances match every month.
 
 Annual rates are divided by 12. Payments are fixed and occur at month-end. The model carries full precision before display, so multiplying rounded payments can produce cent-level differences. Returns may be negative. The examples exclude fees, taxes, variable returns, liquidity constraints and changes in asset value. Educational use only.
