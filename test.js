@@ -430,3 +430,57 @@ console.log('Passed fleet, map, five rent sizes, Spanish CSV, all 91 index decad
  assert.throws(()=>housing.indexCase(sdHome,[1]));
  console.log('Passed profession mapping, all 50 state scenarios plus DC, local tax, payroll and stock sensitivity.');
 }
+
+// Money left on each path, including uneven historical returns.
+{
+ const full={...sdHome,years:30};
+ const sp=require('./dist/stocks/returns.json').rows.find(row=>row[0]==='SP500');
+ const replay=sp[3].slice(1996-sp[2],2026-sp[2]);
+ assert.equal(replay.length,30);
+ const result=housing(full,replay), end=result.end;
+ check(result.first.own-result.first.rent,1468.75);
+ check(end.rentFund,4527436.86);
+ check(end.owner,2174642.17);
+ check(end.renterDeposits,137504.37);
+ check(end.upfrontFund,3069635.74);
+ check(end.fromMonthly,1457801.12);
+ check(end.breakEvenRent,4833.53);
+ assert.equal(end.renterMonths,168);
+ check(housing(full).end.rentFund,889070.28);
+ check(housing(full).end.owner,1903896.75);
+ for(const row of result.years){
+   check(row.rentFund,result.start+row.renterDeposits+row.rentReturn);
+   check(row.owner,row.equity+row.buyerDeposits+row.buyReturn);
+   check(row.upfrontFund,result.start*replay.slice(0,row.year).reduce((v,r)=>v*(1+r/100),1));
+   check(row.annualReturn,replay[row.year-1]);
+   check(housing({...full,years:row.year,rent:row.breakEvenRent},replay).end.difference,0);
+ }
+ for(const [a,series] of [[full,replay],[full,null],[{...full,down:12,years:7},null],[{...full,term:15},replay]]){
+   const lim=housing.mortgageLimit(a,series);
+   assert.equal(lim.status,'within');
+   const rerun=rate=>housing({...a,rate},series);
+   check(lim.payment,rerun(lim.rate).pi);
+   check(lim.allIn,rerun(lim.rate).first.own);
+   assert.ok(rerun(lim.rate-.001).end.difference>0);
+   assert.ok(rerun(lim.rate+.001).end.difference<0);
+ }
+ check(housing.mortgageLimit(full,replay).rate,4.3365,.0001);
+ check(housing.mortgageLimit(full).payment,5256.79);
+ assert.equal(housing.mortgageLimit({...full,down:100}).status,'cash');
+ assert.equal(housing.mortgageLimit({...neutral,hoa:2000}).status,'below');
+ assert.equal(housing.mortgageLimit({...neutral,rent:20000}).status,'above');
+ const changes={...neutral,down:100,years:2,rent:0};
+ check(housing(changes,[-50,100]).end.rentFund,120000);
+ const ordered=arr=>housing({...changes,rent:1000},arr).end.buyFund;
+ assert.ok(ordered([-50,100])>ordered([100,-50]));
+ for(const rates of [[0],[-100,2],[NaN,1]])assert.throws(()=>housing(changes,rates));
+ const report=housing.csv({a:full,r:result,z:'92101',state:'CA',defaults,data:housingData,es:true,replay});
+ assert.match(report,/SP500_desde_1996/);
+ assert.match(report,/valor_aportaciones_inquilino/);
+ assert.ok(report.endsWith('"4833.53"'));
+ assert.doesNotMatch(report,/NaN|undefined|Infinity/);
+ const plan=calc(1,30000,60,7.54,0);
+ check(plan.schedule.at(-1)[1]-plan.schedule.at(-1)[2],plan.interest);
+ check(benchmark.installment,601.71);
+ console.log('Passed household deposits, return order, break-even payments, interest, zero growth and Spanish exports.');
+}
