@@ -279,6 +279,17 @@ const Pay = (() => {
         " al año. La mediana es el punto medio de los salarios reportados.",
       ) +
       "</p>";
+    if (full) {
+      const gross = pay ?? mid;
+      const biweekly = gross / 26;
+      html +=
+        '<p class="mvTake">' +
+        t(
+          `With 26 paychecks a year, ${pay === null ? "the median salary" : "your salary"} works out to about ${usd(biweekly)} every two weeks before taxes.`,
+          `Con 26 pagos al año, ${pay === null ? "el sueldo mediano" : "tu sueldo"} equivale a unos ${usd(biweekly)} cada dos semanas antes de impuestos.`,
+        ) +
+        "</p>";
+    }
     html += '<section id="taxPanel"></section>';
     if (!full && budget !== null) {
       const percent = (1200 * budget) / mid;
@@ -375,8 +386,8 @@ const Pay = (() => {
       mid +
       '">' +
       t(
-        "Rent or buy on the median pay →",
-        "¿Rentar o comprar con el sueldo mediano? →",
+        "Compare housing on the median pay",
+        "Comparar vivienda con la mediana",
       ) +
       "</a><small>" +
       link(source, "BLS / O*NET · " + code) +
